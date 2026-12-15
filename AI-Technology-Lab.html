@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر تكنولوجيا الذكاء الاصطناعي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Emoji:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#0a1424);--ink:light-dark(#111827,#e6ebf2);--soft:light-dark(#4b5563,#9aa6b8);--card:light-dark(#fff,#101c30);--line:light-dark(#d5dbe4,#24324a);--main:light-dark(#13315c,#8db4e2);--acc:light-dark(#4f83bf,#8db4e2);--good:light-dark(#2f6b4f,#6fbf95);--bad:light-dark(#a4262c,#f08a8f);--hero:linear-gradient(160deg,#081428,#13315c 62%,#1f4f86);--strip:#060f1e;--pc:var(--main);--pcs:light-dark(#e4ecf6,#16263f);--fill:light-dark(#fff,#14223a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 IBM Plex Sans Arabic,Noto Emoji,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Noto Kufi Arabic",Noto Emoji,IBM Plex Sans Arabic,Noto Emoji,sans-serif;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:21px}h4{font-size:18px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;background:var(--card);box-shadow:0 0 0 2px var(--line) inset;transition:transform .15s}
+button:hover{transform:translateY(-2px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--pc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18);font-weight:700}
+.band{padding:clamp(22px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.card{background:var(--card);border-radius:22px;padding:clamp(16px,2.4vw,26px);box-shadow:0 2px 0 var(--line),0 10px 30px rgba(0,0,0,.06)}
+svg{direction:ltr}svg text{font-family:IBM Plex Sans Arabic,Noto Emoji,sans-serif}
+select{background:var(--card);border:2px solid var(--line);border-radius:10px;min-height:40px;padding:2px 8px}
+input[type=text],input[type=number],textarea{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:6px 12px;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--pc);height:36px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* series strip */
+.series{background:var(--strip);color:#fff;font-size:14px;padding:6px max(5vw,16px);display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between}
+.series b{font-weight:700}
+/* hero */
+.top{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:58ch;opacity:.95}
+.hero .fig{position:relative;min-height:330px}.hero .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.namebox{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.namebox input{flex:1 1 220px;min-height:48px;border-radius:14px;border:0;padding:8px 14px;font-size:17px;background:#fff;color:#1b222b}
+.chipline{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chipline span{background:rgba(255,255,255,.16);padding:4px 12px;border-radius:30px;font-size:14px}
+.by{margin-top:14px;font-size:15px;opacity:.9}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .fig{min-height:240px;order:-1}}
+.float{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+/* home */
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.ms{position:relative;text-align:start;padding:0;overflow:hidden;border-radius:24px;background:var(--card);box-shadow:0 2px 0 var(--line),0 12px 28px rgba(0,0,0,.08)}
+.ms .art{height:150px;display:block;width:100%}
+.ms .tx{padding:14px 18px 18px}.ms h3{margin:0 0 4px}.ms p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--pc);border-radius:9px;transition:width .5s}
+.ms .num{position:absolute;top:12px;inset-inline-start:12px;background:#fff;color:#1b222b;font-weight:800;border-radius:30px;padding:2px 12px;font-size:14px}
+.ms .ok{position:absolute;top:12px;inset-inline-end:12px;background:var(--good);color:#fff;font-weight:800;border-radius:30px;padding:2px 10px;font-size:13px}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:14px}
+.mapcol h3{display:flex;gap:8px;align-items:center}
+.mapcol ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mapcol li{border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.5;background:var(--pcs)}
+.mapcol li small{display:block;color:var(--soft);font-size:13px}
+.cert{margin-top:26px;display:none;text-align:center;border:3px dashed var(--acc);background:var(--card)}
+.cert.show{display:block}.cert .badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.cert .who{font-family:"Noto Kufi Arabic",Noto Emoji;font-size:clamp(30px,5vw,46px);color:var(--main)}
+.cert .sig{display:flex;justify-content:space-around;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--soft);font-size:15px}
+.cert .sig b{display:block;color:var(--ink);font-size:18px;font-family:"Noto Kufi Arabic",Noto Emoji}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-top:22px}
+.foot label{display:flex;gap:8px;align-items:center}
+/* mission */
+#mission{display:none}
+.mhead{background:var(--pc);color:#fff}
+.mhead .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mhead .back{background:rgba(255,255,255,.2);color:#fff;box-shadow:none}
+.mhead p{margin:0;opacity:.92}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;scroll-snap-type:x proximity}
+.steps button{flex:none;font-size:15px;display:flex;gap:8px;align-items:center;scroll-snap-align:start}
+.steps button b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--line);font-size:13px}
+.steps button.on{background:var(--pc);color:#fff;box-shadow:none}.steps button.on b{background:rgba(255,255,255,.3)}
+.steps button.ok b{background:var(--good);color:#fff}
+.stage{max-width:1240px;margin:auto}
+.goal{display:flex;gap:10px;align-items:flex-start;background:var(--pcs);border-radius:16px;padding:12px 16px;margin:0 0 18px}
+.goal svg{flex:none;margin-top:4px}
+.sprog{font-weight:700;color:var(--pc);font-size:15px;margin:-8px 0 14px}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.blocks>.w{grid-column:1/-1}
+@media(max-width:860px){.blocks{grid-template-columns:1fr}}
+.blk{position:relative}.blk.done{box-shadow:0 0 0 3px var(--good) inset,0 10px 30px rgba(0,0,0,.05)}
+.blk>h3{display:flex;gap:8px;align-items:center}
+.blk>h3 .tick{margin-inline-start:auto;font-size:13px;background:var(--good);color:#fff;border-radius:20px;padding:0 10px;display:none}
+.blk.done>h3 .tick{display:inline-block}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+/* callouts */
+.lnk{border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;border:2px solid}
+.lnk svg{flex:none;margin-top:3px}
+.lnk .t{font-weight:800;font-family:"Noto Kufi Arabic",Noto Emoji;font-size:17px}
+.lnk .src{display:inline-block;font-size:13px;border-radius:20px;padding:1px 10px;margin-inline-start:6px;font-family:IBM Plex Sans Arabic,Noto Emoji;font-weight:700}
+.lnk p{margin:4px 0 0}
+.lnk.back{background:light-dark(#eef4ff,#152539);border-color:light-dark(#c3d6ed,#2c4e77)}.lnk.back .src{background:#3f80cf;color:#fff}
+.lnk.next{background:light-dark(#ecf2f9,#0f1f33);border-color:light-dark(#9ebfe7,#193c66)}.lnk.next .src{background:#285ea1;color:#fff}
+.lnk.side{background:light-dark(#eef3fa,#121f30);border-color:light-dark(#a9c1df,#243c59)}.lnk.side .src{background:#235086;color:#fff}
+.fix{border-radius:18px;padding:14px 16px;background:light-dark(#fff0f3,#3a181a);border:2px dashed light-dark(#e9a0a4,#8a3438)}
+.fix .t{font-weight:800;font-family:"Noto Kufi Arabic",Noto Emoji;font-size:17px;color:light-dark(#a9282e,#ecb0b3)}
+.fix .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0}
+@media(max-width:600px){.fix .row{grid-template-columns:1fr}}
+.fix .row div{border-radius:12px;padding:8px 10px;background:var(--card);font-size:15.5px}
+.fix .row small{display:block;font-weight:700;color:var(--soft);font-size:13px}
+.fix p{margin:4px 0 0;font-size:15px}
+/* interaction pieces */
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.opts.col{flex-direction:column}.opts.col button{text-align:start}
+.good{background:var(--good)!important;color:#fff!important;box-shadow:none!important}
+.bad{background:var(--bad)!important;color:#fff!important;box-shadow:none!important;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{border-radius:14px;padding:10px 14px;margin-top:10px;display:none}
+.msg.show{display:block}.msg.g{background:light-dark(#e3ecf6,#17273a)}.msg.b{background:light-dark(#faeaeb,#431b1d)}.msg.i{background:var(--pcs)}
+.tag{display:inline-block;background:var(--pcs);border-radius:30px;padding:2px 10px;font-size:14px;margin:2px}
+.prog{font-weight:700;color:var(--pc)}
+.big{font-family:"JetBrains Mono",monospace;font-size:clamp(24px,4vw,36px);font-weight:500;direction:ltr;display:inline-block}
+.ctrl{display:grid;gap:4px;margin:10px 0}.ctrl label{display:flex;justify-content:space-between;font-weight:700;gap:8px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.pc{background:var(--card);border-radius:16px;padding:12px;box-shadow:0 0 0 2px var(--line) inset;display:flex;flex-direction:column;gap:6px}
+.pc.done{box-shadow:0 0 0 3px var(--good) inset}
+.pc h4{margin:0;font-size:16.5px}.pc p{margin:0;font-size:14.5px;line-height:1.55;color:var(--soft)}
+.pc .cats{display:flex;flex-wrap:wrap;gap:6px}
+.pc .cats button{font-size:13.5px;min-height:38px;padding:4px 10px;border-radius:10px;flex:1 1 auto}
+.seq{display:flex;flex-wrap:wrap;gap:8px}
+.seq button.used{background:var(--good);color:#fff;box-shadow:none;opacity:.85}
+ol.built{padding-inline-start:22px;margin:6px 0}ol.built li{padding:2px 0}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+table.t th{background:var(--pcs)}
+td.n,th.n{font-family:"JetBrains Mono";direction:ltr;text-align:center}
+.scroll{overflow-x:auto}
+.code{font-family:"JetBrains Mono",ui-monospace,monospace;background:#141e2b;color:#e2e9f2;border-radius:16px;padding:12px 0;font-size:14px;line-height:1.9;overflow-x:auto;direction:ltr;text-align:left}
+.code .ln{padding:0 14px;white-space:pre;cursor:pointer;border-inline-start:4px solid transparent}
+.code .ln:hover{background:#1e2d40}.code .ln.sel{background:#22364f;border-color:var(--acc)}
+.code .ln.on{background:#243850;border-color:#6398d8}
+.code select{background:#2b3e55;color:#fff;border:1px solid #576f8c;border-radius:6px;font:inherit;font-size:13.5px;padding:0 2px;min-height:28px}
+.code select.ok{background:#2e527d;border-color:#6398d8}.code select.no{background:#9b3035}
+.kw{color:#89b1e1}.cm{color:#8f9fb3}.st{color:#a1bfe3}.nu{color:#95b9e4}
+.console{background:#0e1620;color:#aac7ea;border-radius:14px;padding:10px 12px;min-height:110px;max-height:220px;overflow:auto;font-size:13.5px;line-height:1.6;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left;white-space:pre-wrap}
+.qz .q{font-weight:700;font-size:18px}
+.qz .opts button{width:100%;text-align:start}
+.celebrate{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.celebrate i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--good);color:#fff;padding:10px 22px;border-radius:30px;font-weight:700;z-index:60;box-shadow:0 8px 20px rgba(0,0,0,.2);opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv b{font-family:"JetBrains Mono";direction:ltr}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:3px 12px;background:var(--pcs);font-weight:700;font-size:14px}
+.hl{background:light-dark(#c2d5ed,#122a48);border-radius:4px;padding:0 3px}
+/* simulator helpers */
+.tr-fade{animation:trf .7s ease}.tr-push{animation:trp .6s ease}.tr-wipe{animation:trw .7s ease}
+@keyframes trf{from{opacity:0}}@keyframes trp{from{transform:translateX(-60%);opacity:.2}}@keyframes trw{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.pan{animation:pan .5s ease both}@keyframes pan{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:700px){.mgrid,.pgrid{grid-template-columns:1fr!important}}
+.tests li,.pc{line-height:1.5}
+.ex{background:light-dark(#e7eff8,#121d2b);border:1px solid light-dark(#a1c1e8,#17365c);border-radius:14px;padding:10px 14px;margin:4px 0 12px;line-height:1.95}
+.ex .exi{display:inline-block;font-weight:700;font-size:13.5px;background:light-dark(#b8ceea,#122b4a);color:light-dark(#183962,#89b1e1);border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.ex p{margin:4px 0}
+.nm{display:block;margin:8px 0 4px;padding:8px 12px;border-radius:12px;background:var(--pcs);border-inline-start:4px solid var(--pc)}
+.how{counter-reset:h;list-style:none;padding:0;margin:8px 0 4px}
+.how li{position:relative;padding-inline-start:36px;margin:7px 0;line-height:1.85}
+.how li::before{counter-increment:h;content:counter(h);position:absolute;inset-inline-start:0;top:2px;width:25px;height:25px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.how .hh{display:block;font-weight:700;margin:0 0 2px}
+.mini{font-size:14px;color:var(--soft)}
+code[dir=ltr],span[dir=ltr],b[dir=ltr]{unicode-bidi:isolate;display:inline-block}
+.hubfab{position:fixed;bottom:16px;inset-inline-end:16px;z-index:70;display:inline-flex;align-items:center;gap:6px;background:#142f50;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.35)}.hubfab:hover{transform:translateY(-2px)}.hubfab:focus-visible{outline:3px solid #6297d8;outline-offset:2px}@media print{.hubfab{display:none}}body{padding-bottom:72px}
+
+body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spacing:0}.hero .fig{background:none;border:0;padding:0;border-radius:0}#heroart text:not([fill]){fill:#fff}.fig svg text:not([fill]){fill:var(--ink)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}</style>
+</head>
+<body>
+<a class="hubfab" href="index.html" aria-label="العودة إلى الصفحة الرئيسية لمختبرات الدبلوم"><span aria-hidden="true">🏠</span> الرئيسية</a>
+<div class="series" id="series"></div>
+<header class="top band" id="home-top">
+ <div class="wrap hero">
+  <div>
+   <h1 id="ht">مختبر تكنولوجيا الذكاء الاصطناعي</h1>
+   <p id="hp"></p>
+   <div class="namebox"><input id="nm" placeholder="اكتبي اسمك ليظهر في شهادتك" maxlength="40" aria-label="اسم المتدربة"><button class="btn" id="go" style="--pc:#ffffff;color:#1b222b">ابدئي الرحلة</button></div>
+   <div class="chipline" id="hchips"></div>
+   <p class="by" id="by"></p>
+  </div>
+  <div class="fig" aria-hidden="true"><svg viewBox="0 0 520 340" id="heroart"></svg></div>
+ </div>
+</header>
+<main id="home" class="band"><div class="wrap">
+ <div class="row2" style="justify-content:space-between"><h2 style="margin:0">اختاري مهمتك</h2><span id="overall"></span></div>
+ <div class="missions" id="mlist" style="margin-top:16px"></div>
+ <h2 style="margin-top:36px">خريطة الربط بمقررات الدبلوم</h2>
+ <p style="margin:0;color:var(--soft)">كل فكرة في هذا المختبر لها جذور أو امتداد في مقرر آخر. هذه الخريطة تجمع كل التنبيهات المنثورة في المهمات.</p>
+ <div class="mapgrid" id="map"></div>
+ <div class="card cert" id="cert">
+  <h2 id="certh"></h2>
+  <p>يشهد هذا المختبر بأن</p>
+  <div class="who" id="certname">المتدربة</div>
+  <p id="certt"></p>
+  <div class="badges" id="certb"></div>
+  <div class="sig"><div>المدربة<b id="trainer"></b></div><div>التاريخ<b class="mono" id="certdate"></b></div></div>
+ </div>
+ <div class="foot"><span id="footnote"></span>
+  <label><input type="checkbox" id="tmode"> وضع المدربة: فتح كل المراحل</label></div>
+</div></main>
+<section id="mission">
+ <div class="mhead band" style="padding-block:20px"><div class="wrap row">
+  <button class="back" id="back">← المهمات</button>
+  <div><h2 id="mt" style="margin:0"></h2><p id="msub"></p></div>
+ </div></div>
+ <nav class="steps" id="steps" aria-label="مراحل المهمة"></nav>
+ <div class="band"><div class="stage" id="stage"></div></div>
+</section>
+<div class="celebrate" id="conf"></div><div class="toast" id="toast"></div>
+<style>.pyed{width:100%;font:14px/1.8 "JetBrains Mono",monospace;direction:ltr;text-align:left;background:#141e2b;color:#e2e9f2;border-radius:16px;padding:12px 14px;border:2px solid transparent;resize:vertical;tab-size:4}
+.pyed:focus{outline:none;border-color:var(--acc)}
+.stdin{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px}.stdin input{flex:1;min-width:180px;direction:ltr}
+.term{background:#112946;border-radius:14px;overflow:hidden;direction:ltr;text-align:left;font:13.5px/1.6 "JetBrains Mono",monospace;color:#eef3ff;cursor:text}
+.term .tbar{display:flex;gap:6px;align-items:center;background:#0e2037;padding:7px 12px}.term .tbar i{width:11px;height:11px;border-radius:50%;background:#df777c}.term .tbar i+i{background:#5790d5}.term .tbar i+i+i{background:#3071c0}.term .tbar span{margin-left:8px;font-size:12px;color:#aec3dc;font-family:IBM Plex Sans Arabic,Noto Emoji,sans-serif}
+.term .tout{margin:0;padding:10px 12px 0;white-space:pre-wrap;max-height:260px;overflow:auto;min-height:60px}
+.term .tin{display:flex;gap:6px;padding:2px 12px 12px;align-items:center}.term .tp{white-space:nowrap;color:#a1c1e8}
+.term input{flex:1;background:transparent;border:0;color:#fff;font:inherit;outline:none;min-height:30px;padding:0}
+.grid28{display:grid;gap:1px;background:var(--line);direction:ltr;touch-action:none;user-select:none;border-radius:8px;overflow:hidden}
+.grid28 i{aspect-ratio:1;background:var(--card)}.grid28 i.on{background:var(--ink)}
+.idx{display:flex;gap:2px;direction:ltr;overflow-x:auto;padding-bottom:6px}.idx div{flex:none;width:32px;text-align:center;font-family:"JetBrains Mono",monospace}
+.idx b{display:block;border:2px solid var(--line);border-radius:8px;padding:4px 0;font-size:17px;background:var(--card)}.idx b.on{background:var(--pc);color:#fff;border-color:var(--pc)}
+.idx small{display:block;font-size:11.5px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}.chips span{background:var(--pcs);border-radius:10px;padding:4px 10px;font-family:"JetBrains Mono",monospace;font-size:14px}
+.xo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:auto}.xo button{aspect-ratio:1;font-size:44px;font-weight:800;border-radius:16px;position:relative;padding:0}
+.xo button small{position:absolute;bottom:4px;inset-inline:0;font-size:12px;color:var(--soft);font-weight:700}
+.envt td{text-align:center}.envt button{min-height:34px;padding:2px 10px;font-size:13px}.envt button.sel{background:var(--pc);color:#fff;border-color:var(--pc)}
+mark.rx{background:#6297d8;color:#1b222b;border-radius:4px;padding:0 1px}
+.flowblk{border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left;transition:.25s;opacity:.45}
+.flowblk.on{opacity:1;border-color:var(--good);background:light-dark(#e6eef7,#111f30)}.flowblk.skip{opacity:.3;text-decoration:line-through}
+</style>
+<script>
+{
+const PYHAVE=['numpy','pandas','matplotlib','scikit-learn','sqlite3','opencv-python'];
+/* ===== shared lab engine: helpers + activity blocks ===== */
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const AR=['أ','ب','ج','د','هـ','و'];
+let CLEAN=[];const onClean=f=>CLEAN.push(f);
+const every=(f,ms)=>{const t=setInterval(f,ms);onClean(()=>clearInterval(t));return t};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2000)}
+function confetti(){const c=$('#conf');c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#3478cc','#de7378','#2e609d','#4282d0','#518cd4'][i%5]};animation-delay:${Math.random()*.5}s"></i>`).join('');setTimeout(()=>c.innerHTML='',2300)}
+const shake=b=>{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');clearTimeout(b._sh);b._sh=setTimeout(()=>b.classList.remove('bad'),900)};
+const say=(m,cls,html)=>{m.className='msg show '+cls;m.innerHTML=html};
+const ICO={
+ back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3f80cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
+ next:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#285ea1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>',
+ side:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#235086" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10M7 17h10"/><path d="m14 4 3 3-3 3M10 14l-3 3 3 3"/></svg>',
+ fix:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a9282e" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v3.5M11 14h.01"/></svg>'};
+const LTITLE={back:'تذكّري',next:'نلتقي به لاحقًا',side:'في الربع نفسه'};
+
+/* link callouts: plain wide blocks that also feed the home link map */
+function LINKB(kind,text,src){if(!src||/undefined/.test(src))return{plain:1,fn:(el,done)=>{const c=el.parentNode;if(c)c.style.display='none';done()}};return{plain:1,wide:1,link:{kind,text,src},fn:(el,done)=>{el.innerHTML=`<div class="lnk ${kind}">${ICO[kind]}<div><span class="t">${LTITLE[kind]}</span><span class="src">${src}</span><p>${text}</p></div></div>`;done()}}}
+const BACK=(t,s)=>LINKB('back',t,s),NEXT=(t,s)=>LINKB('next',t,s),SIDE=(t,s)=>LINKB('side',t,s);
+function FIX(book,right,why){return{plain:1,wide:1,fix:1,fn:(el,done)=>{el.innerHTML=`<div class="fix"><div style="display:flex;gap:10px;align-items:center">${ICO.fix}<span class="t">تدقيق علمي: لمسة دقة على الملزمة</span></div><div class="row"><div><small>ورد في الملزمة</small>${book}</div><div><small>الأدق</small>${right}</div></div>${why?`<p>${why}</p>`:''}<p style="color:var(--soft);font-size:13.5px">الملاحظة للنقاش في القاعة، والقرار النهائي للمدربة.</p></div>`;done()}}}
+
+/* text */
+const EX=(t,lab='💡 من حياتك')=>`<div class="ex"><span class="exi">${lab}</span><div>${t}</div></div>`;
+const NM=t=>`<div class="nm">${t}</div>`;
+const HOW=(...a)=>`<div class="hh" style="font-weight:700;margin-top:8px">ماذا تفعلين؟</div><ol class="how">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const T=html=>(el,done)=>{el.innerHTML=html;done()};
+
+/* multiple choice */
+const MCQ=(q,opts,ans,why,bad)=>(el,done)=>{const ord=shuffle(opts.map((o,i)=>i));
+ const w=document.createElement('div');el.appendChild(w);
+ w.innerHTML=`<p style="font-weight:700;margin:0">${q}</p><div class="opts ${opts.some(o=>o.length>28)?'col':''}">${ord.map(i=>`<button data-i="${i}">${opts[i]}</button>`).join('')}</div><div class="msg"></div>`;
+ const m=w.querySelector('.msg');$$('.opts button',w).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+  if(i===ans){b.classList.add('good');$$('button',b.parentNode).forEach(x=>x.disabled=true);say(m,'g','صحيح! '+(why||''));done()}else{shake(b);say(m,'b',(bad&&bad[i])||'ليست هذه، فكّري مرة أخرى.')}})};
+/* several MCQs in one card */
+const MCQS=list=>(el,done)=>{let n=0;list.forEach(([q,o,a,w])=>{const d=document.createElement('div');d.style.marginBottom='12px';el.appendChild(d);MCQ(q,o,a,w)(d,()=>{if(++n===list.length)done()})})};
+
+/* true / false list */
+const TF=items=>(el,done)=>{let left=items.length;
+ el.innerHTML=`<p class="prog" style="margin-top:0"></p>`+items.map(([s],i)=>`<div class="pc" style="margin-bottom:10px" data-i="${i}"><p style="color:var(--ink);font-size:16px">${s}</p><div class="cats"><button data-v="1">صح ✓</button><button data-v="0">خطأ ✗</button></div><div class="msg"></div></div>`).join('');
+ const p=el.querySelector('.prog'),u=()=>p.textContent=left?`بقي ${left} من ${items.length}`:'أحسنتِ، اكتملت العبارات!';u();
+ $$('.pc',el).forEach(c=>{const [s,v,why]=items[+c.dataset.i],m=c.querySelector('.msg');$$('button',c).forEach(b=>b.onclick=()=>{if(c.classList.contains('done'))return;
+  if(+b.dataset.v===(v?1:0)){$$('button',c).forEach(x=>{x.classList.remove('bad');clearTimeout(x._sh)});b.classList.add('good');c.classList.add('done');left--;u();if(why)say(m,'g',why);if(!left)done()}else{shake(b);say(m,'b','راجعي العبارة جيدًا.')}})})};
+
+/* sort cards into categories */
+const SORT=(intro,cats,items)=>(el,done)=>{let left=items.length;
+ el.innerHTML=`<p style="margin-top:0">${intro} <span class="prog"></span></p><div class="cards">${shuffle(items.map((x,i)=>i)).map(i=>{const [n,k,d]=items[i];return `<div class="pc" data-k="${k}"><h4>${n}</h4>${d?`<p>${d}</p>`:''}<div class="cats">${cats.map(([ck,cl])=>`<button data-k="${ck}">${cl}</button>`).join('')}</div></div>`}).join('')}</div>`;
+ const p=el.querySelector('.prog'),u=()=>p.textContent=left?`بقي ${left}`:'اكتمل التصنيف!';u();
+ $$('.pc',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{if(c.classList.contains('done'))return;if(b.dataset.k===c.dataset.k){b.classList.add('good');c.classList.add('done');left--;u();if(!left)done()}else shake(b)}))};
+
+/* match left items with right answers */
+const MATCH=(intro,rows,note)=>(el,done)=>{const ans=shuffle([...new Set(rows.map(r=>r[1]))]);
+ el.innerHTML=`${intro?`<p style="margin-top:0">${intro}</p>`:''}<table class="t stack"><tbody>${rows.map(([l],i)=>`<tr><td style="width:45%">${l}</td><td><select data-i="${i}" style="width:100%"><option value="">اختاري…</option>${ans.map(a=>`<option>${esc(a)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table><button class="btn" style="margin-top:10px">تحققي</button><div class="msg"></div>`;
+ const m=el.querySelector('.msg');el.querySelector('.btn').onclick=()=>{let bad=0;$$('select',el).forEach(s=>{const g=s.value===rows[+s.dataset.i][1];s.style.outline=g?'3px solid var(--good)':'3px solid var(--bad)';if(!g)bad++});
+  if(bad)say(m,'b',`بقي ${bad} يحتاج مراجعة (المحاط بالأحمر).`);else{say(m,'g','مطابقة صحيحة كاملة! '+(note||''));done()}}};
+
+/* order steps */
+const ORDER=(intro,steps,fin)=>(el,done)=>{let n=0;
+ el.innerHTML=`<p style="margin-top:0">${intro}</p><div class="seq">${shuffle(steps.map((s,i)=>i)).map(i=>`<button data-i="${i}">${steps[i]}</button>`).join('')}</div><ol class="built"></ol><div class="msg"></div>`;
+ const m=el.querySelector('.msg'),o=el.querySelector('ol');$$('.seq button',el).forEach(b=>b.onclick=()=>{if(b.classList.contains('used'))return;
+  if(+b.dataset.i===n){clearTimeout(b._sh);b.classList.remove('bad');b.classList.add('used');o.insertAdjacentHTML('beforeend',`<li>${steps[n]}</li>`);n++;m.className='msg';if(n===steps.length){say(m,'g',fin||'ترتيب صحيح!');done()}}else{shake(b);say(m,'b','ليست هذه الخطوة التالية. ماذا يأتي قبلها؟')}})};
+
+/* fill-the-blank code: {{answer¦wrong¦wrong}} */
+function hiCode(s,lang){let h=esc(s);if(lang==='sql'){h=h.replace(/(&#39;.*?&#39;)/g,'<span class="st">$1</span>');h=h.replace(/\b(SELECT|FROM|WHERE|AND|OR|NOT|IN|IS|NULL|LIKE|BETWEEN|ORDER|BY|GROUP|HAVING|LIMIT|DISTINCT|AS|JOIN|INNER|LEFT|RIGHT|CROSS|ON|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|DATABASE|VIEW|INDEX|ALTER|ADD|DROP|PRIMARY|KEY|FOREIGN|REFERENCES|UNIQUE|DEFAULT|CHECK|USE|DESC|ASC|COUNT|SUM|AVG|MAX|MIN)\b/gi,'<span class="kw">$1</span>');return h.replace(/--.*$/,m=>'<span class="cm">'+m+'</span>')}const kw=lang==='py'?'def|return|if|elif|else|for|while|in|range|print|input|int|and|or|not|True|False|import':lang==='c'?'int|char|float|const|for|while|if|else|return|void|do':lang==='mm'?'flowchart|graph|TD|TB|BT|LR|RL':'REM|PRINT|INPUT|IF|THEN|GOTO|LET|END';
+ h=h.replace(/(&quot;.*?&quot;|&#39;.*?&#39;)/g,'<span class="st">$1</span>');h=h.replace(new RegExp('\\b('+kw+')\\b','g'),'<span class="kw">$1</span>');
+ h=h.replace(/(?<!&)#(?!\d+;).*$|\/\/.*$/,m=>'<span class="cm">'+m+'</span>');return h}
+const CODE=(lines,o={})=>(el,done)=>{const lang=o.lang||'py';
+ const html=lines.map(([l],i)=>{let out='',last=0;l.replace(/\{\{(.+?)\}\}/g,(m,g,idx)=>{out+=hiCode(l.slice(last,idx),lang);const op=g.split('¦');out+=`<select data-a="${esc(op[0])}" aria-label="فراغ"><option value="">؟</option>${shuffle(op).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select>`;last=idx+m.length});out+=hiCode(l.slice(last),lang);return `<div class="ln" data-i="${i}">${out||' '}</div>`}).join('');
+ el.innerHTML=`${o.intro?`<p style="margin-top:0">${o.intro}</p>`:''}<div class="code">${html}</div><div class="row2" style="margin-top:10px"><button class="btn">تحققي من الكود</button></div><div class="msg"></div><div class="msg i show exp">انقري أي سطر لتعرفي معناه.</div>`;
+ $$('.ln',el).forEach(d=>d.onclick=e=>{if(e.target.tagName==='SELECT')return;$$('.ln',el).forEach(x=>x.classList.remove('sel'));d.classList.add('sel');const [l,ex]=lines[+d.dataset.i];el.querySelector('.exp').innerHTML=`<code>${esc(l.replace(/\{\{(.+?)¦.*?\}\}/g,'$1'))}</code><br>${ex||'سطر تنظيمي.'}`});
+ $$('select',el).forEach(s=>s.onchange=()=>s.classList.remove('ok','no'));
+ const m=el.querySelector('.msg');el.querySelector('.btn').onclick=()=>{let bad=0;$$('select',el).forEach(s=>{const g=s.value===s.dataset.a;s.classList.toggle('ok',g);s.classList.toggle('no',!g);if(!g)bad++});
+  if(bad)say(m,'b',`بقي ${bad} فراغ يحتاج مراجعة (الأحمر).`);else{say(m,'g',o.ok||'الكود صحيح!');done()}}};
+
+/* scored quiz */
+const QUIZ=(qs,pass=.6)=>(el,done)=>{let qi=0,sc=0;const box=document.createElement('div');box.className='qz';el.appendChild(box);
+ const show=()=>{if(qi>=qs.length){const okk=sc/qs.length>=pass;box.innerHTML=`<p class="big">${sc} / ${qs.length}</p><p>${okk?(sc===qs.length?'علامة كاملة! ما شاء الله.':'أحسنتِ، فهمك متين.'):'راجعي المراحل السابقة ثم أعيدي المحاولة؛ المطلوب '+Math.ceil(pass*qs.length)+' إجابات صحيحة على الأقل.'}</p><button class="rq">أعيدي الاختبار</button>`;box.querySelector('.rq').onclick=()=>{qi=0;sc=0;show()};if(okk)done();return}
+  const [q,o,a]=qs[qi],ord=shuffle(o.map((x,i)=>i));box.innerHTML=`<p class="prog">السؤال ${qi+1} من ${qs.length} · النتيجة ${sc}</p><p class="q">${q}</p><div class="opts">${ord.map((i,k)=>`<button data-i="${i}">${AR[k]}. ${o[i]}</button>`).join('')}</div>`;
+  $$('.opts button',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('.opts button',box).forEach(x=>x.disabled=true);if(i===a){b.classList.add('good');sc++}else{b.classList.add('bad');box.querySelector(`[data-i="${a}"]`).classList.add('good')}setTimeout(()=>{qi++;show()},1100)})};show()};
+
+/* flowchart drawing helper: shape svg for a node type */
+function shape(type,x,y,w,h,txt,cls=''){const t=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" style="direction:rtl;unicode-bidi:plaintext">${esc(txt)}</text>`;
+ if(type==='term')return `<g class="${cls}"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="var(--fill)" stroke="currentColor" stroke-width="2"/>${t}</g>`;
+ if(type==='io')return `<g class="${cls}"><path d="M${x-w/2+14} ${y-h/2}h${w}l-14 ${h}h-${w}z" fill="var(--fill)" stroke="currentColor" stroke-width="2"/>${t}</g>`;
+ if(type==='dec')return `<g class="${cls}"><path d="M${x} ${y-h/2-8}l${w/2} ${h/2+8}l-${w/2} ${h/2+8}l-${w/2}-${h/2+8}z" fill="var(--fill)" stroke="currentColor" stroke-width="2"/>${t}</g>`;
+ return `<g class="${cls}"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="4" fill="var(--fill)" stroke="currentColor" stroke-width="2"/>${t}</g>`}
+
+/* ===== Quarter 2 shared kit: course labels, live Python runner, terminal, code view ===== */
+const C={"app": "مقدمة تطبيقات الحاسب · الربع الأول", "alg": "الخوارزميات والمنطق · الربع الأول", "adv": "تطبيقات الحاسب المتقدمة · الربع الثاني", "ict": "تكنولوجيا المعلومات والاتصالات · الربع الثاني", "cry": "أساسيات التشفير · الربع الثاني", "os1": "نظم التشغيل 1 · الربع الثالث", "iot": "أمن إنترنت الأشياء والحوسبة السحابية · الربع الرابع", "os2": "نظم التشغيل 2 · الربع الرابع", "cyb": "أساسيات الأمن السيبراني · الربع الرابع", "net": "الإنترنت وشبكات الحاسب · الربع الخامس", "py": "أساسيات البرمجة بلغة بايثون · الربع الخامس", "web": "مبادئ برمجة صفحات الإنترنت · الربع السادس", "nsec": "مقدمة في أمن الشبكات · الربع السادس", "crime": "الجريمة الإلكترونية ومخاطرها · الربع السادس", "ansec": "أمن شبكات الحاسب المتقدم · الربع السابع", "ait": "تكنولوجيا الذكاء الاصطناعي · الربع السابع", "egov": "أمن الحكومة الإلكترونية · الربع السابع", "hack": "الاختراق الأخلاقي وأساليب الحماية · الربع الثامن", "dfor": "مقدمة في الأدلة الجنائية الرقمية · الربع الثامن", "csel": "موضوعات مختارة في الأمن السيبراني · الربع الثامن"};
+
+/* read-only code listing with highlighting */
+const PRE=(code,lang='py')=>`<div class="code" style="cursor:default">${code.split('\n').map(l=>`<div class="ln" style="cursor:default">${hiCode(l,lang)||' '}</div>`).join('')}</div>`;
+/* predict-the-output question */
+const PRED=(code,q,opts,ans,why)=>(el,done)=>{el.innerHTML=PRE(code);const d=document.createElement('div');d.style.marginTop='10px';el.appendChild(d);MCQ(q,opts,ans,why)(d,done)};
+
+/* ---------- live Python (Pyodide, loaded once on first run) ---------- */
+const PYURL='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';let PYO=null;
+/* Python runs from the lab's own files (the viewer blocks downloads from other sites). PYHAVE = libraries this lab carries; null = no Python here */
+const pyCan=pk=>Array.isArray(PYHAVE)&&(pk||[]).every(p=>PYHAVE.includes(p));
+/* the viewer serves .txt but not .zip/.whl: the files are stored with .txt added, so requests are pointed there */
+function pyFetch(){return;window.__pyf=1;const of=window.fetch.bind(window);window.fetch=(u,o)=>{const s=typeof u==='string'?u:(u&&u.url)||String(u);if(s.startsWith(PYURL)&&/\.(whl|zip)$/.test(s))return of(s+'.txt',o);return of(u,o)}}
+function loadPy(stat){if(PYO)return PYO;pyFetch();PYO=new Promise((res,rej)=>{let t=setTimeout(()=>rej(new Error('slow')),180000);
+ const go=()=>window.loadPyodide({indexURL:PYURL}).then(p=>{clearTimeout(t);res(p)},e=>{clearTimeout(t);rej(e)});
+ if(window.loadPyodide){go();return}stat&&stat('جارٍ تجهيز بايثون داخل الصفحة (أول مرة فقط، قد تستغرق دقيقة)…');
+ const s=document.createElement('script');s.src=PYURL+'pyodide.js';s.onload=go;s.onerror=()=>{clearTimeout(t);rej(new Error('net'))};document.head.appendChild(s)});PYO.catch(()=>{PYO=null});return PYO}
+const ERRAR={SyntaxError:'خطأ لغوي: صياغة السطر لا تتبع قواعد بايثون (قوس أو نقطتان : أو علامة تنصيص ناقصة).',IndentationError:'خطأ في الإزاحة: الأسطر داخل الكتلة يجب أن تبدأ بالمسافة البادئة نفسها (4 مسافات).',NameError:'استخدمتِ اسمًا لم يُعرَّف بعد، أو كتبتِه بحالة أحرف مختلفة (بايثون تميّز بين note وNote).',TypeError:'نوع القيمة لا يناسب العملية، أو عدد المعاملات الممرَّرة للدالة غير صحيح.',IndexError:'رقم الخانة (index) خارج حدود القائمة أو النص.',KeyError:'المفتاح غير موجود في القاموس.',ValueError:'النوع صحيح لكن القيمة غير مقبولة، مثل int("abc").',ZeroDivisionError:'قسمة على صفر.',AttributeError:'الكائن لا يملك هذا التابع أو الخاصية.',FileNotFoundError:'الملف غير موجود في المسار المطلوب.',ModuleNotFoundError:'المكتبة غير مثبتة أو اسمها مكتوب خطأ.',FileExistsError:'الملف أو المجلد موجود مسبقًا.',UnboundLocalError:'استخدمتِ متغيرًا محليًا قبل إسناد قيمة له.'};
+/* RUN({code, task, out, check(stdout), err:'TypeError', stdin:[..], pkgs:[..], rows}) */
+const RUN=(o)=>(el,done)=>{const orig=o.code.trim();
+ el.innerHTML=`${o.task?`<p style="margin-top:0">${o.task}</p>`:''}<textarea class="pyed" spellcheck="false" rows="${o.rows||Math.min(16,orig.split('\n').length+1)}" aria-label="محرر بايثون">${esc(orig)}</textarea>
+ ${o.stdin?`<label class="stdin">مدخلات input() (سطر لكل قيمة): <input value="${esc(o.stdin.join(' | '))}"></label>`:''}
+ <div class="row2" style="margin-top:8px"><button class="btn run">▶ شغّلي</button><button class="rst">استعيدي الكود الأصلي</button><span class="pill py-st">${pyCan(o.pkgs)?'بايثون حقيقي داخل الصفحة':'ناتج محفوظ من تشغيل حقيقي'}</span></div>
+ <pre class="console out" aria-live="polite">الناتج يظهر هنا بعد التشغيل.</pre><div class="msg"></div>`;
+ const ta=el.querySelector('textarea'),con=el.querySelector('.out'),m=el.querySelector('.msg'),st=el.querySelector('.py-st');
+ ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('    ',s,ta.selectionEnd,'end')}});
+ el.querySelector('.rst').onclick=()=>{ta.value=orig;con.textContent='الناتج يظهر هنا بعد التشغيل.';m.className='msg'};
+ const judge=(out,errName)=>{if(o.err){if(errName===o.err){say(m,'g',o.ok||`ظهر الخطأ المتوقَّع <b>${o.err}</b>. ${ERRAR[o.err]||''}`);done()}else say(m,'i',o.hintErr||`المهمة أن تظهر رسالة <b>${o.err}</b>.`);return}
+  if(errName){say(m,'b',`<b>${errName}</b>: ${ERRAR[errName]||'راجعي السطر المشار إليه.'}`);return}
+  if(!o.check||o.check(out)){say(m,'g',o.ok||'تم التشغيل بنجاح! جرّبي تعديل القيم وأعيدي التشغيل لتري الفرق.');done()}else say(m,'i',o.hint||'اشتغل الكود، لكن الناتج لا يطابق المطلوب بعد. عدّلي وأعيدي.')};
+ el.querySelector('.run').onclick=async()=>{const b=el.querySelector('.run');b.disabled=true;con.textContent='…';
+  if(!pyCan(o.pkgs)){const big=(o.pkgs||[]).filter(p=>!(PYHAVE||[]).includes(p));say(m,'i',`مكتبة <b dir="ltr">${big.join('، ')}</b> كبيرة جدًا على المتصفح، لذلك نعرض لكِ <b>الناتج الحقيقي لهذا الكود محفوظًا</b> من تشغيله على حاسب. لتجربيه بنفسك: انسخي الكود والصقيه في <b>Google Colab</b> أو Jupyter.`);
+   con.textContent=o.out||'(يظهر الناتج عند التشغيل في Colab)';const oi=el.querySelector('.pyimg');if(oi)oi.remove();if(o.outImg){const im=document.createElement('img');im.className='pyimg';im.alt='الرسم الناتج';im.src=o.outImg;con.after(im)}b.disabled=false;done();return}
+  try{const py=await loadPy(t=>con.textContent=t);st.textContent='المفسّر جاهز ✓';
+   if(o.pkgs){con.textContent='جارٍ تحميل المكتبة '+o.pkgs.join('، ')+'…';await py.loadPackage(o.pkgs)}
+   let out='';const dec=new TextDecoder(),w={write:buf=>{out+=dec.decode(buf);return buf.length}};py.setStdout(w);py.setStderr(w);
+   const inp=el.querySelector('.stdin input'),lines=inp?inp.value.split('|').map(s=>s.trim()):[];py.setStdin({stdin:()=>{const v=lines.shift();if(v===undefined)return null;out+=v+'\n';return v}});
+   if(o.files)Object.entries(o.files).forEach(([n,t])=>{const d=n.includes('/')?n.slice(0,n.lastIndexOf('/')):'';if(d)py.FS.mkdirTree(d.startsWith('/')?d:py.FS.cwd()+'/'+d);py.FS.writeFile(n,typeof t==='string'&&t.startsWith('b64:')?Uint8Array.from(atob(t.slice(4)),c=>c.charCodeAt(0)):t)});
+   if(o.pkgs&&o.pkgs.includes('matplotlib'))py.runPython("import matplotlib\nmatplotlib.use('Agg')\nimport warnings\nwarnings.filterwarnings('ignore')\nimport matplotlib.pyplot as _p\n_p.close('all')");
+   const g=py.globals.get('dict')();let errName=null;
+   try{await py.runPythonAsync(ta.value,{globals:g});py.runPython('import sys;sys.stdout.flush()')}
+   catch(e){const msg=String(e.message||e).trim().split('\n'),ln=[...String(e.message).matchAll(/File "<exec>", line (\d+)/g)].pop(),last=msg[msg.length-1];const el2=msg.filter(x=>/^\w+(Error|Exception|Interrupt)\b/.test(x)).pop()||last;errName=(el2.match(/^(\w+(Error|Exception|Interrupt))/)||[])[1]||'Error';out+=(ln?`السطر ${ln[1]}\n`:'')+el2;
+    if(o.pkgs&&(errName==='ModuleNotFoundError'||/loading-packages/.test(String(e.message))))throw new Error('pkg')}
+   try{g.destroy()}catch(e){}
+   con.textContent=out||(o.plot?'(رسم بياني)':'(لا يوجد ناتج مطبوع)');const oi=el.querySelector('.pyimg');if(oi)oi.remove();
+   if(o.plot&&!errName){const b64=py.runPython("import sys\n_r=''\nif 'matplotlib.pyplot' in sys.modules:\n    import matplotlib.pyplot as plt, io, base64\n    if plt.get_fignums():\n        _b=io.BytesIO(); plt.savefig(_b,format='png',dpi=80,bbox_inches='tight'); plt.close('all'); _r=base64.b64encode(_b.getvalue()).decode()\n_r");
+    if(b64){const im=document.createElement('img');im.className='pyimg';im.alt='الرسم الناتج';im.src='data:image/png;base64,'+b64;con.after(im)}}
+   judge(out,errName)}
+  catch(e){con.innerHTML='';say(m,'i',(e&&e.message==='pkg'?'تعذّر تحميل المكتبة الآن.':'تعذّر تجهيز بايثون الآن (الاتصال بطيء أو متقطع).')+' هذا هو الناتج المتوقَّع، وجرّبي الكود لاحقًا في IDLE أو PyCharm:');
+   con.textContent=o.out||'(يظهر الناتج عند التشغيل الفعلي)';const oi=el.querySelector('.pyimg');if(oi)oi.remove();if(o.outImg){const im=document.createElement('img');im.className='pyimg';im.alt='الرسم المتوقع';im.src=o.outImg;con.after(im)}done()}
+  finally{b.disabled=false}}};
+
+/* ---------- terminal simulator: steps [regex, output, hint, newPrompt] ---------- */
+const TERM=(o)=>(el,done)=>{let k=0,prompt=o.prompt||'PS C:\\>';
+ el.innerHTML=`${o.intro?`<p style="margin-top:0">${o.intro}</p>`:''}<div class="term"><div class="tbar"><i></i><i></i><i></i><span>${o.title||'Windows PowerShell (Administrator)'}</span></div><pre class="tout"></pre><div class="tin"><span class="tp"></span><input spellcheck="false" autocomplete="off" aria-label="اكتبي الأمر ثم Enter"></div></div>
+ <div class="row2" style="margin-top:8px"><span class="pill tstep"></span><button class="thint">تلميح</button></div><div class="msg"></div>`;
+ const out=el.querySelector('.tout'),inp=el.querySelector('input'),m=el.querySelector('.msg'),tp=el.querySelector('.tp'),ts=el.querySelector('.tstep');
+ const u=()=>{tp.textContent=prompt+' ';ts.textContent=k<o.steps.length?`الخطوة ${k+1} من ${o.steps.length}: ${o.steps[k][3]||''}`:'اكتملت الأوامر ✓';out.scrollTop=1e6};
+ out.textContent=o.banner||'';u();
+ el.querySelector('.thint').onclick=()=>{if(k>=o.steps.length)return;inp.value=o.steps[k][2];inp.focus();say(m,'i','وضعتُ الأمر في السطر، اقرئيه ثم اضغطي Enter.')};
+ inp.onkeydown=e=>{if(e.key!=='Enter')return;const v=inp.value.trim();inp.value='';if(!v)return;out.textContent+=`${prompt} ${v}\n`;
+  if(k>=o.steps.length){out.textContent+='\n';u();return}const s=o.steps[k];
+  if(s[0].test(v)){out.textContent+=(s[1]?s[1]+'\n':'');if(s[4])prompt=s[4];k++;m.className='msg';u();if(k===o.steps.length){say(m,'g',o.fin||'أحسنتِ!');done()}}
+  else{out.textContent+=(o.err||"The term is not recognized as the name of a cmdlet, or the command is incomplete.")+'\n';say(m,'b','الأمر غير متوقَّع في هذه الخطوة. انظري وصف الخطوة، أو استعيني بالتلميح.');u()}};
+ inp.onfocus=()=>{};el.querySelector('.term').onclick=()=>inp.focus()};
+
+/* ===== Cyber diploma shared kit: illustrations, journey map, cases, red-flag spotting, real-world cards ===== */
+(function(){const st=document.createElement('style');st.textContent=`
+.fig{border-radius:20px;background:var(--fill);border:1px solid var(--line);padding:10px;text-align:center}
+.fig svg{width:100%;height:auto;max-height:300px;display:block;margin:auto}
+.fig .cap{font-size:14.5px;color:var(--soft);margin-top:6px;line-height:1.7}
+.jr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.jr .col{border-radius:18px;padding:12px;border:2px solid var(--line)}
+.jr .col h4{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:6px}
+.jr .it{border-radius:12px;padding:8px 10px;margin-bottom:6px;background:var(--pcs);font-size:14.5px;line-height:1.7}
+.jr .it b{display:block;font-size:13px;color:var(--main)}
+.jr .now{background:var(--main);color:#fff;border-color:var(--main)}.jr .now .it{background:rgba(255,255,255,.16)}.jr .now .it b{color:#fff}
+.cs{border-radius:16px;padding:12px;border:2px solid var(--line);background:var(--fill)}
+.cs .story{line-height:1.9}.cs .stp{margin-top:10px;padding:10px;border-radius:12px;background:var(--pcs)}
+.cs .opts{display:grid;gap:6px;margin-top:8px}.cs .opts button{text-align:start}
+.sp .seg{cursor:pointer;border-radius:6px;padding:1px 3px;transition:.2s;border-bottom:2px dotted var(--soft)}
+.sp .seg.hit{background:light-dark(#fae8e9,#4a1a1c);border-bottom-color:var(--bad)}.sp .seg.miss{background:light-dark(#e9f0f9,#10233a);border-bottom-color:var(--good)}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.fl .cd{perspective:900px;min-height:170px;cursor:pointer}
+.fl .in{position:relative;width:100%;height:100%;min-height:170px;transition:transform .55s;transform-style:preserve-3d}
+.fl .cd.on .in{transform:rotateY(180deg)}
+.fl .fc,.fl .bc{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:6px;line-height:1.7}
+.fl .fc{background:var(--main);color:#fff;text-align:center;font-weight:800}.fl .fc .em{font-size:34px}
+.fl .bc{background:var(--fill);border:2px solid var(--main);transform:rotateY(180deg);font-size:14px;overflow:auto}
+.pathv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.pathv .nd{border-radius:12px;padding:8px 12px;background:var(--pcs);font-weight:700}.pathv .ar{color:var(--soft);font-size:20px}
+`;document.head.appendChild(st)})();
+
+/* ---------- icon library (draw at x,y with size s ~ 60) ---------- */
+const IC={
+ laptop:(x,y,s=60,c='#2c67af')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="8" y="8" width="44" height="30" rx="3" fill="${c}"/><rect x="12" y="12" width="36" height="22" rx="2" fill="#ecf2fa"/><path d="M2 42h56l-4 8H6z" fill="#495057"/></g>`,
+ server:(x,y,s=60,c='#343a40')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})">${[0,1,2].map(i=>`<rect x="12" y="${4+i*18}" width="36" height="15" rx="3" fill="${c}"/><circle cx="20" cy="${11.5+i*18}" r="2.5" fill="#6a9cda"/><rect x="28" y="${10+i*18}" width="15" height="3" rx="1" fill="#adb5bd"/>`).join('')}</g>`,
+ phone:(x,y,s=60,c='#1b222b')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="17" y="2" width="26" height="56" rx="6" fill="${c}"/><rect x="20" y="8" width="20" height="40" rx="2" fill="#dbe6f4"/><circle cx="30" cy="53" r="2.5" fill="#868e96"/></g>`,
+ router:(x,y,s=60,c='#275c9c')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><ellipse cx="30" cy="38" rx="26" ry="10" fill="#17355a"/><rect x="4" y="26" width="52" height="12" fill="${c}"/><ellipse cx="30" cy="26" rx="26" ry="10" fill="#6a9cda"/><path d="M20 26h20M30 20v12" stroke="#fff" stroke-width="3"/></g>`,
+ sw:(x,y,s=60,c='#1d4473')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="4" y="20" width="52" height="20" rx="4" fill="${c}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${9+i*7.5}" y="28" width="5" height="5" fill="#cedef1"/>`).join('')}</g>`,
+ cloud:(x,y,s=60,c='#8db4e3')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M16 44a12 12 0 0 1 2-24a15 15 0 0 1 28 4a10 10 0 0 1 2 20z" fill="${c}"/></g>`,
+ lock:(x,y,s=60,c='#2b568a')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M18 26v-8a12 12 0 0 1 24 0v8" fill="none" stroke="${c}" stroke-width="6"/><rect x="12" y="26" width="36" height="28" rx="5" fill="${c}"/><circle cx="30" cy="38" r="4" fill="#fff"/><rect x="28.5" y="40" width="3" height="8" fill="#fff"/></g>`,
+ unlock:(x,y,s=60,c='#d23f46')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M18 26v-8a12 12 0 0 1 24 0" fill="none" stroke="${c}" stroke-width="6"/><rect x="12" y="26" width="36" height="28" rx="5" fill="${c}"/><circle cx="30" cy="38" r="4" fill="#fff"/></g>`,
+ shield:(x,y,s=60,c='#2b568a')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M30 4l22 8v16c0 14-10 23-22 28C18 51 8 42 8 28V12z" fill="${c}"/><path d="M20 30l7 7l13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+ user:(x,y,s=60,c='#5a92d6')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="30" cy="18" r="11" fill="${c}"/><path d="M8 56a22 22 0 0 1 44 0z" fill="${c}"/></g>`,
+ attacker:(x,y,s=60,c='#212529')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M10 56c0-18 8-26 20-26s20 8 20 26z" fill="${c}"/><path d="M14 30c0-16 6-26 16-26s16 10 16 26z" fill="${c}"/><ellipse cx="30" cy="24" rx="9" ry="8" fill="#495057"/><rect x="24" y="22" width="4" height="2.5" fill="#e3878c"/><rect x="32" y="22" width="4" height="2.5" fill="#e3878c"/></g>`,
+ doc:(x,y,s=60,c='#495057')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M14 4h22l12 12v40H14z" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M36 4v12h12" fill="none" stroke="${c}" stroke-width="3"/>${[24,32,40,48].map(yy=>`<rect x="20" y="${yy}" width="${yy===48?14:22}" height="3" rx="1" fill="#adb5bd"/>`).join('')}</g>`,
+ db:(x,y,s=60,c='#275c9c')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M10 14v32c0 5 9 9 20 9s20-4 20-9V14" fill="${c}"/><ellipse cx="30" cy="14" rx="20" ry="8" fill="#6a9cda"/><path d="M10 26c0 5 9 9 20 9s20-4 20-9M10 37c0 5 9 9 20 9s20-4 20-9" fill="none" stroke="#b9d0eb" stroke-width="2"/></g>`,
+ globe:(x,y,s=60,c='#3072c2')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="30" cy="30" r="24" fill="${c}"/><path d="M6 30h48M30 6c-12 14-12 34 0 48M30 6c12 14 12 34 0 48M10 18h40M10 42h40" fill="none" stroke="#dbe6f4" stroke-width="2"/></g>`,
+ fw:(x,y,s=60,c='#3173c3')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})">${[0,1,2,3].map(r=>[0,1,2].map(cc=>`<rect x="${6+cc*16+(r%2)*8}" y="${8+r*12}" width="14" height="10" fill="${c}" stroke="#fff"/>`).join('')).join('')}</g>`,
+ camera:(x,y,s=60,c='#495057')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="8" y="18" width="36" height="22" rx="5" fill="${c}"/><circle cx="26" cy="29" r="7" fill="#8db4e3"/><path d="M44 24l10-6v22l-10-6z" fill="${c}"/></g>`,
+ bug:(x,y,s=60,c='#d23f46')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><ellipse cx="30" cy="34" rx="13" ry="17" fill="${c}"/><circle cx="30" cy="16" r="7" fill="${c}"/><path d="M17 28l-9-4M17 38h-10M17 46l-8 5M43 28l9-4M43 38h10M43 46l8 5" stroke="${c}" stroke-width="3"/><path d="M30 20v30" stroke="#fff" stroke-width="2"/></g>`,
+ key:(x,y,s=60,c='#3071c0')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="18" cy="30" r="11" fill="none" stroke="${c}" stroke-width="6"/><path d="M29 30h26M47 30v9M53 30v7" stroke="${c}" stroke-width="6"/></g>`,
+ building:(x,y,s=60,c='#495057')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="12" y="8" width="36" height="48" fill="${c}"/>${[0,1,2,3].map(r=>[0,1,2].map(cc=>`<rect x="${17+cc*10}" y="${13+r*10}" width="6" height="6" fill="#85aee0"/>`).join('')).join('')}</g>`,
+ mag:(x,y,s=60,c='#275c9c')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="25" cy="25" r="15" fill="#ecf2fa" stroke="${c}" stroke-width="6"/><path d="M36 36l16 16" stroke="${c}" stroke-width="8" stroke-linecap="round"/></g>`,
+ mail:(x,y,s=60,c='#2e6db9')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="6" y="14" width="48" height="32" rx="4" fill="${c}"/><path d="M6 16l24 18l24-18" fill="none" stroke="#fff" stroke-width="3"/></g>`,
+ chip:(x,y,s=60,c='#3d7ac4')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="14" y="14" width="32" height="32" rx="4" fill="${c}"/>${[0,1,2,3].map(i=>`<path d="M${20+i*7} 6v8M${20+i*7} 46v8M6 ${20+i*7}h8M46 ${20+i*7}h8" stroke="${c}" stroke-width="3"/>`).join('')}<rect x="22" y="22" width="16" height="16" fill="#e3ecf7"/></g>`,
+ wifi:(x,y,s=60,c='#24548e')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="30" cy="46" r="5" fill="${c}"/>${[12,22,32].map(r=>`<path d="M${30-r} ${46-r*.7}a${r} ${r} 0 0 1 ${2*r} 0" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>`,
+ scale:(x,y,s=60,c='#c52e36')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M30 6v44M12 14h36" stroke="${c}" stroke-width="4"/><path d="M12 14l-8 16h16zM48 14l-8 16h16z" fill="${c}" opacity=".6"/><rect x="18" y="50" width="24" height="6" rx="2" fill="${c}"/></g>`,
+ gear:(x,y,s=60,c='#495057')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="30" cy="30" r="15" fill="none" stroke="${c}" stroke-width="8" stroke-dasharray="7 4"/><circle cx="30" cy="30" r="6" fill="${c}"/></g>`};
+/* scene: nodes [[icon,x,y,label,color?,size?]], links [[i,j,label?,style?('dash'|'red'|'green'|'lock')]] on a 600x260 canvas */
+const SCN=(nodes0,links=[],o={})=>{const nodes=o.ltr?nodes0:nodes0.map(n=>{const c=n.slice();c[1]=600-c[1];return c});const H=o.h||Math.max(...nodes.map(n=>n[2]+(n[5]||56)/2+40));const L=links.map(([a,b,t,sty])=>{const A=nodes[a],B=nodes[b];const col=sty==='red'?'#d23f46':sty==='green'?'#2b568a':sty==='lock'?'#2b568a':'#868e96';const mx=(A[1]+B[1])/2,my=(A[2]+B[2])/2;
+  return `<line x1="${A[1]}" y1="${A[2]}" x2="${B[1]}" y2="${B[2]}" stroke="${col}" stroke-width="${sty==='lock'?6:3}" ${sty==='dash'||sty==='red'?'stroke-dasharray="7 5"':''} opacity=".85"/>${t?`<rect x="${mx-t.length*4.2-6}" y="${my-12}" width="${t.length*8.4+12}" height="22" rx="11" fill="var(--card,#fff)" stroke="${col}"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${col}" style="direction:rtl;unicode-bidi:plaintext">${t}</text>`:''}${sty==='lock'?IC.lock(mx,my-24,26):''}`}).join('');
+ const N=nodes.map(([ic,x,y,t,c,s])=>`<circle cx="${x}" cy="${y}" r="${(s||56)/2+8}" fill="var(--pcs,#eef)" opacity=".7"/>${IC[ic](x,y,s||56,c)}${t?`<text x="${x}" y="${y+(s||56)/2+24}" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor" style="direction:rtl;unicode-bidi:plaintext">${t}</text>`:''}`).join('');
+ return `<svg viewBox="0 0 600 ${H}" xmlns="http://www.w3.org/2000/svg" role="img">${L}${N}</svg>`};
+function FIG(svg,cap){return{plain:1,wide:1,fn:(el,done)=>{el.innerHTML=`<figure class="fig" style="margin:0">${svg}${cap?`<figcaption class="cap">${cap}</figcaption>`:''}</figure>`;done()}}}
+const PATHV=(...steps)=>`<div class="pathv">${steps.map((s,i)=>(i?'<span class="ar">←</span>':'')+`<span class="nd">${s}</span>`).join('')}</div>`;
+
+/* journey map: prev [[key,text]], side [[key,text]], next [[key,text]], now text */
+function JOURNEY(prev,now,side,next){return{plain:1,wide:1,fn:(el,done)=>{const it=a=>a.map(([k,t])=>`<div class="it"><b>${(C[k]||k)}</b>${t}</div>`).join('');
+ el.innerHTML=`<div class="card" style="box-shadow:none;border:0;padding:0"><h3 style="margin:0 0 10px">🧭 رحلتك في الدبلوم: أين يقع هذا المقرر؟</h3><div class="jr">
+ <div class="col"><h4>📚 ما تعلمتِه سابقًا وستستخدمينه هنا</h4>${it(prev)||'<div class="it">هذا من أوائل مقررات الدبلوم: تبدئين البناء هنا.</div>'}</div>
+ <div class="col now"><h4>📍 الآن في هذا المقرر</h4><div class="it">${now}</div>${side.length?`<h4 style="margin-top:10px">🤝 في الربع نفسه</h4>${it(side)}`:''}</div>
+ <div class="col"><h4>🚀 ما ينتظرك لاحقًا ويبني على هذا</h4>${it(next)||'<div class="it">هذا ختام الدبلوم: كل ما سبق يلتقي هنا في التدريب الميداني.</div>'}</div></div></div>`;done()}}}
+
+/* case study: {story, steps:[[q,[opts],ansIndex,feedback]], fin, img} — options shuffled */
+const CASE=o=>(el,done)=>{let i=0,fd=false,score=0;
+ el.innerHTML=`<div class="cs">${o.img||''}<div class="story">${o.story}</div><div class="stps"></div></div><div class="msg"></div>`;const m=el.querySelector('.msg'),box=el.querySelector('.stps');
+ const show=()=>{if(i>=o.steps.length){box.insertAdjacentHTML('beforeend',`<div class="stp" style="background:light-dark(#ecf2fa,#121f30)"><b>🏁 نهاية الحالة</b> · ${o.fin}</div>`);if(!fd){fd=true;done()}return}const [q,opts,a,fb]=o.steps[i];
+  const d=document.createElement('div');d.className='stp';d.innerHTML=`<b>القرار ${i+1}/${o.steps.length}:</b> ${q}<div class="opts">${opts.map((t,k)=>[t,k]).sort(()=>Math.random()-.5).map(([t,k])=>`<button class="btn" data-k="${k}" style="background:var(--card);color:var(--ink);border:2px solid var(--line)">${t}</button>`).join('')}</div>`;box.appendChild(d);
+  $$('button',d).forEach(b=>b.onclick=()=>{if(+b.dataset.k===a){$$('button',d).forEach(x=>x.disabled=true);b.style.borderColor='var(--good)';say(m,'g','✓ '+fb);i++;setTimeout(show,400)}else{b.style.borderColor='var(--bad)';b.disabled=true;say(m,'b','ليس الأفضل. فكّري: ما الذي يقلل الضرر ويحفظ الأدلة ويحترم النظام؟');shake(b)}})};show()};
+
+/* spot red flags: parts [[text,isFlag,why]], need = flags to find */
+const SPOT=o=>(el,done)=>{const flags=o.parts.filter(p=>p[1]).length,need=o.need||flags;let got=0,wrong=0,fd=false;
+ el.innerHTML=`${o.intro?`<p style="margin-top:0">${o.intro}</p>`:''}<div class="card sp" style="box-shadow:none;border:2px solid var(--line);padding:12px;line-height:2.1;${o.ltr?'direction:ltr;text-align:left;font-family:\'JetBrains Mono\',monospace;font-size:13.5px;white-space:pre-wrap':''}">${o.parts.map((p,i)=>`<span class="seg" data-i="${i}">${p[0]}</span>`).join(o.ltr?'':' ')}</div><div class="mini cnt" style="margin-top:6px"></div><div class="msg"></div>`;
+ const m=el.querySelector('.msg'),cnt=el.querySelector('.cnt');const upd=()=>cnt.textContent=`اكتشفتِ ${got} من ${need} · اختيارات خاطئة: ${wrong}`;upd();
+ $$('.seg',el).forEach(s=>s.onclick=()=>{if(s.classList.contains('hit')||s.classList.contains('miss'))return;const p=o.parts[+s.dataset.i];if(p[1]){s.classList.add('hit');got++;say(m,'g','🚩 '+p[2])}else{s.classList.add('miss');wrong++;say(m,'i','✓ هذا الجزء سليم'+(p[2]?': '+p[2]:'.'))}upd();if(got>=need&&!fd){fd=true;setTimeout(()=>say(m,'g',o.fin||'اكتشفتِ كل المؤشرات!'),900);done()}})};
+
+/* real-world flip cards: [[emoji,front,back]] */
+const FLIPS=cards=>(el,done)=>{const seen=new Set();let fd=false;el.innerHTML=`<p style="margin-top:0" class="mini">انقري كل بطاقة لتقلبيها:</p><div class="fl">${cards.map((c,i)=>`<div class="cd" data-i="${i}" tabindex="0" role="button"><div class="in"><div class="fc"><span class="em">${c[0]}</span>${c[1]}</div><div class="bc">${c[2]}</div></div></div>`).join('')}</div>`;
+ $$('.cd',el).forEach(c=>{const f=()=>{c.classList.toggle('on');seen.add(c.dataset.i);if(seen.size===cards.length&&!fd){fd=true;done()}};c.onclick=f;c.onkeydown=e=>{if(e.key==='Enter')f()}})};
+
+/* ===== Artificial Intelligence Technology (+ Prolog practical) ===== */
+const ART=(bg,inner)=>`<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="${bg}"/>${inner}</svg>`;
+
+/* ---------- tiny Prolog ---------- */
+const PL=(()=>{
+ function lex(s){const T=[];let i=0;const sym='+-*/\\^<>=~:.?@#&$';while(i<s.length){const c=s[i];
+  if(/\s/.test(c)){i++;continue}if(c==='%'){while(i<s.length&&s[i]!=='\n')i++;continue}
+  if(/[0-9]/.test(c)){let j=i;while(/[0-9]/.test(s[j]||''))j++;if(s[j]==='.'&&/[0-9]/.test(s[j+1]||'')){j++;while(/[0-9]/.test(s[j]||''))j++}T.push({t:'num',v:+s.slice(i,j)});i=j;continue}
+  if(/[A-Z_]/.test(c)){let j=i;while(/[A-Za-z0-9_]/.test(s[j]||''))j++;T.push({t:'var',v:s.slice(i,j)});i=j;continue}
+  if(/[a-z]/.test(c)){let j=i;while(/[A-Za-z0-9_]/.test(s[j]||''))j++;T.push({t:'atom',v:s.slice(i,j)});i=j;continue}
+  if(c==="'"){let j=i+1;while(j<s.length&&s[j]!=="'")j++;T.push({t:'atom',v:s.slice(i+1,j)});i=j+1;continue}
+  if('(),[]|!;'.includes(c)){T.push({t:'p',v:c});i++;continue}
+  if(c==='.'&&(i+1>=s.length||/\s|%/.test(s[i+1]))){T.push({t:'end'});i++;continue}
+  if(sym.includes(c)){let j=i;while(j<s.length&&sym.includes(s[j])&&!(s[j]==='.'&&(j+1>=s.length||/\s/.test(s[j+1]))))j++;T.push({t:'atom',v:s.slice(i,j),op:1});i=j;continue}
+  throw new Error('حرف غير معروف: '+c)}return T}
+ const OPS={':-':[1200,'xfx'],';':[1100,'xfy'],',':[1000,'xfy'],'=':[700,'xfx'],'\\=':[700,'xfx'],'==':[700,'xfx'],'\\==':[700,'xfx'],'is':[700,'xfx'],'<':[700,'xfx'],'>':[700,'xfx'],'=<':[700,'xfx'],'>=':[700,'xfx'],'=:=':[700,'xfx'],'=\\=':[700,'xfx'],'+':[500,'yfx'],'-':[500,'yfx'],'*':[400,'yfx'],'/':[400,'yfx'],'mod':[400,'yfx'],'div':[400,'yfx'],'//':[400,'yfx']};
+ function parser(T){let k=0;const pk=()=>T[k],nx=()=>T[k++];
+  const opOf=t=>t&&((t.t==='atom'&&OPS[t.v])||(t.t==='p'&&(t.v===','||t.v===';')&&OPS[t.v]))?OPS[t.v]:null;
+  function prim(vars){const t=nx();if(!t)throw new Error('نهاية غير متوقعة: هل نسيتِ النقطة أو قوسًا؟');
+   if(t.t==='num')return{n:t.v};if(t.t==='var'){if(t.v==='_')return{v:'_'+(k)};return vars[t.v]||(vars[t.v]={v:t.v})}
+   if(t.t==='p'&&t.v==='('){const e=expr(1200,vars);const c=nx();if(!c||c.v!==')')throw new Error('قوس ) مفقود');return e}
+   if(t.t==='p'&&t.v==='['){if(pk()&&pk().v===']'){nx();return{f:'[]',a:[]}}const items=[expr(999,vars)];while(pk()&&pk().v===','){nx();items.push(expr(999,vars))}let tail={f:'[]',a:[]};if(pk()&&pk().v==='|'){nx();tail=expr(999,vars)}if(!pk()||pk().v!==']')throw new Error('قوس ] مفقود');nx();return items.reduceRight((tl,h)=>({f:'.',a:[h,tl]}),tail)}
+   if(t.t==='p'&&t.v==='!')return{f:'!',a:[]};
+   if(t.t==='atom'){if(t.v==='-'&&pk()&&pk().t==='num'){return{n:-nx().v}}if(t.v==='\\+'){return{f:'\\+',a:[expr(900,vars)]}}
+    if(pk()&&pk().t==='p'&&pk().v==='('){nx();const a=[expr(999,vars)];while(pk()&&pk().v===','){nx();a.push(expr(999,vars))}const c=nx();if(!c||c.v!==')')throw new Error('قوس ) مفقود بعد '+t.v);return{f:t.v,a}}return{f:t.v,a:[]}}
+   throw new Error('رمز غير متوقع: '+(t.v||t.t))}
+  function expr(max,vars){let l=prim(vars),lp=0;for(;;){const t=pk(),o=opOf(t);if(!o||o[0]>max)break;const [p,ty]=o;if(lp>(ty==='yfx'?p:p-1))break;nx();const r=expr(ty==='xfy'?p:p-1,vars);l={f:t.v,a:[l,r]};lp=p}return l}
+  return{clause(){const vars={};const e=expr(1200,vars);const t=nx();if(!t||t.t!=='end')throw new Error('كل جملة يجب أن تنتهي بنقطة .');return e},done:()=>k>=T.length}}
+ const deref=(t,b)=>{while(t.v!==undefined&&b.has(t.v))t=b.get(t.v);return t};
+ function unify(x,y,b){x=deref(x,b);y=deref(y,b);if(x.v!==undefined){if(y.v!==undefined&&y.v===x.v)return b;const n=new Map(b);n.set(x.v,y);return n}if(y.v!==undefined){const n=new Map(b);n.set(y.v,x);return n}
+  if(x.n!==undefined||y.n!==undefined)return x.n===y.n?b:null;if(x.f!==y.f||x.a.length!==y.a.length)return null;for(let i=0;i<x.a.length;i++){b=unify(x.a[i],y.a[i],b);if(!b)return null}return b}
+ const res=(t,b)=>{t=deref(t,b);if(t.f&&t.a.length)return{f:t.f,a:t.a.map(x=>res(x,b))};return t};
+ function ev(t,b){t=deref(t,b);if(t.n!==undefined)return t.n;if(t.v!==undefined)throw new Error('متغير لم تُعطَ له قيمة في عملية حسابية: '+t.v.replace(/#\d+$/,''));const [x,y]=t.a.map(a=>ev(a,b));
+  switch(t.f){case'+':return t.a.length===1?x:x+y;case'-':return t.a.length===1?-x:x-y;case'*':return x*y;case'/':return y===0?(()=>{throw new Error('قسمة على صفر')})():x/y;case'//':case'div':return Math.trunc(x/y);case'mod':return((x%y)+y)%y}throw new Error('عملية غير معروفة: '+t.f)}
+ let ren=0;const rename=(t,m)=>t.v!==undefined?(m[t.v]||(m[t.v]={v:t.v.replace(/#\d+$/,'')+'#'+(++ren)})):t.f&&t.a.length?{f:t.f,a:t.a.map(x=>rename(x,m))}:t;
+ function show(t){if(t.n!==undefined)return String(t.n);if(t.v!==undefined)return '_'+t.v.replace(/#\d+$/,'');if(t.f==='.'&&t.a.length===2){const it=[];let c=t;while(c.f==='.'&&c.a.length===2){it.push(show(c.a[0]));c=c.a[1]}return '['+it.join(', ')+(c.f==='[]'?'':'|'+show(c))+']'}if(t.f==='[]')return '[]';if(!t.a.length)return t.f;if(OPS[t.f]&&t.a.length===2)return show(t.a[0])+(/^[a-z]/.test(t.f)?' '+t.f+' ':t.f)+show(t.a[1]);return t.f+'('+t.a.map(show).join(', ')+')'}
+ function Engine(){const db={};let steps=0,out='';
+  const key=t=>t.f+'/'+t.a.length;
+  function consult(src){const T=lex(src),P=parser(T),n=[];Object.keys(db).forEach(k=>delete db[k]);while(!P.done()){const c=P.clause();const h=c.f===':-'&&c.a.length===2?c.a[0]:c,body=c.f===':-'&&c.a.length===2?c.a[1]:{f:'true',a:[]};if(h.v!==undefined||h.n!==undefined)throw new Error('رأس الجملة يجب أن يكون اسمًا مثل father(...)');(db[key(h)]=db[key(h)]||[]).push({h,body});n.push(key(h))}return n.length}
+  function* solve(goals,b,depth,cutBox){if(++steps>40000)throw new Error('البحث طويل جدًا (حلقة لا نهائية؟)');if(!goals.length){yield b;return}
+   const [g0,...rest]=goals;const g=deref(g0,b);
+   if(g.v!==undefined)throw new Error('هدف غير محدد');
+   if(g.f===','&&g.a.length===2){yield* solve([g.a[0],g.a[1],...rest],b,depth,cutBox);return}
+   if(g.f===';'&&g.a.length===2){yield* solve([g.a[0],...rest],b,depth,cutBox);yield* solve([g.a[1],...rest],b,depth,cutBox);return}
+   if(g.f==='true'&&!g.a.length){yield* solve(rest,b,depth,cutBox);return}if(g.f==='fail'&&!g.a.length)return;
+   if(g.f==='!'){yield* solve(rest,b,depth,cutBox);if(cutBox)cutBox.cut=true;return}
+   if(g.f==='nl'&&!g.a.length){out+='\n';yield* solve(rest,b,depth,cutBox);return}
+   if(g.f==='write'&&g.a.length===1){out+=show(res(g.a[0],b));yield* solve(rest,b,depth,cutBox);return}
+   if(g.f==='\\+'){const it=solve([g.a[0]],b,depth+1,null);if(it.next().done)yield* solve(rest,b,depth,cutBox);return}
+   const bin={'=':(x,y)=>unify(x,y,b),'\\=':(x,y)=>unify(x,y,b)?null:b,'is':(x,y)=>unify(x,{n:ev(y,b)},b),'=:=':(x,y)=>ev(x,b)===ev(y,b)?b:null,'=\\=':(x,y)=>ev(x,b)!==ev(y,b)?b:null,'<':(x,y)=>ev(x,b)<ev(y,b)?b:null,'>':(x,y)=>ev(x,b)>ev(y,b)?b:null,'=<':(x,y)=>ev(x,b)<=ev(y,b)?b:null,'>=':(x,y)=>ev(x,b)>=ev(y,b)?b:null,'==':(x,y)=>show(res(x,b))===show(res(y,b))?b:null,'\\==':(x,y)=>show(res(x,b))!==show(res(y,b))?b:null};
+   if(bin[g.f]&&g.a.length===2){const nb=bin[g.f](g.a[0],g.a[1]);if(nb)yield* solve(rest,nb,depth,cutBox);return}
+   const cl=db[key(g)];if(!cl)throw new Error(`الإجراء ${key(g)} غير معرّف: لا توجد حقائق أو قواعد بهذا الاسم وعدد المعاملات`);
+   if(depth>400)throw new Error('عمق كبير جدًا (حلقة لا نهائية؟)');
+   const box={cut:false};for(const c of cl){const m={},h=rename(c.h,m),bd=rename(c.body,m);const nb=unify(g,h,b);if(!nb)continue;
+    for(const r of solve([bd],nb,depth+1,box))yield* solve(rest,r,depth,cutBox);if(box.cut)return}}
+  function query(q,max=12){steps=0;out='';const P2=parser(lex(q.trim().replace(/^\?-\s*/,'').replace(/\.?\s*$/,'.')));const g=P2.clause();const names=[];(function walk(t){if(t.v!==undefined&&!t.v.startsWith('_')&&!names.includes(t.v))names.push(t.v);if(t.a)t.a.forEach(walk)})(g);
+   const sols=[];for(const b of solve([g],new Map(),0,null)){sols.push(names.map(n=>[n,show(res({v:n},b))]));if(sols.length>=max)break}return{sols,names,out}}
+  return{consult,query,db}}
+ return{Engine}})();
+
+/* Prolog workbench block: o={intro,start,tasks:[[text,(E,lastQ,lastRes)=>bool,hint]],fin} */
+const PROLOG=o=>(el,done)=>{const E=PL.Engine();const ok=new Set();let fd=false,last={q:'',r:null};
+ el.innerHTML=`${o.intro?`<p style="margin-top:0">${o.intro}</p>`:''}<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px">
+ <div><div class="mini">📄 البرنامج (الحقائق والقواعد)</div><textarea class="src" dir="ltr" spellcheck="false" style="width:100%;height:220px;font:13.5px/1.6 'JetBrains Mono',monospace;background:#1e252e;color:#e6ebf0;border-radius:12px;padding:10px;border:0;box-sizing:border-box">${esc(o.start)}</textarea><div class="row2"><button class="btn cs">Consult (تحميل البرنامج)</button></div></div>
+ <div><div class="mini">❓ الاستعلام</div><div class="term" style="background:#0b192b"><div class="tbar" style="background:#08121e"><i></i><i></i><i></i><span>SWI-Prolog</span></div><pre class="tout" style="color:#cdddf0;max-height:200px;min-height:150px;margin:0;padding:10px;overflow:auto;white-space:pre-wrap"></pre><div class="tin" style="display:flex;gap:6px;padding:0 10px 10px"><span style="color:#6e9fdb">?-</span><input class="qi" spellcheck="false" autocomplete="off" autocapitalize="off" style="flex:1;background:transparent;border:0;color:#fff;font:inherit;outline:0" aria-label="اكتبي الاستعلام ثم Enter"></div></div></div></div>
+ <ol class="xltasks">${o.tasks.map((t,i)=>`<li data-i="${i}">${t[0]}</li>`).join('')}</ol><div class="row2"><button class="btn thint">تلميح للمهمة التالية</button></div><div class="msg"></div>`;
+ const m=el.querySelector('.msg'),out=el.querySelector('.tout'),qi=el.querySelector('.qi'),src=el.querySelector('.src');let loaded=false;
+ const chk=()=>{o.tasks.forEach((t,i)=>{let r=false;try{r=!!t[1](E,last.q,last.r,src.value)}catch(e){}if(r&&!ok.has(i)){ok.add(i);el.querySelector(`li[data-i="${i}"]`).classList.add('ok');say(m,'g','✓ '+t[0])}});if(ok.size===o.tasks.length&&!fd){fd=true;say(m,'g',o.fin);done()}};
+ const consult=()=>{try{const n=E.consult(src.value);loaded=true;out.textContent+=`% تم تحميل ${n} جملة بنجاح ✓\n`;say(m,'i','تم تحميل البرنامج. اكتبي استعلامًا في اليمين/الأسفل.')}catch(e){out.textContent+='ERROR: '+e.message+'\n';say(m,'b','خطأ في البرنامج: '+esc(e.message))}out.scrollTop=1e6;chk()};
+ el.querySelector('.cs').onclick=consult;consult();src.oninput=()=>{loaded=false};
+ qi.onkeydown=e=>{if(e.key!=='Enter')return;const q=qi.value.trim();if(!q)return;qi.value='';if(!loaded)consult();let line=`?- ${q}\n`;
+  try{const r=E.query(q);last={q,r};if(r.out)line+=r.out+(r.out.endsWith('\n')?'':'\n');if(!r.sols.length)line+='false.\n';else if(!r.names.length)line+='true.\n';else line+=r.sols.map(s=>s.map(([n,v])=>`${n} = ${v}`).join(', ')).join(' ;\n')+'.\n'}
+  catch(x){last={q,r:null};line+='ERROR: '+x.message+'\n';say(m,'b',esc(x.message))}out.textContent+=line;out.scrollTop=1e6;chk()};
+ el.querySelector('.thint').onclick=()=>{const i=o.tasks.findIndex((t,j)=>!ok.has(j));if(i<0)return;say(m,'i','💡 <code dir="ltr" style="white-space:pre-wrap">'+esc(o.tasks[i][2])+'</code>')}};
+const solsOf=(r,n)=>r?r.sols.map(s=>(s.find(x=>x[0]===n)||[])[1]):[];
+
+/* ML spam/phishing classifier: label training data, train, evaluate */
+function simML(el,done){const TR=[['عاجل: تم إيقاف حسابك، اضغطي الرابط لتحديث كلمة المرور','p'],['اجتماع الفريق غدًا الساعة 10 في القاعة 2','h'],['مبروك ربحتِ جائزة مالية، أرسلي بيانات البطاقة','p'],['مرفق جدول الاختبارات النهائية للربع السابع','h'],['تحديث عاجل مطلوب لحسابك البنكي اضغطي هنا','p'],['شكرًا على مشاركتك في ورشة الأمن السيبراني','h'],['ربحتِ آيفون مجاني اضغطي الرابط الآن','p'],['تذكير بموعد تسليم مشروع الشبكات يوم الخميس','h']];
+ const TE=[['حسابك سيُغلق اليوم، اضغطي الرابط وأدخلي كلمة المرور','p'],['جدول ورشة الذكاء الاصطناعي يوم الأحد','h'],['جائزة مالية بانتظارك أرسلي البطاقة','p'],['تم رفع درجات اختبار الشبكات','h']];
+ let lab=TR.map(()=>null),fd=false;const tok=s=>s.replace(/[،.:]/g,' ').split(/\s+/).filter(w=>w.length>2);
+ el.innerHTML=`<p style="margin-top:0">نموذج تعلم آلة يتعلم كشف رسائل التصيد من أمثلة <b>تصنفينها أنتِ</b>. صنّفي بيانات التدريب ثم درّبي النموذج واختبريه على رسائل لم يرها:</p><div class="tr" style="display:grid;gap:5px"></div>
+ <div class="row2" style="margin-top:8px"><button class="btn tn">🧠 درّبي النموذج</button></div><div class="rs"></div><div class="msg"></div>`;
+ const m=el.querySelector('.msg');const draw=()=>{el.querySelector('.tr').innerHTML=TR.map((t,i)=>`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border-radius:8px;background:var(--pcs)"><span style="flex:1;min-width:180px">${t[0]}</span><button class="btn" data-i="${i}" data-l="p" style="font-size:13px;${lab[i]==='p'?'outline:3px solid var(--bad)':''}">🎣 تصيّد</button><button class="btn" data-i="${i}" data-l="h" style="font-size:13px;${lab[i]==='h'?'outline:3px solid var(--good)':''}">✅ سليمة</button></div>`).join('');$$('.tr button',el).forEach(b=>b.onclick=()=>{lab[+b.dataset.i]=b.dataset.l;draw()})};draw();
+ el.querySelector('.tn').onclick=()=>{if(lab.some(x=>!x)){say(m,'b',`صنّفي كل رسائل التدريب أولًا (${lab.filter(Boolean).length}/${TR.length}). النموذج لا يتعلم إلا من بيانات مصنّفة.`);return}
+  const cnt={p:{},h:{}},tot={p:0,h:0},n={p:0,h:0};TR.forEach((t,i)=>{const c=lab[i];n[c]++;tok(t[0]).forEach(w=>{cnt[c][w]=(cnt[c][w]||0)+1;tot[c]++})});const V=new Set([...Object.keys(cnt.p),...Object.keys(cnt.h)]).size;
+  const score=s=>{let lp=Math.log((n.p+1)/(TR.length+2)),lh=Math.log((n.h+1)/(TR.length+2));tok(s).forEach(w=>{lp+=Math.log(((cnt.p[w]||0)+1)/(tot.p+V));lh+=Math.log(((cnt.h[w]||0)+1)/(tot.h+V))});return 1/(1+Math.exp(lh-lp))};
+  let right=0;const rows=TE.map(t=>{const pr=score(t[0]),g=pr>.5?'p':'h';if(g===t[1])right++;return `<tr><td>${t[0]}</td><td>${g==='p'?'🎣 تصيّد':'✅ سليمة'} (${Math.round((g==='p'?pr:1-pr)*100)}%)</td><td>${g===t[1]?'✓':'✗'}</td></tr>`});
+  const top=Object.keys(cnt.p).map(w=>[w,Math.log(((cnt.p[w]||0)+1)/(tot.p+V))-Math.log(((cnt.h[w]||0)+1)/(tot.h+V))]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
+  el.querySelector('.rs').innerHTML=`<table class="t" style="margin-top:8px"><tr><th>رسالة اختبار جديدة</th><th>توقع النموذج</th><th></th></tr>${rows.join('')}</table><p class="mini">أقوى كلمات تعلّمها النموذج للتصيد: <b>${top.join('، ')}</b></p>`;
+  const wrong=lab.filter((l,i)=>l!==TR[i][1]).length;
+  if(right===TE.length){say(m,'g',`✓ دقة ${right}/${TE.length} على رسائل لم يرها من قبل! النموذج لم يُبرمج بقواعد، بل <b>تعلّم الأنماط</b> من الأمثلة. هذا هو الفرق بين تعلم الآلة والبرمجة التقليدية.`);if(!fd){fd=true;done()}}
+  else say(m,'b',`الدقة ${right}/${TE.length}. ${wrong?`في بيانات التدريب ${wrong} تصنيف خاطئ، والنموذج تعلّم منه الخطأ: <b>بيانات رديئة = نموذج رديء</b>. صحّحي التصنيفات وأعيدي التدريب.`:''}`)}}
+
+const I1={id:'intro',title:'مدخل إلى الذكاء الاصطناعي',sub:'الفصل الأول: الحاسب والذكاء البشري، التاريخ والمصطلح، المفهوم والخصائص، اللغات والمكونات والمجالات، العلاقة بعلوم الحاسب، والفرق عن البرمجة التقليدية، والتأثيرات المستقبلية',color:'#5a92d6',soft:'light-dark(#edf3fa,#1a2b3f)',
+ art:ART('#eaf1f9',`<circle cx="150" cy="72" r="42" fill="#5a92d6"/><path d="M125 72h50M150 47v50M132 54l36 36M168 54l-36 36" stroke="#e3ecf7" stroke-width="4"/><circle cx="150" cy="72" r="12" fill="#fff"/>`),
+ stages:[
+ {n:'ما الذكاء الاصطناعي؟',g:'تفرقين بين الذكاء الاصطناعي والبرمجة التقليدية.',b:[
+  ['وصفة أم تذوّق؟',T(EX('<b>البرمجة التقليدية</b> كإعطاء طباخ وصفة مكتوبة خطوة بخطوة: ينفذها حرفيًا. <b>الذكاء الاصطناعي (تعلم الآلة)</b> كطباخ يتذوق مئات الأطباق ويستنتج بنفسه ما يجعل الطبق لذيذًا.')+`<table class="t"><tr><th></th><th>البرمجة التقليدية</th><th>تعلم الآلة</th></tr><tr><td>المدخلات</td><td>بيانات + قواعد يكتبها المبرمج</td><td>بيانات + الإجابات الصحيحة (أمثلة)</td></tr><tr><td>المخرجات</td><td>الإجابات</td><td>القواعد (النموذج)</td></tr></table>`)],
+  ['أي نوع؟',SORT('برمجة تقليدية أم ذكاء اصطناعي؟',[['tr','برمجة تقليدية'],['ai','ذكاء اصطناعي']],[['آلة حاسبة تجمع رقمين','tr'],['تطبيق يتعرف على وجهك لفتح الجوال','ai'],['برنامج يحسب الراتب بمعادلة ثابتة','tr'],['فلتر بريد يتعلم كشف الرسائل المزعجة','ai'],['مساعد صوتي يفهم كلامك','ai'],['جدول يرتب الأسماء أبجديًا','tr']])],
+  ['تاريخ ومصطلحات',MATCH('طابقي:',[['آلان تورنغ 1950','سؤال «هل تستطيع الآلة أن تفكر؟» واختبار تورنغ'],['مؤتمر دارتموث 1956','ولادة مصطلح «الذكاء الاصطناعي» (جون مكارثي)'],['LISP وProlog','لغتان تاريخيتان للذكاء الاصطناعي'],['Python','اللغة الأشهر اليوم لتعلم الآلة']])]]},
+ {n:'المجالات والمستقبل',g:'تعرفين مكونات الذكاء الاصطناعي ومجالاته.',b:[
+  ['المجالات',MATCH('طابقي المجال بمثاله:',[['معالجة اللغات الطبيعية NLP','ترجمة النصوص والمساعدات الصوتية'],['الرؤية الحاسوبية','التعرف على الوجوه ولوحات السيارات'],['الأنظمة الخبيرة','تشخيص بقواعد مستخلصة من خبراء'],['الروبوتات','ذراع آلية تجمع السيارات'],['التعرف على الأنماط','كشف عملية دفع غير معتادة في البطاقة']])],
+  ['التأثيرات',TF([['الذكاء الاصطناعي سيغير طبيعة كثير من الوظائف ويخلق وظائف جديدة',1],['قرارات الذكاء الاصطناعي دائمًا محايدة لأنها آلية',0],['يمكن استخدام الذكاء الاصطناعي في الهجوم كما في الدفاع',1]])]]}]};
+
+const I2={id:'tools',title:'أدوات الذكاء الاصطناعي: برولوغ',sub:'الفصل الثاني وملزمة Prolog: البرمجة المنطقية، الحقائق والقواعد، الثوابت والمتغيرات، الاستعلامات، العمليات الرياضية والتكرار',color:'#24548e',soft:'light-dark(#e4edf7,#0f1c2d)',
+ art:ART('#dce7f5',`<text x="150" y="62" text-anchor="middle" font-family="monospace" font-size="17" font-weight="800" fill="#1b3f6c">father(sami, ahmad).</text><text x="150" y="98" text-anchor="middle" font-family="monospace" font-size="17" font-weight="800" fill="#24548e">?- father(X, ahmad).</text>`),
+ stages:[
+ {n:'الحقائق والاستعلام',g:'تكتبين حقائق Prolog وتسألين عنها.',b:[
+  ['البرمجة المنطقية',T(EX('في Prolog لا تقولين للحاسب «كيف» يحل المسألة، بل تخبرينه بـ<b>الحقائق</b> و<b>القواعد</b>، ثم <b>تسألينه</b> وهو يستنتج. كأنك تعطين محققة ملف القضية ثم تسألينها: من الفاعل؟')+`<pre class="code" dir="ltr">father(sami, ahmad).      % حقيقة: سامي أبو أحمد
+grandfather(X, Z) :- father(X, Y), father(Y, Z).   % قاعدة
+?- father(X, ahmad).      % استعلام
+X = sami.</pre>`+NM('صمم اللغة <b>ألان كولمرير</b> في جامعة مرسيليا عام <b>1972</b>. الثوابت تبدأ بحرف صغير (sami)، و<b>المتغيرات بحرف كبير</b> (X)، و<code dir="ltr">:-</code> تعني «إذا»، والفاصلة <code dir="ltr">,</code> تعني «و»، وكل جملة تنتهي بنقطة.'))],
+  ['شجرة العائلة',PROLOG({intro:'هذا مثال الملزمة: سامي أبو أحمد، وعابد أبو سامي، وسمر أم أحمد. نفّذي الاستعلامات:',start:`father(sami, ahmad).
+father(abed, sami).
+mother(samar, ahmad).
+`,tasks:[
+   ['من أبو أحمد؟ <code dir="ltr">father(X, ahmad).</code>',(E,q,r)=>solsOf(r,'X').includes('sami'),'father(X, ahmad).'],
+   ['هل عابد أبو أحمد؟ (توقعي false)',(E,q,r)=>/^father\(\s*abed\s*,\s*ahmad\s*\)/.test(q)&&r&&!r.sols.length,'father(abed, ahmad).'],
+   ['أضيفي في البرنامج قاعدة الجد ثم Consult: <code dir="ltr">grandfather(X,Z) :- father(X,Y), father(Y,Z).</code>',E=>{const r=E.query('grandfather(abed, ahmad)');return r.sols.length>0},'grandfather(X, Z) :- father(X, Y), father(Y, Z).'],
+   ['من جد أحمد؟ <code dir="ltr">grandfather(G, ahmad).</code>',(E,q,r)=>solsOf(r,'G').includes('abed')||solsOf(r,'X').includes('abed'),'grandfather(G, ahmad).'],
+   ['أضيفي قاعدة الوالد <code dir="ltr">parent</code> (أب أو أم) واسألي عن والدي أحمد',(E,q,r)=>{const s=r?r.sols.flat().flat():[];return /parent/.test(q)&&s.includes('sami')&&s.includes('samar')},'parent(X, Y) :- father(X, Y).\nparent(X, Y) :- mother(X, Y).\n?- parent(P, ahmad).']],
+   fin:'رائع! لم تكتبي خوارزمية بحث أبدًا؛ Prolog استنتجت الجد من قاعدة واحدة. هذا أساس <b>النظم الخبيرة</b>.'}),'w']]},
+ {n:'الحساب والتكرار',g:'تستخدمين is والعودية في Prolog.',b:[
+  ['is لا =',T(NM('في Prolog العلامة <code dir="ltr">=</code> <b>توحيد</b> لا حساب: <code dir="ltr">X = 5+8</code> تعطي <code dir="ltr">X = 5+8</code> حرفيًا. للحساب نستخدم <code dir="ltr">is</code>: <code dir="ltr">X is 5+8</code> تعطي 13.'))],
+  ['المضروب والمجموع',PROLOG({intro:'من تمارين الملزمة: المضروب بالعودية:',start:`factorial(0, 1).
+factorial(N, F) :- N > 0, N1 is N-1, factorial(N1, F1), F is N*F1.
+
+food(burger).
+food(sandwich).
+food(pizza).
+lunch(sandwich).
+dinner(pizza).
+meal(X) :- food(X).
+`,tasks:[
+   ['جرّبي الفرق: <code dir="ltr">X = 5+8.</code> ثم <code dir="ltr">X is 5+8.</code>',(E,q,r)=>/is/.test(q)&&solsOf(r,'X').includes('13'),'X is 5+8.'],
+   ['احسبي مضروب 5: <code dir="ltr">factorial(5, F).</code>',(E,q,r)=>solsOf(r,'F').includes('120'),'factorial(5, F).'],
+   ['أي طعام وجبة وغداء معًا؟ (سؤال الملزمة)',(E,q,r)=>{const s=r?r.sols.flat().flat():[];return /meal/.test(q)&&/lunch/.test(q)&&s.includes('sandwich')&&!s.includes('burger')},'meal(X), lunch(X).'],
+   ['أضيفي قاعدة المجموع <code dir="ltr">sum</code> من الملزمة واحسبي مجموع 1 إلى 10',(E,q,r)=>r&&r.sols.flat().flat().includes('55'),'sum(1, 1).\nsum(N, Res) :- N > 1, N1 is N-1, sum(N1, Res1), Res is Res1 + N.\n?- sum(10, S).']],
+   fin:'أحسنتِ! العودية في Prolog: حالة توقف (factorial(0,1)) وقاعدة تستدعي نفسها بعدد أصغر.'}),'w']]}]};
+
+const I3={id:'apps',title:'حدود وتطبيقات الذكاء الاصطناعي',sub:'الفصل الثالث: التعرف على الأنماط، التعرف على الكلام، التعرف على الوجوه، وحدود الذكاء الاصطناعي',color:'#3173c3',soft:'light-dark(#ecf2f9,#0e2139)',
+ art:ART('#dfe9f6',`<rect x="105" y="30" width="90" height="90" rx="12" fill="none" stroke="#3173c3" stroke-width="4" stroke-dasharray="14 8"/><circle cx="150" cy="70" r="22" fill="#93b7e4"/><circle cx="142" cy="66" r="3" fill="#1b222b"/><circle cx="158" cy="66" r="3" fill="#1b222b"/><path d="M142 78q8 6 16 0" stroke="#1b222b" stroke-width="2" fill="none"/>`),
+ stages:[
+ {n:'كيف تتعرف الآلة؟',g:'تفهمين التعرف على الأنماط وحدوده.',b:[
+  ['ترتيب المراحل',ORDER('رتّبي مراحل نظام التعرف على الوجه:',['التقاط الصورة بالكاميرا','اكتشاف موقع الوجه في الصورة','استخراج الخصائص (المسافة بين العينين، شكل الأنف…)','مقارنة الخصائص بالوجوه المخزنة','اتخاذ القرار: مطابق أو غير مطابق'])],
+  ['الحدود',SORT('من حدود الذكاء الاصطناعي ومخاطره؟',[['y','نعم'],['n','لا']],[['التحيز إذا كانت بيانات التدريب غير متوازنة','y'],['الحاجة لكميات كبيرة من البيانات','y'],['صعوبة تفسير سبب بعض القرارات (الصندوق الأسود)','y'],['خداعه بصورة معدّلة بدقة (هجمات عدائية)','y'],['أنه لا يحتاج كهرباء','n']])],
+  ['التزييف العميق',MCQ('مقطع صوتي لمدير الشركة يطلب تحويلًا ماليًا عاجلًا، لكن الصوت مصنوع بالذكاء الاصطناعي. ما التصرف الصحيح؟',['التحقق عبر قناة مستقلة معروفة قبل أي تحويل','التحويل فورًا لأن الصوت مطابق','حذف الرسالة فقط'],0)]]}]};
+
+const I4={id:'data',title:'البيانات الضخمة',sub:'الفصل الرابع: مفهوم البيانات الضخمة وخصائصها، استخلاصها وتحليلها، خطوات العمل معها وأدواتها، ولغات تحليل البيانات',color:'#2c67af',soft:'light-dark(#e8eff8,#12253d)',
+ art:ART('#e3ecf7',`${[0,1,2,3,4].map(i=>`<ellipse cx="150" cy="${40+i*16}" rx="55" ry="12" fill="${i%2?'#8db4e3':'#2c67af'}"/>`).join('')}`),
+ stages:[
+ {n:'خصائص البيانات الضخمة',g:'تعرفين خصائص البيانات الضخمة ودورها.',b:[
+  ['وقود الذكاء الاصطناعي',T(EX('إذا كان نموذج الذكاء الاصطناعي محركًا، فالبيانات <b>وقوده</b>: بلا بيانات كافية وجيدة لا يتعلم شيئًا.'))],
+  ['الخصائص',MATCH('طابقي:',[['الحجم Volume','كميات هائلة تقاس بالبيتابايت'],['السرعة Velocity','تتدفق وتُعالج لحظيًا (مثل سجلات الشبكة)'],['التنوع Variety','نصوص وصور وفيديو وسجلات وبيانات حساسات'],['الصحة Veracity','مدى دقة البيانات وموثوقيتها'],['القيمة Value','الفائدة التي نستخرجها لاتخاذ القرار']])],
+  ['خطوات العمل',ORDER('رتّبي خطوات العمل مع البيانات:',['جمع البيانات','تنظيفها (حذف المكرر والناقص)','تخزينها وتنظيمها','تحليلها واستخراج الأنماط','عرض النتائج لدعم القرار'])],
+  ['الأدوات',MCQ('أشهر لغة اليوم لتحليل البيانات وتعلم الآلة مع مكتبات مثل Pandas وscikit-learn:',['Python','HTML','Prolog'],0)],
+  BACK('بايثون التي تحلل بها البيانات درستِها في الربع الخامس.',C.py)]}]};
+
+const I5={id:'cyber',title:'الذكاء الاصطناعي في الأمن السيبراني',sub:'الفصل الخامس: تعلم الآلة وتطبيقاته في الأمن، التعلم العميق، الأنظمة الخبيرة، مكتبات بايثون، واستخدام الذكاء الاصطناعي في الحماية والهجوم',color:'#c52e36',soft:'light-dark(#fbedee,#3a1416)',
+ art:ART('#fae8e9',`<path d="M150 25l55 20v35c0 35-25 55-55 65c-30-10-55-30-55-65v-35z" fill="#c52e36"/><circle cx="150" cy="75" r="18" fill="#fff"/><path d="M140 75h20M150 65v20" stroke="#c52e36" stroke-width="4"/>`),
+ stages:[
+ {n:'درّبي كاشف التصيد',g:'تدربين نموذج تعلم آلة حقيقيًا وتقيسين دقته.',b:[['نموذج كشف التصيد',simML,'w'],
+  ['أنواع التعلم',MATCH('طابقي:',[['التعلم الموجّه Supervised','يتعلم من أمثلة مصنّفة (تصيد / سليمة)'],['التعلم غير الموجّه Unsupervised','يجمع البيانات المتشابهة دون تصنيف ليكتشف الشاذ'],['التعلم المعزز Reinforcement','يتعلم بالتجربة والمكافأة والعقاب'],['التعلم العميق Deep Learning','شبكات عصبية بطبقات كثيرة للصور والصوت والنصوص']])]]},
+ {n:'سلاح ذو حدين',g:'تميزين استخدامات الذكاء الاصطناعي في الدفاع والهجوم.',b:[
+  ['دفاع أم هجوم؟',SORT('صنّفي:',[['def','دفاع'],['atk','هجوم']],[['كشف السلوك الشاذ في الشبكة لحظيًا','def'],['كتابة رسائل تصيّد مقنعة بلا أخطاء لغوية','atk'],['فرز آلاف التنبيهات وترتيبها حسب الخطورة','def'],['تزييف صوت المدير لطلب تحويل مالي','atk'],['كشف البرمجيات الخبيثة الجديدة من سلوكها','def'],['تخمين كلمات المرور بأنماط تعلمها من تسريبات','atk']])],
+  ['اختبار المختبر',QUIZ([['في تعلم الآلة نعطي الحاسب:',['بيانات وأمثلة فيستنتج القواعد','قواعد مكتوبة فقط'],0],['مصمم لغة Prolog:',['ألان كولمرير 1972','تيم بيرنرز-لي'],0],['المتغير في Prolog يبدأ بـ:',['حرف كبير','حرف صغير','رقم'],0],['للحساب في Prolog نستخدم:',['is','='],0],['خاصية التنوع Variety تعني:',['أنواع مختلفة من البيانات','سرعة وصولها'],0],['نموذج تعلّم من بيانات تصنيفها خاطئ:',['يتعلم الخطأ','يصحح نفسه تلقائيًا'],0],['التعلم من أمثلة مصنّفة:',['الموجّه','غير الموجّه'],0],['من استخدامات المهاجمين للذكاء الاصطناعي:',['التزييف العميق','جدار الحماية'],0]])],
+  SIDE('الذكاء الاصطناعي في حماية الخدمات الحكومية الرقمية تجدينه في أمن الحكومة الإلكترونية في الربع نفسه.',C.egov)]}]};
+
+const LAB={key:'cy-q7-ait-v1',title:'مختبر تكنولوجيا الذكاء الاصطناعي',course:'تكنولوجيا الذكاء الاصطناعي',quarter:'الربع السابع',
+ heroP:'خمس مهمات من فصول الملزمة الخمسة وملزمة Prolog العملية: تفرقين بين البرمجة التقليدية وتعلم الآلة، وتكتبين برامج Prolog حقيقية في مترجم داخل المتصفح (شجرة العائلة والمضروب من تمارين الملزمة)، وتتعرفين على حدود الذكاء الاصطناعي والبيانات الضخمة، ثم تدربين بنفسك نموذج تعلم آلة يكشف رسائل التصيد وتقيسين دقته.',
+ chips:['مترجم Prolog حي','شجرة العائلة','نموذج كشف التصيد','دفاع أم هجوم؟'],
+ certTitle:'شهادة إتمام مختبر تكنولوجيا الذكاء الاصطناعي',certText:'أتمّت مهمات المختبر الخمس: مدخل إلى الذكاء الاصطناعي، وأدواته بلغة Prolog، وحدوده وتطبيقاته، والبيانات الضخمة، والذكاء الاصطناعي في الأمن السيبراني.',
+ footNote:'المحتوى مبني على ملزمة مقرر تكنولوجيا الذكاء الاصطناعي وملزمة Prolog العملية في دبلوم الأمن السيبراني. مترجم Prolog تعليمي مبسط يدعم الحقائق والقواعد والاستعلامات والعمليات الحسابية الواردة في الملزمة.',
+ heroArt:`<g><circle cx="280" cy="165" r="95" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="2"/>${[[200,110],[360,110],[200,220],[360,220],[280,75],[280,255]].map(([x,y])=>`<line x1="280" y1="165" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.6)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="13" fill="#fff"/>`).join('')}<circle cx="280" cy="165" r="30" fill="#fff"/><text x="280" y="175" text-anchor="middle" font-size="26" font-weight="900" fill="#3d7ac4" font-family="sans-serif">AI</text></g>`,
+ missions:[I1,I2,I3,I4,I5]};
+
+/* ===== AI technology · enrichment ===== */
+
+/* data bias: training data balance vs accuracy per group */
+function simBias(el,done){let fd=false,seen=new Set();el.innerHTML=`<p style="margin-top:0">نموذج للتعرف على الوجوه لفتح بوابة المبنى، دُرّب على 10,000 صورة. حرّكي نسبة الصور لكل مجموعة وراقبي دقة النموذج لكل منها:</p>
+ <label class="row2">نسبة صور المجموعة (أ) في التدريب: <input class="r" type="range" min="50" max="98" value="95"><b class="vr"></b></label><div class="bars" style="display:grid;gap:8px;margin-top:8px"></div><div class="msg"></div>`;
+ const m=el.querySelector('.msg');const up=()=>{const a=+el.querySelector('.r').value,b=100-a;const acc=p=>Math.round(99-38*Math.exp(-p/9));const A=acc(a),B=acc(b);el.querySelector('.vr').textContent=`${a}% (أ) · ${b}% (ب)`;
+  el.querySelector('.bars').innerHTML=[['المجموعة (أ)',A],['المجموعة (ب)',B]].map(([n,v])=>`<div><b>${n}: ${v}%</b><div style="height:18px;border-radius:9px;background:var(--pcs)"><div style="height:18px;border-radius:9px;width:${v}%;background:${v<85?'var(--bad)':'var(--good)'}"></div></div></div>`).join('');
+  seen.add(b<10?'lo':b>=40?'hi':'mid');if(b<10)say(m,'b',`🚨 النموذج ممتاز للمجموعة (أ) (${A}%) لكنه يخطئ كثيرًا مع (ب) (${B}%): البوابة سترفض موظفات شرعيات أو تقبل غيرهن. التحيز ليس في الخوارزمية بل في <b>البيانات</b>.`);else if(b>=40)say(m,'g',`✓ بيانات متوازنة: الدقة متقاربة للجميع (${A}% و${B}%).`);
+  if(seen.has('lo')&&seen.has('hi')&&!fd){fd=true;done()}};el.querySelector('.r').oninput=up;up()}
+
+/* map-reduce: count attack IPs across workers */
+function simMR(el,done){const LOG=[];const ips=['203.0.113.9','198.51.100.7','192.0.2.44','203.0.113.9','185.220.10.7'];let s=3;for(let i=0;i<48;i++){s=(s*31+7)%97;LOG.push(ips[s%5===0?0:s%ips.length])}let st=0,fd=false;const parts=[0,1,2,3].map(k=>LOG.slice(k*12,k*12+12));
+ el.innerHTML=`<p style="margin-top:0">سجل فيه ملايين المحاولات لا يتسع لحاسب واحد. الحل في البيانات الضخمة: <b>قسّمي</b> العمل على عدة أجهزة ثم <b>اجمعي</b> النتائج (فكرة MapReduce). هنا 48 سطرًا تمثل الملايين:</p><div class="row2"><button class="btn s1">1) قسّمي على 4 أجهزة</button><button class="btn s2">2) كل جهاز يعدّ (Map)</button><button class="btn s3">3) اجمعي النتائج (Reduce)</button></div><div class="wk" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px"></div><div class="rd" style="margin-top:8px"></div><div class="msg"></div>`;
+ const m=el.querySelector('.msg'),wk=el.querySelector('.wk');const cnt=a=>a.reduce((o,x)=>(o[x]=(o[x]||0)+1,o),{});
+ el.querySelector('.s1').onclick=()=>{st=1;wk.innerHTML=parts.map((p,k)=>`<div class="card" style="box-shadow:none;padding:8px;border:2px solid var(--line)"><b>🖥 جهاز ${k+1}</b><div dir="ltr" style="font:11px monospace;max-height:110px;overflow:auto">${p.join('<br>')}</div></div>`).join('');say(m,'i','كل جهاز استلم ربع السجل.')};
+ el.querySelector('.s2').onclick=()=>{if(st<1)return say(m,'b','قسّمي أولًا.');st=2;wk.innerHTML=parts.map((p,k)=>`<div class="card" style="box-shadow:none;padding:8px;border:2px solid var(--main)"><b>🖥 جهاز ${k+1}</b><div dir="ltr" style="font:12px monospace">${Object.entries(cnt(p)).map(([a,n])=>`${a}: ${n}`).join('<br>')}</div></div>`).join('');say(m,'i','عملت الأجهزة الأربعة <b>في الوقت نفسه</b>، فاختصرت الوقت إلى الربع.')};
+ el.querySelector('.s3').onclick=()=>{if(st<2)return say(m,'b','دعي كل جهاز يعدّ أولًا.');const t=Object.entries(cnt(LOG)).sort((a,b)=>b[1]-a[1]);el.querySelector('.rd').innerHTML=`<table class="t" dir="ltr"><tr><th>IP</th><th>Total</th></tr>${t.map(([a,n],i)=>`<tr style="${i===0?'background:light-dark(#fff5f5,#3a1416)':''}"><td>${a}</td><td>${n}</td></tr>`).join('')}</table>`;if(!fd){fd=true;say(m,'g',`✓ أكثر عنوان هجومًا هو <b dir="ltr">${t[0][0]}</b>. بهذه الطريقة تحلل أنظمة أمنية حقيقية مليارات الأسطر يوميًا على مئات الأجهزة.`);done()}}}
+
+I1.stages[0].b.unshift(JOURNEY(
+ [['alg','المنطق والشروط والقواعد أساس الأنظمة الخبيرة وProlog.'],['py','بايثون لغة تعلم الآلة الأولى، وكتبتِ بها برامجك.'],['ict','نظم دعم القرار وقواعد المعرفة عرّفتِها في تكنولوجيا المعلومات.'],['nsec','كشف الشذوذ في أنظمة IDS يستخدم تعلم الآلة.']],
+ 'تتعرفين على الذكاء الاصطناعي: مفهومه ومجالاته، والبرمجة المنطقية بلغة Prolog، وحدوده وتحيزه، والبيانات الضخمة، وتعلم الآلة في الدفاع والهجوم السيبراني.',
+ [['ansec','تحليل حركة الشبكات الكبيرة لاكتشاف الهجمات.'],['egov','الخدمات الحكومية الذكية وحماية بياناتها.']],
+ [['hack','المهاجمون يستخدمون الذكاء الاصطناعي في التصيد والتزييف.'],['dfor','أدوات التحليل الجنائي تستخدم الذكاء الاصطناعي لفرز ملايين الملفات.'],['csel','قواعد البيانات التي تخزن بيانات التدريب.']]));
+I1.stages[0].b.splice(2,0,FIG(SCN([['doc',80,90,'بيانات + أمثلة'],['chip',250,90,'تعلّم','#5a92d6'],['gear',400,90,'نموذج'],['laptop',530,90,'توقع جديد']],[[0,1,'تدريب'],[1,2],[2,3,'استخدام']]),'تعلم الآلة: بدل كتابة القواعد بأيدينا، نعطي النموذج أمثلة فيستنتجها، ثم يتوقع حالات جديدة لم يرها.'));
+I1.stages.push({n:'محطات وحالات',g:'تتعرفين على محطات الذكاء الاصطناعي وتحكمين على أمثلة.',b:[['محطات تاريخية',FLIPS([['♟','Deep Blue · 1997','حاسوب IBM هزم بطل العالم في الشطرنج غاري كاسباروف، بقوة الحساب والبحث لا بالتعلم.'],['⚫','AlphaGo · 2016','برنامج DeepMind هزم أحد أفضل لاعبي العالم في لعبة «قو» المعقدة، باستخدام التعلم العميق والتعلم المعزز.'],['💬','النماذج اللغوية · 2022','نماذج المحادثة الكبيرة جعلت الذكاء الاصطناعي في يد الجميع، ومعها تحديات جديدة: المعلومات الخاطئة وتسريب البيانات الحساسة في المحادثات.'],['🛡','الأمن السيبراني اليوم','أنظمة الحماية الحديثة تستخدم تعلم الآلة لتمييز البرامج الخبيثة الجديدة من سلوكها.']]),'w'],
+ ['حالة: موظفة ومساعد ذكي',CASE({story:'موظفة في قسم الموارد البشرية تريد تلخيص ملف فيه أسماء ورواتب وأرقام هويات 300 موظف، فتفكر بلصقه في مساعد ذكاء اصطناعي عام على الإنترنت.',steps:[['ما الخطر؟',['البيانات الشخصية تُرسل لطرف خارجي وقد تُحفظ','لا خطر ما دام التلخيص دقيقًا'],0,'كثير من الجهات تمنع إدخال بيانات حساسة في أدوات عامة.'],['ما البديل؟',['استخدام أداة معتمدة من الجهة، أو إزالة البيانات الشخصية قبل الاستخدام','لصق نصف الملف فقط'],0,'إخفاء الهوية أو الأدوات الداخلية المعتمدة.'],['والنتيجة التي ستعرضها على المديرة؟',['تراجعها بنفسها لأن النماذج قد تخطئ','تعتمدها كما هي'],0,'الذكاء الاصطناعي مساعد لا بديل عن التحقق البشري.']],fin:'استخدام الذكاء الاصطناعي بأمان: لا بيانات حساسة في أدوات غير معتمدة، وتحققي دائمًا من المخرجات.'}),'w'],SIDE('سياسات حماية البيانات الشخصية في الجهات الحكومية: أمن الحكومة الإلكترونية في الربع نفسه.',C.egov)]});
+I2.stages.push({n:'نظام خبير أمني بـ Prolog',g:'تكتبين قواعد Prolog تصنف التنبيهات الأمنية.',b:[['فرز التنبيهات',PROLOG({intro:'نظام خبير صغير لمركز العمليات الأمنية: حقائق عن أحداث، وقواعد تحدد الخطورة:',start:`failed_logins(ip_a, 12).
+failed_logins(ip_b, 2).
+failed_logins(ip_c, 30).
+country(ip_a, local).
+country(ip_b, local).
+country(ip_c, foreign).
+
+suspicious(IP) :- failed_logins(IP, N), N > 10.
+`,tasks:[
+  ['من المشبوه؟ <code dir="ltr">suspicious(X).</code>',(E,q,r)=>{const s=solsOf(r,'X');return s.includes('ip_a')&&s.includes('ip_c')&&!s.includes('ip_b')},'suspicious(X).'],
+  ['أضيفي قاعدة critical: مشبوه وأجنبي معًا، ثم اسألي <code dir="ltr">critical(X).</code>',(E,q,r)=>{const s=solsOf(r,'X');return /critical/.test(q)&&s.length===1&&s[0]==='ip_c'},'critical(IP) :- suspicious(IP), country(IP, foreign).'],
+  ['أضيفي قاعدة action تقرر block للحرج وmonitor للمشبوه غير الحرج، واسألي عن ip_a',(E,q,r)=>/action\s*\(\s*ip_a/.test(q)&&r&&r.sols.flat().flat().includes('monitor'),'action(IP, block) :- critical(IP).\naction(IP, monitor) :- suspicious(IP), \\+ critical(IP).\n?- action(ip_a, A).']],
+  fin:'بنيتِ نظامًا خبيرًا يتخذ قرارات أمنية من قواعد واضحة يمكن مراجعتها، وهذه ميزته على النماذج «الصندوق الأسود».'}),'w'],BACK('الشرط «و» بين القاعدتين هو AND المنطقية، و\\+ هي NOT، كما في جداول الحقيقة في الخوارزميات والمنطق.',C.alg)]});
+I3.stages.push({n:'التحيز في البيانات',g:'ترين كيف تجعل البيانات غير المتوازنة النموذج ظالمًا.',b:[['نسبة البيانات والدقة',simBias,'w'],['حدود ومخاطر',SORT('هجوم على الذكاء الاصطناعي أم خطأ من بياناته؟',[['atk','هجوم متعمد'],['data','مشكلة في البيانات']],[['تعديل صورة بنقاط غير مرئية ليخطئ النموذج في التعرف عليها','atk'],['نموذج توظيف يفضّل فئة لأن بيانات التدريب القديمة كانت كذلك','data'],['إدخال أمثلة مزيفة في بيانات التدريب لإفساد النموذج (تسميم البيانات)','atk'],['نموذج يفشل مع لهجة لم تظهر في بياناته','data']])],NEXT('تسميم البيانات وخداع النماذج من الهجمات الحديثة التي يختبرها المخترقون الأخلاقيون.',C.hack)]});
+I4.stages.push({n:'قسّمي واجمعي',g:'تحللين سجلًا ضخمًا بفكرة MapReduce.',b:[['تحليل موزع',simMR,'w'],SIDE('تحليل الحركة الضخمة لاكتشاف الأنماط في أمن شبكات الحاسب المتقدم في الربع نفسه.',C.ansec),NEXT('أدوات التحليل الجنائي تفرز ملايين الملفات والسجلات بالطريقة نفسها: مقدمة الجنائية الرقمية.',C.dfor)]});
+I5.stages[1].b.splice(1,0,['حالة: صوت المدير',CASE({story:'تلقت موظفة الحسابات مكالمة بصوت المدير المالي تمامًا: «حوّلي 180 ألفًا فورًا لمورّد جديد، صفقة سرية، لا تخبري أحدًا».',steps:[['ما الذي يثير الشك؟',['الاستعجال والسرية وطلب تحويل لجهة جديدة','لا شيء، الصوت مطابق'],0,'التزييف العميق يقلّد الصوت بدقة من مقاطع قصيرة منشورة.'],['ما الإجراء الصحيح؟',['التحقق بالاتصال بالمدير على رقمه المعروف واتباع إجراء الموافقات المزدوجة','التحويل ثم السؤال لاحقًا'],0,'قناة مستقلة + موافقة شخصين = دفاع قوي ضد التزييف.'],['ما الذي يجب أن تضيفه الجهة لسياساتها؟',['كلمة سر متفق عليها للطلبات المالية العاجلة وتوعية بالتزييف العميق','منع المكالمات'],0,'إجراءات بسيطة تهزم تقنية معقدة.']],fin:'الذكاء الاصطناعي جعل التزييف رخيصًا؛ لذلك صار التحقق عبر قناة مستقلة أهم من أي وقت.'}),'w']);
+
+/* nearest-neighbour anomaly on a 2D plot */
+function simKNN(el,done){const pts=[];let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<26;i++)pts.push([8+r()*9,5+r()*30,0]);for(let i=0;i<6;i++)pts.push([1+r()*4,300+r()*200,1]);let tested=new Set(),fd=false;
+ el.innerHTML=`<p style="margin-top:0">كل نقطة جلسة دخول: المحور الأفقي <b>ساعة الدخول</b>، والعمودي <b>حجم البيانات المنزّلة</b>. الرمادي سلوك طبيعي، والأحمر حالات تسريب سابقة. انقري في أي مكان لتضيفي جلسة جديدة، والنموذج يصنفها حسب أقرب 3 جيران:</p><svg class="pl" viewBox="0 0 600 260" style="width:100%;max-width:620px;display:block;margin:auto;background:var(--fill);border:1px solid var(--line);border-radius:12px;cursor:crosshair"></svg><div class="msg"></div>`;
+ const sv=el.querySelector('.pl'),m=el.querySelector('.msg');const X=h=>40+h/24*540,Y=v=>230-v/520*210;
+ const draw=(extra='')=>{sv.innerHTML=`<line x1="40" y1="230" x2="580" y2="230" stroke="#adb5bd"/><line x1="40" y1="20" x2="40" y2="230" stroke="#adb5bd"/>${[0,6,12,18,24].map(h=>`<text x="${X(h)}" y="248" font-size="11" text-anchor="middle" fill="currentColor">${h}:00</text>`).join('')}<text x="44" y="16" font-size="11" fill="currentColor">MB ↑</text>`+pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="${p[2]?'#d23f46':'#868e96'}"/>`).join('')+extra};draw();
+ sv.onclick=e=>{const b=sv.getBoundingClientRect();const x=(e.clientX-b.left)/b.width*600,y=(e.clientY-b.top)/b.height*260;const h=Math.max(0,Math.min(24,(x-40)/540*24)),v=Math.max(0,(230-y)/210*520);
+  const d=pts.map(p=>[Math.hypot((p[0]-h)/24,(p[1]-v)/520),p[2]]).sort((a,b)=>a[0]-b[0]).slice(0,3);const bad=d.filter(q=>q[1]).length>=2;tested.add(bad?'b':'g');
+  draw(`<circle cx="${X(h)}" cy="${Y(v)}" r="10" fill="none" stroke="${bad?'#d23f46':'#2b568a'}" stroke-width="4"/>`);say(m,bad?'b':'g',bad?`🚨 جلسة الساعة ${h.toFixed(0)}:00 بحجم ${v.toFixed(0)} ميجابايت تشبه حالات التسريب: تنبيه للمحللة.`:`✓ جلسة الساعة ${h.toFixed(0)}:00 بحجم ${v.toFixed(0)} ميجابايت تشبه السلوك الطبيعي.`);
+  if(tested.size===2&&!fd){fd=true;setTimeout(()=>say(m,'g','هذه فكرة <b>كشف الشذوذ</b>: النموذج لا يعرف قواعد مكتوبة، بل يقارن بالأمثلة السابقة. وهكذا تعمل أنظمة كشف التهديد الداخلي التي تكشف موظفًا ينزّل كميات ضخمة فجرًا.'),1500);done()}}}
+I3.stages.splice(1,0,{n:'التعرف على الأنماط',g:'تصنفين جلسات دخول جديدة بأقرب الجيران.',b:[['أقرب 3 جيران',simKNN,'w'],BACK('حالات التهديد الداخلي التي درستِها في الجريمة الإلكترونية هي ما يكشفه هذا النموذج.',C.crime),BACK('ضبط حساسية نظام كشف التسلل (الإنذارات الكاذبة مقابل الفوات) رأيتِه في مقدمة أمن الشبكات.',C.nsec)]});
+I2.stages[0].b.push(BACK('SWI-Prolog يعمل على لينكس وويندوز، والمنطق الذي تكتبينه هو جداول الحقيقة من الربع الأول.',C.alg));
+
+/* ===== shared lab engine: shell, routing, progress ===== */
+const TRAINER='أ. ندى الشريف';
+let store={name:'',done:{}};
+try{const s=JSON.parse(localStorage.getItem(LAB.key)||'null');if(s)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(LAB.key,JSON.stringify(store))}catch(e){}};
+let teacher=false,cur=null,stage=0;
+const norm=b=>Array.isArray(b)?{t:b[0],fn:b[1],wide:b[2]==='w'}:b;
+const MS=LAB.missions;
+const doneOf=id=>store.done[id]||[];
+const QN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'];
+
+function shell(){
+ document.title=LAB.title;
+ $('#series').innerHTML=`<span><b>دبلوم الأمن السيبراني</b> · مختبرات افتراضية متصلة</span><span>${LAB.quarter} · <b>إعداد المدربة: ${TRAINER}</b></span>`;
+ $('#ht').textContent=LAB.title;$('#hp').innerHTML=LAB.heroP;
+ $('#hchips').innerHTML=LAB.chips.map(c=>`<span>${c}</span>`).join('');
+ $('#heroart').innerHTML=LAB.heroArt;
+ $('#by').innerHTML=`مختبر مقرر «${LAB.course}» · ${LAB.quarter} من ثمانية أرباع · تصميم وإعداد المدربة <b>${TRAINER}</b>`;
+ $('#certh').textContent=LAB.certTitle;$('#certt').innerHTML=LAB.certText;$('#trainer').textContent=TRAINER;
+ $('#footnote').textContent=LAB.footNote;
+ /* link map from missions */
+ const L={back:[],side:[],next:[]};MS.forEach((m,mi)=>m.stages.forEach(s=>s.b.map(norm).forEach(b=>{if(b.link)L[b.link.kind].push({...b.link,m:m.title,mi})})));
+ const col=(k,h,empty)=>`<div class="card mapcol"><h3>${ICO[k]} ${h}</h3><ul>${L[k].length?L[k].map(x=>`<li>${x.text.replace(/<[^>]+>/g,'').slice(0,150)}${x.text.length>150?'…':''}<small>${x.src} ← من مهمة «${esc(x.m)}»</small></li>`).join(''):`<li>${empty}</li>`}</ul></div>`;
+ $('#map').innerHTML=col('back','تذكّري: مما سبق',LAB.noBack||'هذه بداية الرحلة؛ لا مقررات قبلها. كل ما سيأتي يُبنى على ما هنا.')+col('side','في الربع نفسه','—')+col('next','نلتقي به لاحقًا','—');
+}
+function homeRender(){
+ $('#mlist').innerHTML=MS.map((m,i)=>{const n=doneOf(m.id).length,tot=m.stages.length;return `<button class="ms" data-k="${m.id}" style="--pc:${m.color}"><span class="num">المهمة ${i+1}</span>${n>=tot?'<span class="ok">✓ مكتملة</span>':''}${m.art}<div class="tx"><h3>${m.title}</h3><p>${m.sub}</p><div class="bar"><i style="width:${n/tot*100}%"></i></div><p style="margin-top:6px;font-size:13px">${n?`${n} من ${tot} مراحل`:'ابدئي من هنا'}</p></div></button>`}).join('');
+ $$('.ms').forEach(b=>b.onclick=()=>openMission(b.dataset.k));
+ const all=MS.every(m=>doneOf(m.id).length>=m.stages.length);
+ $('#cert').classList.toggle('show',all);$('#certname').textContent=store.name||'المتدربة';
+ $('#certb').innerHTML=MS.map(m=>`<span class="tag" style="background:${m.color};color:#fff;padding:6px 14px">${m.title}</span>`).join('');
+ const d=new Date();$('#certdate').textContent=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+ $('#nm').value=store.name||'';
+ const tot=MS.reduce((a,m)=>a+m.stages.length,0),got=MS.reduce((a,m)=>a+Math.min(doneOf(m.id).length,m.stages.length),0);
+ $('#overall').innerHTML=`<span class="pill">تقدّمك: ${got} من ${tot} مرحلة</span>`;
+}
+function setPC(c,s){const m=$('#mission');m.style.setProperty('--pc',c);m.style.setProperty('--pcs',s)}
+function openMission(k){const m=MS.find(x=>x.id===k);if(!m)return;cur=m;setPC(m.color,m.soft);$('#mt').textContent=m.title;$('#msub').textContent=m.sub;
+ $('#home').style.display='none';$('#home-top').style.display='none';$('#mission').style.display='block';
+ stage=Math.min(doneOf(k).length,m.stages.length-1);if(location.hash.slice(1)!==k)location.hash=k;go(stage)}
+const maxOpen=()=>teacher?cur.stages.length-1:Math.min(doneOf(cur.id).length,cur.stages.length-1);
+function drawSteps(){const d=doneOf(cur.id);$('#steps').innerHTML=cur.stages.map((s,i)=>`<button class="${i===stage?'on':''} ${d.includes(i)?'ok':''}" ${i>maxOpen()?'disabled':''} data-i="${i}"><b>${d.includes(i)?'✓':i+1}</b>${s.n}</button>`).join('');
+ $$('#steps button').forEach(b=>b.onclick=()=>go(+b.dataset.i));const on=$('#steps .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
+function complete(i){const d=store.done[cur.id]=store.done[cur.id]||[];if(!d.includes(i)){d.push(i);save();confetti();toast(i<cur.stages.length-1?'أحسنتِ! فُتحت المرحلة التالية':'ما شاء الله! أنجزتِ المهمة كاملة')}drawSteps();const n=$('#nextb');if(n)n.disabled=false}
+function clean(){CLEAN.forEach(f=>{try{f()}catch(e){}});CLEAN=[]}
+function go(i){clean();stage=i;drawSteps();const s=cur.stages[i],last=i===cur.stages.length-1;
+ $('#stage').innerHTML=`<h2>${i+1}. ${s.n}</h2><div class="goal"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><div><b>هدف المرحلة:</b> ${s.g}</div></div><p class="sprog" id="sp"></p><div class="blocks" id="bk"></div>
+ <div class="nav"><button id="prevb" ${i===0?'disabled':''}>→ السابقة</button>${!last?`<button class="btn" id="nextb" ${doneOf(cur.id).includes(i)||teacher?'':'disabled'}>التالية ←</button>`:`<button class="btn" id="homeb">العودة إلى المهمات</button>`}</div>`;
+ $('#prevb').onclick=()=>go(i-1);if($('#nextb'))$('#nextb').onclick=()=>go(i+1);if($('#homeb'))$('#homeb').onclick=goHome;
+ const bs=s.b.map(norm),got=new Set(),need=bs.filter(b=>!b.plain).length||0;
+ const upd=()=>{const n=[...got].filter(j=>!bs[j].plain).length;$('#sp').textContent=need?(n>=need?'اكتملت أنشطة المرحلة ✓':`أنجزتِ ${n} من ${need} أنشطة`):'';if(n>=need)complete(i)};
+ bs.forEach((b,j)=>{const c=document.createElement('div');c.className=(b.plain?'':'card blk')+(b.wide?' w':'');
+  c.innerHTML=b.plain?'<div class="bb"></div>':`<h3>${b.t}<span class="tick">✓ تم</span></h3><div class="bb"></div>`;$('#bk').appendChild(c);
+  try{b.fn(c.querySelector('.bb'),()=>{if(got.has(j))return;got.add(j);if(!b.plain)c.classList.add('done');upd()})}catch(e){console.error(e);c.querySelector('.bb').textContent='تعذّر تحميل هذا النشاط.';got.add(j)}});
+ upd();window.scrollTo({top:0,behavior:'smooth'})}
+function goHome(){clean();cur=null;$('#mission').style.display='none';$('#home').style.display='';$('#home-top').style.display='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}homeRender();window.scrollTo(0,0)}
+$('#back').onclick=goHome;
+shell();homeRender();
+$('#go').onclick=()=>{store.name=$('#nm').value.trim();save();homeRender();toast(store.name?`أهلًا ${store.name}! اختاري مهمتك الأولى`:'اختاري مهمتك الأولى');$('#home').scrollIntoView({behavior:'smooth'})};
+$('#nm').onchange=()=>{store.name=$('#nm').value.trim();save();$('#certname').textContent=store.name||'المتدربة'};
+$('#tmode').onchange=e=>{teacher=e.target.checked;if(cur)drawSteps()};
+const route=()=>{const h=location.hash.slice(1);if(MS.find(m=>m.id===h))openMission(h)};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h&&cur)goHome();else if(!cur||h!==cur.id)route()});
+route();
+
+}
+</script>
+<script src="track-config.js"></script><script src="track.js"></script>
+</body>
+</html>

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر الإنترنت وشبكات الحاسب</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Emoji:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#0a1424);--ink:light-dark(#111827,#e6ebf2);--soft:light-dark(#4b5563,#9aa6b8);--card:light-dark(#fff,#101c30);--line:light-dark(#d5dbe4,#24324a);--main:light-dark(#13315c,#8db4e2);--acc:light-dark(#4f83bf,#8db4e2);--good:light-dark(#2f6b4f,#6fbf95);--bad:light-dark(#a4262c,#f08a8f);--hero:linear-gradient(160deg,#081428,#13315c 62%,#1f4f86);--strip:#060f1e;--pc:var(--main);--pcs:light-dark(#e4ecf6,#16263f);--fill:light-dark(#fff,#14223a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 IBM Plex Sans Arabic,Noto Emoji,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Noto Kufi Arabic",Noto Emoji,IBM Plex Sans Arabic,Noto Emoji,sans-serif;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:21px}h4{font-size:18px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;background:var(--card);box-shadow:0 0 0 2px var(--line) inset;transition:transform .15s}
+button:hover{transform:translateY(-2px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--pc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18);font-weight:700}
+.band{padding:clamp(22px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.card{background:var(--card);border-radius:22px;padding:clamp(16px,2.4vw,26px);box-shadow:0 2px 0 var(--line),0 10px 30px rgba(0,0,0,.06)}
+svg{direction:ltr}svg text{font-family:IBM Plex Sans Arabic,Noto Emoji,sans-serif}
+select{background:var(--card);border:2px solid var(--line);border-radius:10px;min-height:40px;padding:2px 8px}
+input[type=text],input[type=number],textarea{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:6px 12px;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--pc);height:36px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* series strip */
+.series{background:var(--strip);color:#fff;font-size:14px;padding:6px max(5vw,16px);display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between}
+.series b{font-weight:700}
+/* hero */
+.top{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:58ch;opacity:.95}
+.hero .fig{position:relative;min-height:330px}.hero .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.namebox{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.namebox input{flex:1 1 220px;min-height:48px;border-radius:14px;border:0;padding:8px 14px;font-size:17px;background:#fff;color:#1b222b}
+.chipline{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chipline span{background:rgba(255,255,255,.16);padding:4px 12px;border-radius:30px;font-size:14px}
+.by{margin-top:14px;font-size:15px;opacity:.9}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .fig{min-height:240px;order:-1}}
+.float{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+/* home */
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.ms{position:relative;text-align:start;padding:0;overflow:hidden;border-radius:24px;background:var(--card);box-shadow:0 2px 0 var(--line),0 12px 28px rgba(0,0,0,.08)}
+.ms .art{height:150px;display:block;width:100%}
+.ms .tx{padding:14px 18px 18px}.ms h3{margin:0 0 4px}.ms p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--pc);border-radius:9px;transition:width .5s}
+.ms .num{position:absolute;top:12px;inset-inline-start:12px;background:#fff;color:#1b222b;font-weight:800;border-radius:30px;padding:2px 12px;font-size:14px}
+.ms .ok{position:absolute;top:12px;inset-inline-end:12px;background:var(--good);color:#fff;font-weight:800;border-radius:30px;padding:2px 10px;font-size:13px}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:14px}
+.mapcol h3{display:flex;gap:8px;align-items:center}
+.mapcol ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.mapcol li{border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.5;background:var(--pcs)}
+.mapcol li small{display:block;color:var(--soft);font-size:13px}
+.cert{margin-top:26px;display:none;text-align:center;border:3px dashed var(--acc);background:var(--card)}
+.cert.show{display:block}.cert .badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.cert .who{font-family:"Noto Kufi Arabic",Noto Emoji;font-size:clamp(30px,5vw,46px);color:var(--main)}
+.cert .sig{display:flex;justify-content:space-around;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--soft);font-size:15px}
+.cert .sig b{display:block;color:var(--ink);font-size:18px;font-family:"Noto Kufi Arabic",Noto Emoji}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-top:22px}
+.foot label{display:flex;gap:8px;align-items:center}
+/* mission */
+#mission{display:none}
+.mhead{background:var(--pc);color:#fff}
+.mhead .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mhead .back{background:rgba(255,255,255,.2);color:#fff;box-shadow:none}
+.mhead p{margin:0;opacity:.92}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;scroll-snap-type:x proximity}
+.steps button{flex:none;font-size:15px;display:flex;gap:8px;align-items:center;scroll-snap-align:start}
+.steps button b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--line);font-size:13px}
+.steps button.on{background:var(--pc);color:#fff;box-shadow:none}.steps button.on b{background:rgba(255,255,255,.3)}
+.steps button.ok b{background:var(--good);color:#fff}
+.stage{max-width:1240px;margin:auto}
+.goal{display:flex;gap:10px;align-items:flex-start;background:var(--pcs);border-radius:16px;padding:12px 16px;margin:0 0 18px}
+.goal svg{flex:none;margin-top:4px}
+.sprog{font-weight:700;color:var(--pc);font-size:15px;margin:-8px 0 14px}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.blocks>.w{grid-column:1/-1}
+@media(max-width:860px){.blocks{grid-template-columns:1fr}}
+.blk{position:relative}.blk.done{box-shadow:0 0 0 3px var(--good) inset,0 10px 30px rgba(0,0,0,.05)}
+.blk>h3{display:flex;gap:8px;align-items:center}
+.blk>h3 .tick{margin-inline-start:auto;font-size:13px;background:var(--good);color:#fff;border-radius:20px;padding:0 10px;display:none}
+.blk.done>h3 .tick{display:inline-block}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+/* callouts */
+.lnk{border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;border:2px solid}
+.lnk svg{flex:none;margin-top:3px}
+.lnk .t{font-weight:800;font-family:"Noto Kufi Arabic",Noto Emoji;font-size:17px}
+.lnk .src{display:inline-block;font-size:13px;border-radius:20px;padding:1px 10px;margin-inline-start:6px;font-family:IBM Plex Sans Arabic,Noto Emoji;font-weight:700}
+.lnk p{margin:4px 0 0}
+.lnk.back{background:light-dark(#eef4ff,#152539);border-color:light-dark(#c3d6ed,#2c4e77)}.lnk.back .src{background:#3f80cf;color:#fff}
+.lnk.next{background:light-dark(#ecf2f9,#0f1f33);border-color:light-dark(#9ebfe7,#193c66)}.lnk.next .src{background:#285ea1;color:#fff}
+.lnk.side{background:light-dark(#eef3fa,#121f30);border-color:light-dark(#a9c1df,#243c59)}.lnk.side .src{background:#235086;color:#fff}
+.fix{border-radius:18px;padding:14px 16px;background:light-dark(#fff0f3,#3a181a);border:2px dashed light-dark(#e9a0a4,#8a3438)}
+.fix .t{font-weight:800;font-family:"Noto Kufi Arabic",Noto Emoji;font-size:17px;color:light-dark(#a9282e,#ecb0b3)}
+.fix .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0}
+@media(max-width:600px){.fix .row{grid-template-columns:1fr}}
+.fix .row div{border-radius:12px;padding:8px 10px;background:var(--card);font-size:15.5px}
+.fix .row small{display:block;font-weight:700;color:var(--soft);font-size:13px}
+.fix p{margin:4px 0 0;font-size:15px}
+/* interaction pieces */
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.opts.col{flex-direction:column}.opts.col button{text-align:start}
+.good{background:var(--good)!important;color:#fff!important;box-shadow:none!important}
+.bad{background:var(--bad)!important;color:#fff!important;box-shadow:none!important;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{border-radius:14px;padding:10px 14px;margin-top:10px;display:none}
+.msg.show{display:block}.msg.g{background:light-dark(#e3ecf6,#17273a)}.msg.b{background:light-dark(#faeaeb,#431b1d)}.msg.i{background:var(--pcs)}
+.tag{display:inline-block;background:var(--pcs);border-radius:30px;padding:2px 10px;font-size:14px;margin:2px}
+.prog{font-weight:700;color:var(--pc)}
+.big{font-family:"JetBrains Mono",monospace;font-size:clamp(24px,4vw,36px);font-weight:500;direction:ltr;display:inline-block}
+.ctrl{display:grid;gap:4px;margin:10px 0}.ctrl label{display:flex;justify-content:space-between;font-weight:700;gap:8px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.pc{background:var(--card);border-radius:16px;padding:12px;box-shadow:0 0 0 2px var(--line) inset;display:flex;flex-direction:column;gap:6px}
+.pc.done{box-shadow:0 0 0 3px var(--good) inset}
+.pc h4{margin:0;font-size:16.5px}.pc p{margin:0;font-size:14.5px;line-height:1.55;color:var(--soft)}
+.pc .cats{display:flex;flex-wrap:wrap;gap:6px}
+.pc .cats button{font-size:13.5px;min-height:38px;padding:4px 10px;border-radius:10px;flex:1 1 auto}
+.seq{display:flex;flex-wrap:wrap;gap:8px}
+.seq button.used{background:var(--good);color:#fff;box-shadow:none;opacity:.85}
+ol.built{padding-inline-start:22px;margin:6px 0}ol.built li{padding:2px 0}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+table.t th{background:var(--pcs)}
+td.n,th.n{font-family:"JetBrains Mono";direction:ltr;text-align:center}
+.scroll{overflow-x:auto}
+.code{font-family:"JetBrains Mono",ui-monospace,monospace;background:#141e2b;color:#e2e9f2;border-radius:16px;padding:12px 0;font-size:14px;line-height:1.9;overflow-x:auto;direction:ltr;text-align:left}
+.code .ln{padding:0 14px;white-space:pre;cursor:pointer;border-inline-start:4px solid transparent}
+.code .ln:hover{background:#1e2d40}.code .ln.sel{background:#22364f;border-color:var(--acc)}
+.code .ln.on{background:#243850;border-color:#6398d8}
+.code select{background:#2b3e55;color:#fff;border:1px solid #576f8c;border-radius:6px;font:inherit;font-size:13.5px;padding:0 2px;min-height:28px}
+.code select.ok{background:#2e527d;border-color:#6398d8}.code select.no{background:#9b3035}
+.kw{color:#89b1e1}.cm{color:#8f9fb3}.st{color:#a1bfe3}.nu{color:#95b9e4}
+.console{background:#0e1620;color:#aac7ea;border-radius:14px;padding:10px 12px;min-height:110px;max-height:220px;overflow:auto;font-size:13.5px;line-height:1.6;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left;white-space:pre-wrap}
+.qz .q{font-weight:700;font-size:18px}
+.qz .opts button{width:100%;text-align:start}
+.celebrate{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.celebrate i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--good);color:#fff;padding:10px 22px;border-radius:30px;font-weight:700;z-index:60;box-shadow:0 8px 20px rgba(0,0,0,.2);opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv b{font-family:"JetBrains Mono";direction:ltr}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:3px 12px;background:var(--pcs);font-weight:700;font-size:14px}
+.hl{background:light-dark(#c2d5ed,#122a48);border-radius:4px;padding:0 3px}
+/* simulator helpers */
+.tr-fade{animation:trf .7s ease}.tr-push{animation:trp .6s ease}.tr-wipe{animation:trw .7s ease}
+@keyframes trf{from{opacity:0}}@keyframes trp{from{transform:translateX(-60%);opacity:.2}}@keyframes trw{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.pan{animation:pan .5s ease both}@keyframes pan{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:700px){.mgrid,.pgrid{grid-template-columns:1fr!important}}
+.tests li,.pc{line-height:1.5}
+.ex{background:light-dark(#e7eff8,#121d2b);border:1px solid light-dark(#a1c1e8,#17365c);border-radius:14px;padding:10px 14px;margin:4px 0 12px;line-height:1.95}
+.ex .exi{display:inline-block;font-weight:700;font-size:13.5px;background:light-dark(#b8ceea,#122b4a);color:light-dark(#183962,#89b1e1);border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.ex p{margin:4px 0}
+.nm{display:block;margin:8px 0 4px;padding:8px 12px;border-radius:12px;background:var(--pcs);border-inline-start:4px solid var(--pc)}
+.how{counter-reset:h;list-style:none;padding:0;margin:8px 0 4px}
+.how li{position:relative;padding-inline-start:36px;margin:7px 0;line-height:1.85}
+.how li::before{counter-increment:h;content:counter(h);position:absolute;inset-inline-start:0;top:2px;width:25px;height:25px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.how .hh{display:block;font-weight:700;margin:0 0 2px}
+.mini{font-size:14px;color:var(--soft)}
+code[dir=ltr],span[dir=ltr],b[dir=ltr]{unicode-bidi:isolate;display:inline-block}
+.hubfab{position:fixed;bottom:16px;inset-inline-end:16px;z-index:70;display:inline-flex;align-items:center;gap:6px;background:#142f50;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.35)}.hubfab:hover{transform:translateY(-2px)}.hubfab:focus-visible{outline:3px solid #6297d8;outline-offset:2px}@media print{.hubfab{display:none}}body{padding-bottom:72px}
+
+body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spacing:0}.hero .fig{background:none;border:0;padding:0;border-radius:0}#heroart text:not([fill]){fill:#fff}.fig svg text:not([fill]){fill:var(--ink)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}</style>
+</head>
+<body>
+<a class="hubfab" href="index.html" aria-label="العودة إلى الصفحة الرئيسية لمختبرات الدبلوم"><span aria-hidden="true">🏠</span> الرئيسية</a>
+<div class="series" id="series"></div>
+<header class="top band" id="home-top">
+ <div class="wrap hero">
+  <div>
+   <h1 id="ht">مختبر الإنترنت وشبكات الحاسب</h1>
+   <p id="hp"></p>
+   <div class="namebox"><input id="nm" placeholder="اكتبي اسمك ليظهر في شهادتك" maxlength="40" aria-label="اسم المتدربة"><button class="btn" id="go" style="--pc:#ffffff;color:#1b222b">ابدئي الرحلة</button></div>
+   <div class="chipline" id="hchips"></div>
+   <p class="by" id="by"></p>
+  </div>
+  <div class="fig" aria-hidden="true"><svg viewBox="0 0 520 340" id="heroart"></svg></div>
+ </div>
+</header>
+<main id="home" class="band"><div class="wrap">
+ <div class="row2" style="justify-content:space-between"><h2 style="margin:0">اختاري مهمتك</h2><span id="overall"></span></div>
+ <div class="missions" id="mlist" style="margin-top:16px"></div>
+ <h2 style="margin-top:36px">خريطة الربط بمقررات الدبلوم</h2>
+ <p style="margin:0;color:var(--soft)">كل فكرة في هذا المختبر لها جذور أو امتداد في مقرر آخر. هذه الخريطة تجمع كل التنبيهات المنثورة في المهمات.</p>
+ <div class="mapgrid" id="map"></div>
+ <div class="card cert" id="cert">
+  <h2 id="certh"></h2>
+  <p>يشهد هذا المختبر بأن</p>
+  <div class="who" id="certname">المتدربة</div>
+  <p id="certt"></p>
+  <div class="badges" id="certb"></div>
+  <div class="sig"><div>المدربة<b id="trainer"></b></div><div>التاريخ<b class="mono" id="certdate"></b></div></div>
+ </div>
+ <div class="foot"><span id="footnote"></span>
+  <label><input type="checkbox" id="tmode"> وضع المدربة: فتح كل المراحل</label></div>
+</div></main>
+<section id="mission">
+ <div class="mhead band" style="padding-block:20px"><div class="wrap row">
+  <button class="back" id="back">← المهمات</button>
+  <div><h2 id="mt" style="margin:0"></h2><p id="msub"></p></div>
+ </div></div>
+ <nav class="steps" id="steps" aria-label="مراحل المهمة"></nav>
+ <div class="band"><div class="stage" id="stage"></div></div>
+</section>
+<div class="celebrate" id="conf"></div><div class="toast" id="toast"></div>
+<style>.pyed{width:100%;font:14px/1.8 "JetBrains Mono",monospace;direction:ltr;text-align:left;background:#141e2b;color:#e2e9f2;border-radius:16px;padding:12px 14px;border:2px solid transparent;resize:vertical;tab-size:4}
+.pyed:focus{outline:none;border-color:var(--acc)}
+.stdin{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px}.stdin input{flex:1;min-width:180px;direction:ltr}
+.term{background:#112946;border-radius:14px;overflow:hidden;direction:ltr;text-align:left;font:13.5px/1.6 "JetBrains Mono",monospace;color:#eef3ff;cursor:text}
+.term .tbar{display:flex;gap:6px;align-items:center;background:#0e2037;padding:7px 12px}.term .tbar i{width:11px;height:11px;border-radius:50%;background:#df777c}.term .tbar i+i{background:#5790d5}.term .tbar i+i+i{background:#3071c0}.term .tbar span{margin-left:8px;font-size:12px;color:#aec3dc;font-family:IBM Plex Sans Arabic,Noto Emoji,sans-serif}
+.term .tout{margin:0;padding:10px 12px 0;white-space:pre-wrap;max-height:260px;overflow:auto;min-height:60px}
+.term .tin{display:flex;gap:6px;padding:2px 12px 12px;align-items:center}.term .tp{white-space:nowrap;color:#a1c1e8}
+.term input{flex:1;background:transparent;border:0;color:#fff;font:inherit;outline:none;min-height:30px;padding:0}
+.grid28{display:grid;gap:1px;background:var(--line);direction:ltr;touch-action:none;user-select:none;border-radius:8px;overflow:hidden}
+.grid28 i{aspect-ratio:1;background:var(--card)}.grid28 i.on{background:var(--ink)}
+.idx{display:flex;gap:2px;direction:ltr;overflow-x:auto;padding-bottom:6px}.idx div{flex:none;width:32px;text-align:center;font-family:"JetBrains Mono",monospace}
+.idx b{display:block;border:2px solid var(--line);border-radius:8px;padding:4px 0;font-size:17px;background:var(--card)}.idx b.on{background:var(--pc);color:#fff;border-color:var(--pc)}
+.idx small{display:block;font-size:11.5px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}.chips span{background:var(--pcs);border-radius:10px;padding:4px 10px;font-family:"JetBrains Mono",monospace;font-size:14px}
+.xo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:auto}.xo button{aspect-ratio:1;font-size:44px;font-weight:800;border-radius:16px;position:relative;padding:0}
+.xo button small{position:absolute;bottom:4px;inset-inline:0;font-size:12px;color:var(--soft);font-weight:700}
+.envt td{text-align:center}.envt button{min-height:34px;padding:2px 10px;font-size:13px}.envt button.sel{background:var(--pc);color:#fff;border-color:var(--pc)}
+mark.rx{background:#6297d8;color:#1b222b;border-radius:4px;padding:0 1px}
+.flowblk{border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left;transition:.25s;opacity:.45}
+.flowblk.on{opacity:1;border-color:var(--good);background:light-dark(#e6eef7,#111f30)}.flowblk.skip{opacity:.3;text-decoration:line-through}
+</style>
+<script>
+{
+const PYHAVE=['numpy','pandas','matplotlib','scikit-learn','sqlite3','opencv-python'];
+/* ===== shared lab engine: helpers + activity blocks ===== */
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const AR=['أ','ب','ج','د','هـ','و'];
+let CLEAN=[];const onClean=f=>CLEAN.push(f);
+const every=(f,ms)=>{const t=setInterval(f,ms);onClean(()=>clearInterval(t));return t};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2000)}
+function confetti(){const c=$('#conf');c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#3478cc','#de7378','#2e609d','#4282d0','#518cd4'][i%5]};animation-delay:${Math.random()*.5}s"></i>`).join('');setTimeout(()=>c.innerHTML='',2300)}
+const shake=b=>{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');clearTimeout(b._sh);b._sh=setTimeout(()=>b.classList.remove('bad'),900)};
+const say=(m,cls,html)=>{m.className='msg show '+cls;m.innerHTML=html};
+const ICO={
+ back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3f80cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
+ next:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#285ea1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>',
+ side:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#235086" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10M7 17h10"/><path d="m14 4 3 3-3 3M10 14l-3 3 3 3"/></svg>',
+ fix:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a9282e" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v3.5M11 14h.01"/></svg>'};
+const LTITLE={back:'تذكّري',next:'نلتقي به لاحقًا',side:'في الربع نفسه'};
+
+/* link callouts: plain wide blocks that also feed the home link map */
+function LINKB(kind,text,src){if(!src||/undefined/.test(src))return{plain:1,fn:(el,done)=>{const c=el.parentNode;if(c)c.style.display='none';done()}};return{plain:1,wide:1,link:{kind,text,src},fn:(el,done)=>{el.innerHTML=`<div class="lnk ${kind}">${ICO[kind]}<div><span class="t">${LTITLE[kind]}</span><span class="src">${src}</span><p>${text}</p></div></div>`;done()}}}
+const BACK=(t,s)=>LINKB('back',t,s),NEXT=(t,s)=>LINKB('next',t,s),SIDE=(t,s)=>LINKB('side',t,s);
+function FIX(book,right,why){return{plain:1,wide:1,fix:1,fn:(el,done)=>{el.innerHTML=`<div class="fix"><div style="display:flex;gap:10px;align-items:center">${ICO.fix}<span class="t">تدقيق علمي: لمسة دقة على الملزمة</span></div><div class="row"><div><small>ورد في الملزمة</small>${book}</div><div><small>الأدق</small>${right}</div></div>${why?`<p>${why}</p>`:''}<p style="color:var(--soft);font-size:13.5px">الملاحظة للنقاش في القاعة، والقرار النهائي للمدربة.</p></div>`;done()}}}
+
+/* text */
+const EX=(t,lab='💡 من حياتك')=>`<div class="ex"><span class="exi">${lab}</span><div>${t}</div></div>`;
+const NM=t=>`<div class="nm">${t}</div>`;
+const HOW=(...a)=>`<div class="hh" style="font-weight:700;margin-top:8px">ماذا تفعلين؟</div><ol class="how">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const T=html=>(el,done)=>{el.innerHTML=html;done()};
+
+/* multiple choice */
+const MCQ=(q,opts,ans,why,bad)=>(el,done)=>{const ord=shuffle(opts.map((o,i)=>i));
+ const w=document.createElement('div');el.appendChild(w);
+ w.innerHTML=`<p style="font-weight:700;margin:0">${q}</p><div class="opts ${opts.some(o=>o.length>28)?'col':''}">${ord.map(i=>`<button data-i="${i}">${opts[i]}</button>`).join('')}</div><div class="msg"></div>`;
+ const m=w.querySelector('.msg');$$('.opts button',w).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+  if(i===ans){b.classList.add('good');$$('button',b.parentNode).forEach(x=>x.disabled=true);say(m,'g','صحيح! '+(why||''));done()}else{shake(b);say(m,'b',(bad&&bad[i])||'ليست هذه، فكّري مرة أخرى.')}})};
+/* several MCQs in one card */
+const MCQS=list=>(el,done)=>{let n=0;list.forEach(([q,o,a,w])=>{const d=document.createElement('div');d.style.marginBottom='12px';el.appendChild(d);MCQ(q,o,a,w)(d,()=>{if(++n===list.length)done()})})};
+
+/* true / false list */
+const TF=items=>(el,done)=>{let left=items.length;
+ el.innerHTML=`<p class="prog" style="margin-top:0"></p>`+items.map(([s],i)=>`<div class="pc" style="margin-bottom:10px" data-i="${i}"><p style="color:var(--ink);font-size:16px">${s}</p><div class="cats"><button data-v="1">صح ✓</button><button data-v="0">خطأ ✗</button></div><div class="msg"></div></div>`).join('');
+ const p=el.querySelector('.prog'),u=()=>p.textContent=left?`بقي ${left} من ${items.length}`:'أحسنتِ، اكتملت العبارات!';u();
+ $$('.pc',el).forEach(c=>{const [s,v,why]=items[+c.dataset.i],m=c.querySelector('.msg');$$('button',c).forEach(b=>b.onclick=()=>{if(c.classList.contains('done'))return;
+  if(+b.dataset.v===(v?1:0)){$$('button',c).forEach(x=>{x.classList.remove('bad');clearTimeout(x._sh)});b.classList.add('good');c.classList.add('done');left--;u();if(why)say(m,'g',why);if(!left)done()}else{shake(b);say(m,'b','راجعي العبارة جيدًا.')}})})};
+
+/* sort cards into categories */
+const SORT=(intro,cats,items)=>(el,done)=>{let left=items.length;
+ el.innerHTML=`<p style="margin-top:0">${intro} <span class="prog"></span></p><div class="cards">${shuffle(items.map((x,i)=>i)).map(i=>{const [n,k,d]=items[i];return `<div class="pc" data-k="${k}"><h4>${n}</h4>${d?`<p>${d}</p>`:''}<div class="cats">${cats.map(([ck,cl])=>`<button data-k="${ck}">${cl}</button>`).join('')}</div></div>`}).join('')}</div>`;
+ const p=el.querySelector('.prog'),u=()=>p.textContent=left?`بقي ${left}`:'اكتمل التصنيف!';u();
+ $$('.pc',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{if(c.classList.contains('done'))return;if(b.dataset.k===c.dataset.k){b.classList.add('good');c.classList.add('done');left--;u();if(!left)done()}else shake(b)}))};
+
+/* match left items with right answers */
+const MATCH=(intro,rows,note)=>(el,done)=>{const ans=shuffle([...new Set(rows.map(r=>r[1]))]);
+ el.innerHTML=`${intro?`<p style="margin-top:0">${intro}</p>`:''}<table class="t stack"><tbody>${rows.map(([l],i)=>`<tr><td style="width:45%">${l}</td><td><select data-i="${i}" style="width:100%"><option value="">اختاري…</option>${ans.map(a=>`<option>${esc(a)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table><button class="btn" style="margin-top:10px">تحققي</button><div class="msg"></div>`;
+ const m=el.querySelector('.msg');el.querySelector('.btn').onclick=()=>{let bad=0;$$('select',el).forEach(s=>{const g=s.value===rows[+s.dataset.i][1];s.style.outline=g?'3px solid var(--good)':'3px solid var(--bad)';if(!g)bad++});
+  if(bad)say(m,'b',`بقي ${bad} يحتاج مراجعة (المحاط بالأحمر).`);else{say(m,'g','مطابقة صحيحة كاملة! '+(note||''));done()}}};
+
+/* order steps */
+const ORDER=(intro,steps,fin)=>(el,done)=>{let n=0;
+ el.innerHTML=`<p style="margin-top:0">${intro}</p><div class="seq">${shuffle(steps.map((s,i)=>i)).map(i=>`<button data-i="${i}">${steps[i]}</button>`).join('')}</div><ol class="built"></ol><div class="msg"></div>`;
+ const m=el.querySelector('.msg'),o=el.querySelector('ol');$$('.seq button',el).forEach(b=>b.onclick=()=>{if(b.classList.contains('used'))return;
+  if(+b.dataset.i===n){clearTimeout(b._sh);b.classList.remove('bad');b.classList.add('used');o.insertAdjacentHTML('beforeend',`<li>${steps[n]}</li>`);n++;m.className='msg';if(n===steps.length){say(m,'g',fin||'ترتيب صحيح!');done()}}else{shake(b);say(m,'b','ليست هذه الخطوة التالية. ماذا يأتي قبلها؟')}})};
+
+/* fill-the-blank code: {{answer¦wrong¦wrong}} */
+function hiCode(s,lang){let h=esc(s);if(lang==='sql'){h=h.replace(/(&#39;.*?&#39;)/g,'<span class="st">$1</span>');h=h.replace(/\b(SELECT|FROM|WHERE|AND|OR|NOT|IN|IS|NULL|LIKE|BETWEEN|ORDER|BY|GROUP|HAVING|LIMIT|DISTINCT|AS|JOIN|INNER|LEFT|RIGHT|CROSS|ON|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|DATABASE|VIEW|INDEX|ALTER|ADD|DROP|PRIMARY|KEY|FOREIGN|REFERENCES|UNIQUE|DEFAULT|CHECK|USE|DESC|ASC|COUNT|SUM|AVG|MAX|MIN)\b/gi,'<span class="kw">$1</span>');return h.replace(/--.*$/,m=>'<span class="cm">'+m+'</span>')}const kw=lang==='py'?'def|return|if|elif|else|for|while|in|range|print|input|int|and|or|not|True|False|import':lang==='c'?'int|char|float|const|for|while|if|else|return|void|do':lang==='mm'?'flowchart|graph|TD|TB|BT|LR|RL':'REM|PRINT|INPUT|IF|THEN|GOTO|LET|END';
+ h=h.replace(/(&quot;.*?&quot;|&#39;.*?&#39;)/g,'<span class="st">$1</span>');h=h.replace(new RegExp('\\b('+kw+')\\b','g'),'<span class="kw">$1</span>');
+ h=h.replace(/(?<!&)#(?!\d+;).*$|\/\/.*$/,m=>'<span class="cm">'+m+'</span>');return h}
+const CODE=(lines,o={})=>(el,done)=>{const lang=o.lang||'py';
+ const html=lines.map(([l],i)=>{let out='',last=0;l.replace(/\{\{(.+?)\}\}/g,(m,g,idx)=>{out+=hiCode(l.slice(last,idx),lang);const op=g.split('¦');out+=`<select data-a="${esc(op[0])}" aria-label="فراغ"><option value="">؟</option>${shuffle(op).map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select>`;last=idx+m.length});out+=hiCode(l.slice(last),lang);return `<div class="ln" data-i="${i}">${out||' '}</div>`}).join('');
+ el.innerHTML=`${o.intro?`<p style="margin-top:0">${o.intro}</p>`:''}<div class="code">${html}</div><div class="row2" style="margin-top:10px"><button class="btn">تحققي من الكود</button></div><div class="msg"></div><div class="msg i show exp">انقري أي سطر لتعرفي معناه.</div>`;
+ $$('.ln',el).forEach(d=>d.onclick=e=>{if(e.target.tagName==='SELECT')return;$$('.ln',el).forEach(x=>x.classList.remove('sel'));d.classList.add('sel');const [l,ex]=lines[+d.dataset.i];el.querySelector('.exp').innerHTML=`<code>${esc(l.replace(/\{\{(.+?)¦.*?\}\}/g,'$1'))}</code><br>${ex||'سطر تنظيمي.'}`});
+ $$('select',el).forEach(s=>s.onchange=()=>s.classList.remove('ok','no'));
+ const m=el.querySelector('.msg');el.querySelector('.btn').onclick=()=>{let bad=0;$$('select',el).forEach(s=>{const g=s.value===s.dataset.a;s.classList.toggle('ok',g);s.classList.toggle('no',!g);if(!g)bad++});
+  if(bad)say(m,'b',`بقي ${bad} فراغ يحتاج مراجعة (الأحمر).`);else{say(m,'g',o.ok||'الكود صحيح!');done()}}};
+
+/* scored quiz */
+const QUIZ=(qs,pass=.6)=>(el,done)=>{let qi=0,sc=0;const box=document.createElement('div');box.className='qz';el.appendChild(box);
+ const show=()=>{if(qi>=qs.length){const okk=sc/qs.length>=pass;box.innerHTML=`<p class="big">${sc} / ${qs.length}</p><p>${okk?(sc===qs.length?'علامة كاملة! ما شاء الله.':'أحسنتِ، فهمك متين.'):'راجعي المراحل السابقة ثم أعيدي المحاولة؛ المطلوب '+Math.ceil(pass*qs.length)+' إجابات صحيحة على الأقل.'}</p><button class="rq">أعيدي الاختبار</button>`;box.querySelector('.rq').onclick=()=>{qi=0;sc=0;show()};if(okk)done();return}
+  const [q,o,a]=qs[qi],ord=shuffle(o.map((x,i)=>i));box.innerHTML=`<p class="prog">السؤال ${qi+1} من ${qs.length} · النتيجة ${sc}</p><p class="q">${q}</p><div class="opts">${ord.map((i,k)=>`<button data-i="${i}">${AR[k]}. ${o[i]}</button>`).join('')}</div>`;
+  $$('.opts button',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('.opts button',box).forEach(x=>x.disabled=true);if(i===a){b.classList.add('good');sc++}else{b.classList.add('bad');box.querySelector(`[data-i="${a}"]`).classList.add('good')}setTimeout(()=>{qi++;show()},1100)})};show()};
+
+/* flowchart drawing helper: shape svg for a node type */
+function shape(type,x,y,w,h,txt,cls=''){const t=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" style="direction:rtl;unicode-bidi:plaintext">${esc(txt)}</text>`;
+ if(type==='term')return `<g class="${cls}"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="var(--fill)" stroke="currentColor" stroke-width="2"/>${t}</g>`;
+ if(type==='io')return `<g class="${cls}"><path d="M${x-w/2+14} ${y-h/2}h${w}l-14 ${h}h-${w}z" fill="var(--fill)" stroke="currentColor" stroke-width="2"/>${t}</g>`;
+ if(type==='dec')return `<g class="${cls}"><path d="M${x} ${y-h/2-8}l${w/2} ${h/2+8}l-${w/2} ${h/2+8}l-${w/2}-${h/2+8}z" fill="var(--fill)" stroke="currentColor" stroke-width="2"/>${t}</g>`;
+ return `<g class="${cls}"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="4" fill="var(--fill)" stroke="currentColor" stroke-width="2"/>${t}</g>`}
+
+/* ===== Quarter 2 shared kit: course labels, live Python runner, terminal, code view ===== */
+const C={"app": "مقدمة تطبيقات الحاسب · الربع الأول", "alg": "الخوارزميات والمنطق · الربع الأول", "adv": "تطبيقات الحاسب المتقدمة · الربع الثاني", "ict": "تكنولوجيا المعلومات والاتصالات · الربع الثاني", "cry": "أساسيات التشفير · الربع الثاني", "os1": "نظم التشغيل 1 · الربع الثالث", "iot": "أمن إنترنت الأشياء والحوسبة السحابية · الربع الرابع", "os2": "نظم التشغيل 2 · الربع الرابع", "cyb": "أساسيات الأمن السيبراني · الربع الرابع", "net": "الإنترنت وشبكات الحاسب · الربع الخامس", "py": "أساسيات البرمجة بلغة بايثون · الربع الخامس", "web": "مبادئ برمجة صفحات الإنترنت · الربع السادس", "nsec": "مقدمة في أمن الشبكات · الربع السادس", "crime": "الجريمة الإلكترونية ومخاطرها · الربع السادس", "ansec": "أمن شبكات الحاسب المتقدم · الربع السابع", "ait": "تكنولوجيا الذكاء الاصطناعي · الربع السابع", "egov": "أمن الحكومة الإلكترونية · الربع السابع", "hack": "الاختراق الأخلاقي وأساليب الحماية · الربع الثامن", "dfor": "مقدمة في الأدلة الجنائية الرقمية · الربع الثامن", "csel": "موضوعات مختارة في الأمن السيبراني · الربع الثامن"};
+
+/* read-only code listing with highlighting */
+const PRE=(code,lang='py')=>`<div class="code" style="cursor:default">${code.split('\n').map(l=>`<div class="ln" style="cursor:default">${hiCode(l,lang)||' '}</div>`).join('')}</div>`;
+/* predict-the-output question */
+const PRED=(code,q,opts,ans,why)=>(el,done)=>{el.innerHTML=PRE(code);const d=document.createElement('div');d.style.marginTop='10px';el.appendChild(d);MCQ(q,opts,ans,why)(d,done)};
+
+/* ---------- live Python (Pyodide, loaded once on first run) ---------- */
+const PYURL='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';let PYO=null;
+/* Python runs from the lab's own files (the viewer blocks downloads from other sites). PYHAVE = libraries this lab carries; null = no Python here */
+const pyCan=pk=>Array.isArray(PYHAVE)&&(pk||[]).every(p=>PYHAVE.includes(p));
+/* the viewer serves .txt but not .zip/.whl: the files are stored with .txt added, so requests are pointed there */
+function pyFetch(){return;window.__pyf=1;const of=window.fetch.bind(window);window.fetch=(u,o)=>{const s=typeof u==='string'?u:(u&&u.url)||String(u);if(s.startsWith(PYURL)&&/\.(whl|zip)$/.test(s))return of(s+'.txt',o);return of(u,o)}}
+function loadPy(stat){if(PYO)return PYO;pyFetch();PYO=new Promise((res,rej)=>{let t=setTimeout(()=>rej(new Error('slow')),180000);
+ const go=()=>window.loadPyodide({indexURL:PYURL}).then(p=>{clearTimeout(t);res(p)},e=>{clearTimeout(t);rej(e)});
+ if(window.loadPyodide){go();return}stat&&stat('جارٍ تجهيز بايثون داخل الصفحة (أول مرة فقط، قد تستغرق دقيقة)…');
+ const s=document.createElement('script');s.src=PYURL+'pyodide.js';s.onload=go;s.onerror=()=>{clearTimeout(t);rej(new Error('net'))};document.head.appendChild(s)});PYO.catch(()=>{PYO=null});return PYO}
+const ERRAR={SyntaxError:'خطأ لغوي: صياغة السطر لا تتبع قواعد بايثون (قوس أو نقطتان : أو علامة تنصيص ناقصة).',IndentationError:'خطأ في الإزاحة: الأسطر داخل الكتلة يجب أن تبدأ بالمسافة البادئة نفسها (4 مسافات).',NameError:'استخدمتِ اسمًا لم يُعرَّف بعد، أو كتبتِه بحالة أحرف مختلفة (بايثون تميّز بين note وNote).',TypeError:'نوع القيمة لا يناسب العملية، أو عدد المعاملات الممرَّرة للدالة غير صحيح.',IndexError:'رقم الخانة (index) خارج حدود القائمة أو النص.',KeyError:'المفتاح غير موجود في القاموس.',ValueError:'النوع صحيح لكن القيمة غير مقبولة، مثل int("abc").',ZeroDivisionError:'قسمة على صفر.',AttributeError:'الكائن لا يملك هذا التابع أو الخاصية.',FileNotFoundError:'الملف غير موجود في المسار المطلوب.',ModuleNotFoundError:'المكتبة غير مثبتة أو اسمها مكتوب خطأ.',FileExistsError:'الملف أو المجلد موجود مسبقًا.',UnboundLocalError:'استخدمتِ متغيرًا محليًا قبل إسناد قيمة له.'};
+/* RUN({code, task, out, check(stdout), err:'TypeError', stdin:[..], pkgs:[..], rows}) */
+const RUN=(o)=>(el,done)=>{const orig=o.code.trim();
+ el.innerHTML=`${o.task?`<p style="margin-top:0">${o.task}</p>`:''}<textarea class="pyed" spellcheck="false" rows="${o.rows||Math.min(16,orig.split('\n').length+1)}" aria-label="محرر بايثون">${esc(orig)}</textarea>
+ ${o.stdin?`<label class="stdin">مدخلات input() (سطر لكل قيمة): <input value="${esc(o.stdin.join(' | '))}"></label>`:''}
+ <div class="row2" style="margin-top:8px"><button class="btn run">▶ شغّلي</button><button class="rst">استعيدي الكود الأصلي</button><span class="pill py-st">${pyCan(o.pkgs)?'بايثون حقيقي داخل الصفحة':'ناتج محفوظ من تشغيل حقيقي'}</span></div>
+ <pre class="console out" aria-live="polite">الناتج يظهر هنا بعد التشغيل.</pre><div class="msg"></div>`;
+ const ta=el.querySelector('textarea'),con=el.querySelector('.out'),m=el.querySelector('.msg'),st=el.querySelector('.py-st');
+ ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('    ',s,ta.selectionEnd,'end')}});
+ el.querySelector('.rst').onclick=()=>{ta.value=orig;con.textContent='الناتج يظهر هنا بعد التشغيل.';m.className='msg'};
+ const judge=(out,errName)=>{if(o.err){if(errName===o.err){say(m,'g',o.ok||`ظهر الخطأ المتوقَّع <b>${o.err}</b>. ${ERRAR[o.err]||''}`);done()}else say(m,'i',o.hintErr||`المهمة أن تظهر رسالة <b>${o.err}</b>.`);return}
+  if(errName){say(m,'b',`<b>${errName}</b>: ${ERRAR[errName]||'راجعي السطر المشار إليه.'}`);return}
+  if(!o.check||o.check(out)){say(m,'g',o.ok||'تم التشغيل بنجاح! جرّبي تعديل القيم وأعيدي التشغيل لتري الفرق.');done()}else say(m,'i',o.hint||'اشتغل الكود، لكن الناتج لا يطابق المطلوب بعد. عدّلي وأعيدي.')};
+ el.querySelector('.run').onclick=async()=>{const b=el.querySelector('.run');b.disabled=true;con.textContent='…';
+  if(!pyCan(o.pkgs)){const big=(o.pkgs||[]).filter(p=>!(PYHAVE||[]).includes(p));say(m,'i',`مكتبة <b dir="ltr">${big.join('، ')}</b> كبيرة جدًا على المتصفح، لذلك نعرض لكِ <b>الناتج الحقيقي لهذا الكود محفوظًا</b> من تشغيله على حاسب. لتجربيه بنفسك: انسخي الكود والصقيه في <b>Google Colab</b> أو Jupyter.`);
+   con.textContent=o.out||'(يظهر الناتج عند التشغيل في Colab)';const oi=el.querySelector('.pyimg');if(oi)oi.remove();if(o.outImg){const im=document.createElement('img');im.className='pyimg';im.alt='الرسم الناتج';im.src=o.outImg;con.after(im)}b.disabled=false;done();return}
+  try{const py=await loadPy(t=>con.textContent=t);st.textContent='المفسّر جاهز ✓';
+   if(o.pkgs){con.textContent='جارٍ تحميل المكتبة '+o.pkgs.join('، ')+'…';await py.loadPackage(o.pkgs)}
+   let out='';const dec=new TextDecoder(),w={write:buf=>{out+=dec.decode(buf);return buf.length}};py.setStdout(w);py.setStderr(w);
+   const inp=el.querySelector('.stdin input'),lines=inp?inp.value.split('|').map(s=>s.trim()):[];py.setStdin({stdin:()=>{const v=lines.shift();if(v===undefined)return null;out+=v+'\n';return v}});
+   if(o.files)Object.entries(o.files).forEach(([n,t])=>{const d=n.includes('/')?n.slice(0,n.lastIndexOf('/')):'';if(d)py.FS.mkdirTree(d.startsWith('/')?d:py.FS.cwd()+'/'+d);py.FS.writeFile(n,typeof t==='string'&&t.startsWith('b64:')?Uint8Array.from(atob(t.slice(4)),c=>c.charCodeAt(0)):t)});
+   if(o.pkgs&&o.pkgs.includes('matplotlib'))py.runPython("import matplotlib\nmatplotlib.use('Agg')\nimport warnings\nwarnings.filterwarnings('ignore')\nimport matplotlib.pyplot as _p\n_p.close('all')");
+   const g=py.globals.get('dict')();let errName=null;
+   try{await py.runPythonAsync(ta.value,{globals:g});py.runPython('import sys;sys.stdout.flush()')}
+   catch(e){const msg=String(e.message||e).trim().split('\n'),ln=[...String(e.message).matchAll(/File "<exec>", line (\d+)/g)].pop(),last=msg[msg.length-1];const el2=msg.filter(x=>/^\w+(Error|Exception|Interrupt)\b/.test(x)).pop()||last;errName=(el2.match(/^(\w+(Error|Exception|Interrupt))/)||[])[1]||'Error';out+=(ln?`السطر ${ln[1]}\n`:'')+el2;
+    if(o.pkgs&&(errName==='ModuleNotFoundError'||/loading-packages/.test(String(e.message))))throw new Error('pkg')}
+   try{g.destroy()}catch(e){}
+   con.textContent=out||(o.plot?'(رسم بياني)':'(لا يوجد ناتج مطبوع)');const oi=el.querySelector('.pyimg');if(oi)oi.remove();
+   if(o.plot&&!errName){const b64=py.runPython("import sys\n_r=''\nif 'matplotlib.pyplot' in sys.modules:\n    import matplotlib.pyplot as plt, io, base64\n    if plt.get_fignums():\n        _b=io.BytesIO(); plt.savefig(_b,format='png',dpi=80,bbox_inches='tight'); plt.close('all'); _r=base64.b64encode(_b.getvalue()).decode()\n_r");
+    if(b64){const im=document.createElement('img');im.className='pyimg';im.alt='الرسم الناتج';im.src='data:image/png;base64,'+b64;con.after(im)}}
+   judge(out,errName)}
+  catch(e){con.innerHTML='';say(m,'i',(e&&e.message==='pkg'?'تعذّر تحميل المكتبة الآن.':'تعذّر تجهيز بايثون الآن (الاتصال بطيء أو متقطع).')+' هذا هو الناتج المتوقَّع، وجرّبي الكود لاحقًا في IDLE أو PyCharm:');
+   con.textContent=o.out||'(يظهر الناتج عند التشغيل الفعلي)';const oi=el.querySelector('.pyimg');if(oi)oi.remove();if(o.outImg){const im=document.createElement('img');im.className='pyimg';im.alt='الرسم المتوقع';im.src=o.outImg;con.after(im)}done()}
+  finally{b.disabled=false}}};
+
+/* ---------- terminal simulator: steps [regex, output, hint, newPrompt] ---------- */
+const TERM=(o)=>(el,done)=>{let k=0,prompt=o.prompt||'PS C:\\>';
+ el.innerHTML=`${o.intro?`<p style="margin-top:0">${o.intro}</p>`:''}<div class="term"><div class="tbar"><i></i><i></i><i></i><span>${o.title||'Windows PowerShell (Administrator)'}</span></div><pre class="tout"></pre><div class="tin"><span class="tp"></span><input spellcheck="false" autocomplete="off" aria-label="اكتبي الأمر ثم Enter"></div></div>
+ <div class="row2" style="margin-top:8px"><span class="pill tstep"></span><button class="thint">تلميح</button></div><div class="msg"></div>`;
+ const out=el.querySelector('.tout'),inp=el.querySelector('input'),m=el.querySelector('.msg'),tp=el.querySelector('.tp'),ts=el.querySelector('.tstep');
+ const u=()=>{tp.textContent=prompt+' ';ts.textContent=k<o.steps.length?`الخطوة ${k+1} من ${o.steps.length}: ${o.steps[k][3]||''}`:'اكتملت الأوامر ✓';out.scrollTop=1e6};
+ out.textContent=o.banner||'';u();
+ el.querySelector('.thint').onclick=()=>{if(k>=o.steps.length)return;inp.value=o.steps[k][2];inp.focus();say(m,'i','وضعتُ الأمر في السطر، اقرئيه ثم اضغطي Enter.')};
+ inp.onkeydown=e=>{if(e.key!=='Enter')return;const v=inp.value.trim();inp.value='';if(!v)return;out.textContent+=`${prompt} ${v}\n`;
+  if(k>=o.steps.length){out.textContent+='\n';u();return}const s=o.steps[k];
+  if(s[0].test(v)){out.textContent+=(s[1]?s[1]+'\n':'');if(s[4])prompt=s[4];k++;m.className='msg';u();if(k===o.steps.length){say(m,'g',o.fin||'أحسنتِ!');done()}}
+  else{out.textContent+=(o.err||"The term is not recognized as the name of a cmdlet, or the command is incomplete.")+'\n';say(m,'b','الأمر غير متوقَّع في هذه الخطوة. انظري وصف الخطوة، أو استعيني بالتلميح.');u()}};
+ inp.onfocus=()=>{};el.querySelector('.term').onclick=()=>inp.focus()};
+
+/* ===== Cyber diploma shared kit: illustrations, journey map, cases, red-flag spotting, real-world cards ===== */
+(function(){const st=document.createElement('style');st.textContent=`
+.fig{border-radius:20px;background:var(--fill);border:1px solid var(--line);padding:10px;text-align:center}
+.fig svg{width:100%;height:auto;max-height:300px;display:block;margin:auto}
+.fig .cap{font-size:14.5px;color:var(--soft);margin-top:6px;line-height:1.7}
+.jr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.jr .col{border-radius:18px;padding:12px;border:2px solid var(--line)}
+.jr .col h4{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:6px}
+.jr .it{border-radius:12px;padding:8px 10px;margin-bottom:6px;background:var(--pcs);font-size:14.5px;line-height:1.7}
+.jr .it b{display:block;font-size:13px;color:var(--main)}
+.jr .now{background:var(--main);color:#fff;border-color:var(--main)}.jr .now .it{background:rgba(255,255,255,.16)}.jr .now .it b{color:#fff}
+.cs{border-radius:16px;padding:12px;border:2px solid var(--line);background:var(--fill)}
+.cs .story{line-height:1.9}.cs .stp{margin-top:10px;padding:10px;border-radius:12px;background:var(--pcs)}
+.cs .opts{display:grid;gap:6px;margin-top:8px}.cs .opts button{text-align:start}
+.sp .seg{cursor:pointer;border-radius:6px;padding:1px 3px;transition:.2s;border-bottom:2px dotted var(--soft)}
+.sp .seg.hit{background:light-dark(#fae8e9,#4a1a1c);border-bottom-color:var(--bad)}.sp .seg.miss{background:light-dark(#e9f0f9,#10233a);border-bottom-color:var(--good)}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.fl .cd{perspective:900px;min-height:170px;cursor:pointer}
+.fl .in{position:relative;width:100%;height:100%;min-height:170px;transition:transform .55s;transform-style:preserve-3d}
+.fl .cd.on .in{transform:rotateY(180deg)}
+.fl .fc,.fl .bc{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:6px;line-height:1.7}
+.fl .fc{background:var(--main);color:#fff;text-align:center;font-weight:800}.fl .fc .em{font-size:34px}
+.fl .bc{background:var(--fill);border:2px solid var(--main);transform:rotateY(180deg);font-size:14px;overflow:auto}
+.pathv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.pathv .nd{border-radius:12px;padding:8px 12px;background:var(--pcs);font-weight:700}.pathv .ar{color:var(--soft);font-size:20px}
+`;document.head.appendChild(st)})();
+
+/* ---------- icon library (draw at x,y with size s ~ 60) ---------- */
+const IC={
+ laptop:(x,y,s=60,c='#2c67af')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="8" y="8" width="44" height="30" rx="3" fill="${c}"/><rect x="12" y="12" width="36" height="22" rx="2" fill="#ecf2fa"/><path d="M2 42h56l-4 8H6z" fill="#495057"/></g>`,
+ server:(x,y,s=60,c='#343a40')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})">${[0,1,2].map(i=>`<rect x="12" y="${4+i*18}" width="36" height="15" rx="3" fill="${c}"/><circle cx="20" cy="${11.5+i*18}" r="2.5" fill="#6a9cda"/><rect x="28" y="${10+i*18}" width="15" height="3" rx="1" fill="#adb5bd"/>`).join('')}</g>`,
+ phone:(x,y,s=60,c='#1b222b')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="17" y="2" width="26" height="56" rx="6" fill="${c}"/><rect x="20" y="8" width="20" height="40" rx="2" fill="#dbe6f4"/><circle cx="30" cy="53" r="2.5" fill="#868e96"/></g>`,
+ router:(x,y,s=60,c='#275c9c')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><ellipse cx="30" cy="38" rx="26" ry="10" fill="#17355a"/><rect x="4" y="26" width="52" height="12" fill="${c}"/><ellipse cx="30" cy="26" rx="26" ry="10" fill="#6a9cda"/><path d="M20 26h20M30 20v12" stroke="#fff" stroke-width="3"/></g>`,
+ sw:(x,y,s=60,c='#1d4473')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="4" y="20" width="52" height="20" rx="4" fill="${c}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${9+i*7.5}" y="28" width="5" height="5" fill="#cedef1"/>`).join('')}</g>`,
+ cloud:(x,y,s=60,c='#8db4e3')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M16 44a12 12 0 0 1 2-24a15 15 0 0 1 28 4a10 10 0 0 1 2 20z" fill="${c}"/></g>`,
+ lock:(x,y,s=60,c='#2b568a')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M18 26v-8a12 12 0 0 1 24 0v8" fill="none" stroke="${c}" stroke-width="6"/><rect x="12" y="26" width="36" height="28" rx="5" fill="${c}"/><circle cx="30" cy="38" r="4" fill="#fff"/><rect x="28.5" y="40" width="3" height="8" fill="#fff"/></g>`,
+ unlock:(x,y,s=60,c='#d23f46')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M18 26v-8a12 12 0 0 1 24 0" fill="none" stroke="${c}" stroke-width="6"/><rect x="12" y="26" width="36" height="28" rx="5" fill="${c}"/><circle cx="30" cy="38" r="4" fill="#fff"/></g>`,
+ shield:(x,y,s=60,c='#2b568a')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M30 4l22 8v16c0 14-10 23-22 28C18 51 8 42 8 28V12z" fill="${c}"/><path d="M20 30l7 7l13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+ user:(x,y,s=60,c='#5a92d6')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="30" cy="18" r="11" fill="${c}"/><path d="M8 56a22 22 0 0 1 44 0z" fill="${c}"/></g>`,
+ attacker:(x,y,s=60,c='#212529')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M10 56c0-18 8-26 20-26s20 8 20 26z" fill="${c}"/><path d="M14 30c0-16 6-26 16-26s16 10 16 26z" fill="${c}"/><ellipse cx="30" cy="24" rx="9" ry="8" fill="#495057"/><rect x="24" y="22" width="4" height="2.5" fill="#e3878c"/><rect x="32" y="22" width="4" height="2.5" fill="#e3878c"/></g>`,
+ doc:(x,y,s=60,c='#495057')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M14 4h22l12 12v40H14z" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M36 4v12h12" fill="none" stroke="${c}" stroke-width="3"/>${[24,32,40,48].map(yy=>`<rect x="20" y="${yy}" width="${yy===48?14:22}" height="3" rx="1" fill="#adb5bd"/>`).join('')}</g>`,
+ db:(x,y,s=60,c='#275c9c')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M10 14v32c0 5 9 9 20 9s20-4 20-9V14" fill="${c}"/><ellipse cx="30" cy="14" rx="20" ry="8" fill="#6a9cda"/><path d="M10 26c0 5 9 9 20 9s20-4 20-9M10 37c0 5 9 9 20 9s20-4 20-9" fill="none" stroke="#b9d0eb" stroke-width="2"/></g>`,
+ globe:(x,y,s=60,c='#3072c2')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="30" cy="30" r="24" fill="${c}"/><path d="M6 30h48M30 6c-12 14-12 34 0 48M30 6c12 14 12 34 0 48M10 18h40M10 42h40" fill="none" stroke="#dbe6f4" stroke-width="2"/></g>`,
+ fw:(x,y,s=60,c='#3173c3')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})">${[0,1,2,3].map(r=>[0,1,2].map(cc=>`<rect x="${6+cc*16+(r%2)*8}" y="${8+r*12}" width="14" height="10" fill="${c}" stroke="#fff"/>`).join('')).join('')}</g>`,
+ camera:(x,y,s=60,c='#495057')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="8" y="18" width="36" height="22" rx="5" fill="${c}"/><circle cx="26" cy="29" r="7" fill="#8db4e3"/><path d="M44 24l10-6v22l-10-6z" fill="${c}"/></g>`,
+ bug:(x,y,s=60,c='#d23f46')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><ellipse cx="30" cy="34" rx="13" ry="17" fill="${c}"/><circle cx="30" cy="16" r="7" fill="${c}"/><path d="M17 28l-9-4M17 38h-10M17 46l-8 5M43 28l9-4M43 38h10M43 46l8 5" stroke="${c}" stroke-width="3"/><path d="M30 20v30" stroke="#fff" stroke-width="2"/></g>`,
+ key:(x,y,s=60,c='#3071c0')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="18" cy="30" r="11" fill="none" stroke="${c}" stroke-width="6"/><path d="M29 30h26M47 30v9M53 30v7" stroke="${c}" stroke-width="6"/></g>`,
+ building:(x,y,s=60,c='#495057')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="12" y="8" width="36" height="48" fill="${c}"/>${[0,1,2,3].map(r=>[0,1,2].map(cc=>`<rect x="${17+cc*10}" y="${13+r*10}" width="6" height="6" fill="#85aee0"/>`).join('')).join('')}</g>`,
+ mag:(x,y,s=60,c='#275c9c')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="25" cy="25" r="15" fill="#ecf2fa" stroke="${c}" stroke-width="6"/><path d="M36 36l16 16" stroke="${c}" stroke-width="8" stroke-linecap="round"/></g>`,
+ mail:(x,y,s=60,c='#2e6db9')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="6" y="14" width="48" height="32" rx="4" fill="${c}"/><path d="M6 16l24 18l24-18" fill="none" stroke="#fff" stroke-width="3"/></g>`,
+ chip:(x,y,s=60,c='#3d7ac4')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><rect x="14" y="14" width="32" height="32" rx="4" fill="${c}"/>${[0,1,2,3].map(i=>`<path d="M${20+i*7} 6v8M${20+i*7} 46v8M6 ${20+i*7}h8M46 ${20+i*7}h8" stroke="${c}" stroke-width="3"/>`).join('')}<rect x="22" y="22" width="16" height="16" fill="#e3ecf7"/></g>`,
+ wifi:(x,y,s=60,c='#24548e')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="30" cy="46" r="5" fill="${c}"/>${[12,22,32].map(r=>`<path d="M${30-r} ${46-r*.7}a${r} ${r} 0 0 1 ${2*r} 0" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>`,
+ scale:(x,y,s=60,c='#c52e36')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><path d="M30 6v44M12 14h36" stroke="${c}" stroke-width="4"/><path d="M12 14l-8 16h16zM48 14l-8 16h16z" fill="${c}" opacity=".6"/><rect x="18" y="50" width="24" height="6" rx="2" fill="${c}"/></g>`,
+ gear:(x,y,s=60,c='#495057')=>`<g transform="translate(${x-s/2} ${y-s/2}) scale(${s/60})"><circle cx="30" cy="30" r="15" fill="none" stroke="${c}" stroke-width="8" stroke-dasharray="7 4"/><circle cx="30" cy="30" r="6" fill="${c}"/></g>`};
+/* scene: nodes [[icon,x,y,label,color?,size?]], links [[i,j,label?,style?('dash'|'red'|'green'|'lock')]] on a 600x260 canvas */
+const SCN=(nodes0,links=[],o={})=>{const nodes=o.ltr?nodes0:nodes0.map(n=>{const c=n.slice();c[1]=600-c[1];return c});const H=o.h||Math.max(...nodes.map(n=>n[2]+(n[5]||56)/2+40));const L=links.map(([a,b,t,sty])=>{const A=nodes[a],B=nodes[b];const col=sty==='red'?'#d23f46':sty==='green'?'#2b568a':sty==='lock'?'#2b568a':'#868e96';const mx=(A[1]+B[1])/2,my=(A[2]+B[2])/2;
+  return `<line x1="${A[1]}" y1="${A[2]}" x2="${B[1]}" y2="${B[2]}" stroke="${col}" stroke-width="${sty==='lock'?6:3}" ${sty==='dash'||sty==='red'?'stroke-dasharray="7 5"':''} opacity=".85"/>${t?`<rect x="${mx-t.length*4.2-6}" y="${my-12}" width="${t.length*8.4+12}" height="22" rx="11" fill="var(--card,#fff)" stroke="${col}"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${col}" style="direction:rtl;unicode-bidi:plaintext">${t}</text>`:''}${sty==='lock'?IC.lock(mx,my-24,26):''}`}).join('');
+ const N=nodes.map(([ic,x,y,t,c,s])=>`<circle cx="${x}" cy="${y}" r="${(s||56)/2+8}" fill="var(--pcs,#eef)" opacity=".7"/>${IC[ic](x,y,s||56,c)}${t?`<text x="${x}" y="${y+(s||56)/2+24}" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor" style="direction:rtl;unicode-bidi:plaintext">${t}</text>`:''}`).join('');
+ return `<svg viewBox="0 0 600 ${H}" xmlns="http://www.w3.org/2000/svg" role="img">${L}${N}</svg>`};
+function FIG(svg,cap){return{plain:1,wide:1,fn:(el,done)=>{el.innerHTML=`<figure class="fig" style="margin:0">${svg}${cap?`<figcaption class="cap">${cap}</figcaption>`:''}</figure>`;done()}}}
+const PATHV=(...steps)=>`<div class="pathv">${steps.map((s,i)=>(i?'<span class="ar">←</span>':'')+`<span class="nd">${s}</span>`).join('')}</div>`;
+
+/* journey map: prev [[key,text]], side [[key,text]], next [[key,text]], now text */
+function JOURNEY(prev,now,side,next){return{plain:1,wide:1,fn:(el,done)=>{const it=a=>a.map(([k,t])=>`<div class="it"><b>${(C[k]||k)}</b>${t}</div>`).join('');
+ el.innerHTML=`<div class="card" style="box-shadow:none;border:0;padding:0"><h3 style="margin:0 0 10px">🧭 رحلتك في الدبلوم: أين يقع هذا المقرر؟</h3><div class="jr">
+ <div class="col"><h4>📚 ما تعلمتِه سابقًا وستستخدمينه هنا</h4>${it(prev)||'<div class="it">هذا من أوائل مقررات الدبلوم: تبدئين البناء هنا.</div>'}</div>
+ <div class="col now"><h4>📍 الآن في هذا المقرر</h4><div class="it">${now}</div>${side.length?`<h4 style="margin-top:10px">🤝 في الربع نفسه</h4>${it(side)}`:''}</div>
+ <div class="col"><h4>🚀 ما ينتظرك لاحقًا ويبني على هذا</h4>${it(next)||'<div class="it">هذا ختام الدبلوم: كل ما سبق يلتقي هنا في التدريب الميداني.</div>'}</div></div></div>`;done()}}}
+
+/* case study: {story, steps:[[q,[opts],ansIndex,feedback]], fin, img} — options shuffled */
+const CASE=o=>(el,done)=>{let i=0,fd=false,score=0;
+ el.innerHTML=`<div class="cs">${o.img||''}<div class="story">${o.story}</div><div class="stps"></div></div><div class="msg"></div>`;const m=el.querySelector('.msg'),box=el.querySelector('.stps');
+ const show=()=>{if(i>=o.steps.length){box.insertAdjacentHTML('beforeend',`<div class="stp" style="background:light-dark(#ecf2fa,#121f30)"><b>🏁 نهاية الحالة</b> · ${o.fin}</div>`);if(!fd){fd=true;done()}return}const [q,opts,a,fb]=o.steps[i];
+  const d=document.createElement('div');d.className='stp';d.innerHTML=`<b>القرار ${i+1}/${o.steps.length}:</b> ${q}<div class="opts">${opts.map((t,k)=>[t,k]).sort(()=>Math.random()-.5).map(([t,k])=>`<button class="btn" data-k="${k}" style="background:var(--card);color:var(--ink);border:2px solid var(--line)">${t}</button>`).join('')}</div>`;box.appendChild(d);
+  $$('button',d).forEach(b=>b.onclick=()=>{if(+b.dataset.k===a){$$('button',d).forEach(x=>x.disabled=true);b.style.borderColor='var(--good)';say(m,'g','✓ '+fb);i++;setTimeout(show,400)}else{b.style.borderColor='var(--bad)';b.disabled=true;say(m,'b','ليس الأفضل. فكّري: ما الذي يقلل الضرر ويحفظ الأدلة ويحترم النظام؟');shake(b)}})};show()};
+
+/* spot red flags: parts [[text,isFlag,why]], need = flags to find */
+const SPOT=o=>(el,done)=>{const flags=o.parts.filter(p=>p[1]).length,need=o.need||flags;let got=0,wrong=0,fd=false;
+ el.innerHTML=`${o.intro?`<p style="margin-top:0">${o.intro}</p>`:''}<div class="card sp" style="box-shadow:none;border:2px solid var(--line);padding:12px;line-height:2.1;${o.ltr?'direction:ltr;text-align:left;font-family:\'JetBrains Mono\',monospace;font-size:13.5px;white-space:pre-wrap':''}">${o.parts.map((p,i)=>`<span class="seg" data-i="${i}">${p[0]}</span>`).join(o.ltr?'':' ')}</div><div class="mini cnt" style="margin-top:6px"></div><div class="msg"></div>`;
+ const m=el.querySelector('.msg'),cnt=el.querySelector('.cnt');const upd=()=>cnt.textContent=`اكتشفتِ ${got} من ${need} · اختيارات خاطئة: ${wrong}`;upd();
+ $$('.seg',el).forEach(s=>s.onclick=()=>{if(s.classList.contains('hit')||s.classList.contains('miss'))return;const p=o.parts[+s.dataset.i];if(p[1]){s.classList.add('hit');got++;say(m,'g','🚩 '+p[2])}else{s.classList.add('miss');wrong++;say(m,'i','✓ هذا الجزء سليم'+(p[2]?': '+p[2]:'.'))}upd();if(got>=need&&!fd){fd=true;setTimeout(()=>say(m,'g',o.fin||'اكتشفتِ كل المؤشرات!'),900);done()}})};
+
+/* real-world flip cards: [[emoji,front,back]] */
+const FLIPS=cards=>(el,done)=>{const seen=new Set();let fd=false;el.innerHTML=`<p style="margin-top:0" class="mini">انقري كل بطاقة لتقلبيها:</p><div class="fl">${cards.map((c,i)=>`<div class="cd" data-i="${i}" tabindex="0" role="button"><div class="in"><div class="fc"><span class="em">${c[0]}</span>${c[1]}</div><div class="bc">${c[2]}</div></div></div>`).join('')}</div>`;
+ $$('.cd',el).forEach(c=>{const f=()=>{c.classList.toggle('on');seen.add(c.dataset.i);if(seen.size===cards.length&&!fd){fd=true;done()}};c.onclick=f;c.onkeydown=e=>{if(e.key==='Enter')f()}})};
+
+/* ===== Internet & Computer Networks · part 1: simulators ===== */
+const ART=(bg,inner)=>`<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="${bg}"/>${inner}</svg>`;
+
+/* topology: break a link or device, see who can still talk */
+function simTopo(el,done){const P=[[150,40],[255,85],[215,135],[85,135],[45,85]];
+ const T={star:{n:'النجمية Star',nodes:[...P.map((p,i)=>({x:p[0],y:p[1]+5,l:'PC'+(i+1)})),{x:150,y:95,l:'Switch',hub:1}],edges:[[5,0],[5,1],[5,2],[5,3],[5,4]]},
+  bus:{n:'الخطية Bus',nodes:[0,1,2,3,4].map(i=>({x:40+i*55,y:45,l:'PC'+(i+1)})).concat([0,1,2,3,4].map(i=>({x:40+i*55,y:115,tap:1}))),edges:[[0,5],[1,6],[2,7],[3,8],[4,9],[5,6],[6,7],[7,8],[8,9]]},
+  ring:{n:'الحلقية Ring',nodes:P.map((p,i)=>({x:p[0],y:p[1]+5,l:'PC'+(i+1)})),edges:[[0,1],[1,2],[2,3],[3,4],[4,0]],ring:1},
+  mesh:{n:'الشبكية Mesh',nodes:P.map((p,i)=>({x:p[0],y:p[1]+5,l:'PC'+(i+1)})),edges:[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]}};
+ const tried=new Set();let cur='star',bE=new Set(),bN=new Set(),fd=false;
+ el.innerHTML=`<p style="margin-top:0">اختاري الطوبولوجيا، ثم <b>انقري سلكًا أو جهازًا لتعطيله</b>، وراقبي من بقي قادرًا على التواصل:</p><div class="row2 tb">${Object.entries(T).map(([k,t])=>`<button class="btn" data-k="${k}">${t.n}</button>`).join('')}<button class="btn rs">إصلاح الكل</button></div>
+ <svg viewBox="0 0 300 170" style="width:100%;max-width:520px;display:block;margin:8px auto;background:var(--fill);border-radius:14px;border:1px solid var(--line)"></svg><div class="msg"></div>`;
+ const sv=el.querySelector('svg'),m=el.querySelector('.msg');
+ const comps=t=>{const pcs=t.nodes.map((n,i)=>i).filter(i=>t.nodes[i].l&&!t.nodes[i].hub&&!bN.has(i));if(t.ring&&(bE.size||bN.size))return{pcs,ok:0,ringDown:1};const adj=t.nodes.map(()=>[]);t.edges.forEach(([a,b],k)=>{if(bE.has(k)||bN.has(a)||bN.has(b))return;adj[a].push(b);adj[b].push(a)});
+  const seen=new Set();let best=0;for(const s of pcs){if(seen.has(s))continue;const q=[s],c=new Set([s]);while(q.length){const x=q.pop();for(const y of adj[x])if(!c.has(y)){c.add(y);q.push(y)}}let k=0;c.forEach(v=>{if(pcs.includes(v)){seen.add(v);k++}});best=Math.max(best,k)}return{pcs,ok:best}};
+ const draw=()=>{const t=T[cur];$$('.tb button[data-k]',el).forEach(b=>b.style.outline=b.dataset.k===cur?'3px solid var(--main)':'');
+  sv.innerHTML=t.edges.map(([a,b],k)=>{const A=t.nodes[a],B=t.nodes[b],br=bE.has(k);return `<line data-e="${k}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${br?'#d7565c':'#868e96'}" stroke-width="${br?3:5}" stroke-dasharray="${br?'4 4':''}" style="cursor:pointer"/>`}).join('')
+  +t.nodes.map((n,i)=>n.tap?`<circle cx="${n.x}" cy="${n.y}" r="4" fill="#868e96"/>`:`<g data-n="${i}" style="cursor:pointer"><rect x="${n.x-(n.hub?26:20)}" y="${n.y-13}" width="${n.hub?52:40}" height="26" rx="6" fill="${bN.has(i)?'#d7565c':n.hub?'#2c67af':'#2b568a'}"/><text x="${n.x}" y="${n.y+5}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="sans-serif">${bN.has(i)?'✖':n.l}</text></g>`).join('')+(t.nodes.some(n=>n.tap)?'<text x="150" y="160" text-anchor="middle" font-size="10" fill="#868e96" font-family="sans-serif">السلك الرئيسي (Backbone)</text>':'');
+  $$('[data-e]',sv).forEach(x=>x.onclick=()=>{bE.add(+x.dataset.e);check()});$$('[data-n]',sv).forEach(x=>x.onclick=()=>{bN.add(+x.dataset.n);check()})};
+ const check=()=>{draw();const t=T[cur],r=comps(t),tot=t.nodes.filter(n=>n.l&&!n.hub).length;
+  if(r.ringDown)say(m,'b','🔴 توقفت الحلقة كلها! البيانات في الحلقة التقليدية تدور في اتجاه واحد، فعطل نقطة واحدة يقطع الطريق على الجميع.');
+  else if(r.ok===r.pcs.length&&r.pcs.length)say(m,'g',`🟢 كل الأجهزة العاملة (${r.ok}) ما زالت تتواصل. ${cur==='mesh'?'الشبكية فيها مسارات بديلة كثيرة: أعلى اعتمادية لكنها الأغلى في الأسلاك.':''}`);
+  else say(m,'b',`🟠 أكبر مجموعة متصلة الآن ${r.ok} من ${tot} أجهزة. ${cur==='star'&&bN.has(5)?'تعطّل الجهاز المركزي فسقطت الشبكة كلها: هذه نقطة الضعف الوحيدة في النجمية.':cur==='star'?'في النجمية، عطل سلك واحد يعزل جهازه فقط.':cur==='bus'?([...bE].some(k=>k>=5)?'انقطاع السلك الرئيسي (Backbone) يقسم الشبكة ويوقف الاتصال بين جزأيها.':'انقطع سلك جهاز واحد فعُزل وحده. جرّبي قطع السلك الرئيسي في الأسفل.'):''}`);
+  if(bE.size||bN.size)tried.add(cur);if(tried.size===4&&!fd){fd=true;setTimeout(()=>say(m,'g','جرّبتِ الأربعة! الخلاصة: النجمية الأشهر في الشبكات المحلية اليوم لأن عطل سلك لا يوقف غيره وإدارتها سهلة، والشبكية للاعتمادية العالية.'),1600);done()}};
+ $$('.tb button[data-k]',el).forEach(b=>b.onclick=()=>{cur=b.dataset.k;bE=new Set();bN=new Set();draw();say(m,'i',T[cur].n+': عطّلي شيئًا الآن.')});el.querySelector('.rs').onclick=()=>{bE=new Set();bN=new Set();draw()};draw()}
+
+/* RJ-45 crimping: T568A / T568B, straight and crossover */
+function simCable(el,done){const W={wo:['أبيض-برتقالي','#fff','#3377cb'],o:['برتقالي','#3377cb'],wg:['أبيض-أخضر','#fff','#2b568a'],g:['أخضر','#2b568a'],wb:['أبيض-أزرق','#fff','#2c67af'],b:['أزرق','#2c67af'],wbr:['أبيض-بني','#fff','#24538d'],br:['بني','#24538d']};
+ const B568=['wo','o','wg','b','wb','g','wbr','br'],A568=['wg','g','wo','b','wb','o','wbr','br'];
+ const tasks=[['كابل مستقيم Straight-Through (من حاسب إلى سويتش): الطرفان على معيار T568B',B568,B568],['كابل معكوس Crossover (من حاسب إلى حاسب مباشرة): طرف T568A وطرف T568B',A568,B568]];let ti=0,ends=[[],[]],act=0,fd=false;
+ const sw=k=>{const w=W[k];return w[2]?`background:repeating-linear-gradient(45deg,${w[1]} 0 5px,${w[2]} 5px 10px)`:`background:${w[1]}`};
+ el.innerHTML=`<p style="margin-top:0">ركّبي أسلاك الكابل في رأس RJ-45. اختاري الطرف، ثم انقري الألوان بالترتيب من السن 1 إلى 8:</p>
+ <div class="card" style="box-shadow:none;border:2px dashed var(--line);padding:10px"><b>المهمة <span class="tn"></span>/2:</b> <span class="tt"></span></div>
+ <div class="ends" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0"></div>
+ <div class="pal" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">${Object.keys(W).map(k=>`<button class="btn" data-w="${k}" style="display:flex;gap:6px;align-items:center;font-size:13px"><i style="width:18px;height:18px;border-radius:50%;border:1px solid #888;${sw(k)}"></i>${W[k][0]}</button>`).join('')}</div>
+ <div class="row2" style="margin-top:8px"><button class="btn un">تراجع</button><button class="btn ck">اختبري الكابل</button></div><div class="msg"></div>`;
+ const m=el.querySelector('.msg');
+ const draw=()=>{el.querySelector('.tn').textContent=Math.min(ti+1,2);el.querySelector('.tt').textContent=ti<2?tasks[ti][0]:'أنجزتِ الكابلين!';
+  el.querySelector('.ends').innerHTML=[0,1].map(e=>`<div data-e="${e}" style="cursor:pointer;border:3px solid ${act===e?'var(--main)':'var(--line)'};border-radius:12px;padding:8px;text-align:center"><b>الطرف ${e?'الثاني':'الأول'}</b><div dir="ltr" style="display:flex;gap:3px;justify-content:center;margin-top:6px">${[0,1,2,3,4,5,6,7].map(i=>`<div style="width:20px;height:58px;border-radius:4px 4px 2px 2px;border:1px solid #999;${ends[e][i]?sw(ends[e][i]):'background:var(--pcs)'}"></div>`).join('')}</div><div dir="ltr" style="display:flex;gap:3px;justify-content:center;font-size:11px">${[1,2,3,4,5,6,7,8].map(i=>`<span style="width:20px;text-align:center">${i}</span>`).join('')}</div></div>`).join('');
+  $$('.ends [data-e]',el).forEach(d=>d.onclick=()=>{act=+d.dataset.e;draw()})};draw();
+ $$('.pal button',el).forEach(b=>b.onclick=()=>{const e=ends[act];if(e.length>=8){act=1-act;draw();return}if(e.includes(b.dataset.w)){say(m,'b','هذا اللون مستخدم في هذا الطرف.');return}e.push(b.dataset.w);if(e.length===8&&ends[1-act].length<8)act=1-act;draw()});
+ el.querySelector('.un').onclick=()=>{ends[act].pop();draw()};
+ el.querySelector('.ck').onclick=()=>{if(ti>1)return;const t=tasks[ti],okA=ends.map((e,i)=>e.join()===t[i+1].join()),okB=ends.map((e,i)=>e.join()===t[2-i].join());
+  if((okA[0]&&okA[1])||(okB[0]&&okB[1])){say(m,'g',ti===0?'✓ الفاحص أضاء الأسنان 1↔1 حتى 8↔8 بالترتيب: كابل مستقيم سليم.':'✓ الفاحص يُظهر 1↔3 و2↔6: الإرسال في طرف يصل الاستقبال في الطرف الآخر. كابل معكوس سليم.');ti++;ends=[[],[]];act=0;setTimeout(draw,1200);if(ti>1&&!fd){fd=true;done()}}
+  else{const e=ends.findIndex(x=>x.length<8);say(m,'b',e>=0?`الطرف ${e?'الثاني':'الأول'} لم يكتمل بعد (${ends[e].length}/8).`:'الفاحص يُظهر خطأ في الترتيب. تذكري T568B: أبيض-برتقالي، برتقالي، أبيض-أخضر، أزرق، أبيض-أزرق، أخضر، أبيض-بني، بني. وT568A يبدّل البرتقالي والأخضر.');shake(el.querySelector('.ends'))}}}
+
+/* hub vs switch: who receives the frame? */
+function simHub(el,done){const MAC={A:'AA:01',B:'BB:02',C:'CC:03',D:'DD:04'};let dev='hub',tab={},used=new Set(),fd=false;
+ el.innerHTML=`<p style="margin-top:0">أرسلي إطارًا (Frame) بين الأجهزة، وقارني بين <b>الموزّع Hub</b> و<b>المبدّل Switch</b>:</p><div class="row2"><button class="btn dv" data-d="hub">Hub</button><button class="btn dv" data-d="switch">Switch</button></div>
+ <svg viewBox="0 0 300 160" style="width:100%;max-width:520px;display:block;margin:8px auto;background:var(--fill);border-radius:14px;border:1px solid var(--line)"></svg>
+ <div class="row2">${[['A','C'],['C','A'],['B','D'],['D','A']].map(([a,b])=>`<button class="btn sd" data-a="${a}" data-b="${b}">أرسلي ${a} ← ${b}</button>`).join('')}</div><div class="mt" style="margin-top:8px"></div><div class="msg"></div>`;
+ const sv=el.querySelector('svg'),m=el.querySelector('.msg'),pos={A:[45,35],B:[255,35],C:[45,130],D:[255,130]};
+ const draw=(hl=[],from)=>{$$('.dv',el).forEach(b=>b.style.outline=b.dataset.d===dev?'3px solid var(--main)':'');
+  sv.innerHTML=Object.entries(pos).map(([k,[x,y]])=>`<line x1="150" y1="82" x2="${x}" y2="${y}" stroke="${hl.includes(k)||k===from?'#3071c0':'#adb5bd'}" stroke-width="${hl.includes(k)||k===from?6:4}"/>`).join('')+`<rect x="110" y="64" width="80" height="36" rx="8" fill="${dev==='hub'?'#868e96':'#2c67af'}"/><text x="150" y="88" text-anchor="middle" fill="#fff" font-weight="800" font-family="sans-serif">${dev==='hub'?'Hub':'Switch'}</text>`
+  +Object.entries(pos).map(([k,[x,y]])=>`<rect x="${x-24}" y="${y-16}" width="48" height="32" rx="6" fill="${k===from?'#3071c0':hl.includes(k)?'#2b568a':'#495057'}"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-weight="800" font-family="sans-serif">${k}</text>`).join('');
+  el.querySelector('.mt').innerHTML=dev==='switch'?`<table class="t" dir="ltr" style="max-width:320px;margin:auto"><tr><th>MAC</th><th>Port</th></tr>${Object.entries(tab).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')||'<tr><td colspan="2" dir="rtl">جدول عناوين MAC فارغ</td></tr>'}</table>`:''};draw();
+ $$('.dv',el).forEach(b=>b.onclick=()=>{dev=b.dataset.d;tab={};draw();say(m,'i',dev==='hub'?'الموزّع جهاز «غبي»: يكرر كل ما يصله على كل المنافذ.':'المبدّل «ذكي»: يتعلم عنوان MAC لكل منفذ ويحفظه في جدول.')});
+ $$('.sd',el).forEach(b=>b.onclick=()=>{const a=b.dataset.a,t=b.dataset.b;let rec;if(dev==='hub'){rec=Object.keys(pos).filter(k=>k!==a);say(m,'b',`الإطار موجّه إلى ${t}، لكن الموزّع أرسله إلى ${rec.join(' و ')}! كل جهاز يرى بيانات غيره: <b>خطر تنصّت</b>، وازدحام وتصادمات.`)}
+  else{tab[MAC[a]]='Fa0/'+'ABCD'.indexOf(a);if(tab[MAC[t]]){rec=[t];say(m,'g',`المبدّل وجد ${MAC[t]} في جدوله فأرسل الإطار إلى ${t} <b>فقط</b>.`)}else{rec=Object.keys(pos).filter(k=>k!==a);say(m,'i',`المبدّل تعلّم أن ${MAC[a]} على المنفذ Fa0/${'ABCD'.indexOf(a)}. لكنه لا يعرف مكان ${t} بعد، فأرسله للجميع هذه المرة فقط (Flooding).`)}}
+  used.add(dev+(dev==='switch'&&rec.length===1?'1':''));draw(rec,a);if(used.has('hub')&&used.has('switch1')&&!fd){fd=true;done()}})}
+
+/* encapsulation down the OSI layers and back up */
+function simEncap(el,done){const L=[['التطبيق Application','#5991d6','DATA','البيانات: «مرحبا»'],['النقل Transport','#3071c0','TCP','رأس TCP: المنفذ 443 ورقم التسلسل ← قطعة Segment'],['الشبكة Network','#3072c2','IP','رأس IP: عنوان المرسل والمستقبل ← حزمة Packet'],['ربط البيانات Data Link','#2b568a','MAC','رأس MAC وذيل FCS للتحقق من الأخطاء ← إطار Frame'],['الطبقة المادية Physical','#495057','0101','تحويل الإطار إلى بتات: إشارات كهربائية أو ضوئية أو لاسلكية']];let st=0,up=false,fd=false;
+ el.innerHTML=`<p style="margin-top:0">أرسلي رسالة «مرحبا» وراقبي كيف تُغلَّف عند نزولها في طبقات المرسل، ثم تُفك عند صعودها في المستقبِل:</p><div class="enc" dir="ltr" style="display:flex;justify-content:center;align-items:stretch;min-height:56px;margin:10px 0;flex-wrap:wrap"></div><div class="lay" style="display:grid;gap:4px"></div><div class="row2" style="margin-top:8px"><button class="btn nx">انزلي طبقة ⬇</button></div><div class="msg"></div>`;
+ const m=el.querySelector('.msg'),nx=el.querySelector('.nx');
+ const draw=()=>{const k=up?4-st:st;const parts=[];for(let i=1;i<=Math.min(k,3);i++)parts.unshift(L[i]);
+  el.querySelector('.enc').innerHTML=k>=4?`<div style="font:800 18px monospace;letter-spacing:2px;color:var(--main);padding:12px">01001101 01110010 10101 …</div>`:parts.map(p=>`<div style="background:${p[1]};color:#fff;padding:12px 10px;font-weight:800">${p[2]}</div>`).join('')+`<div style="background:${L[0][1]};color:#fff;padding:12px 18px;font-weight:800">مرحبا</div>`+(k>=3?`<div style="background:${L[3][1]};color:#fff;padding:12px 8px;font-weight:800">FCS</div>`:'');
+  el.querySelector('.lay').innerHTML=L.map((l,i)=>`<div style="padding:6px 10px;border-radius:8px;background:${i===k?l[1]:'var(--pcs)'};color:${i===k?'#fff':'inherit'};font-weight:${i===k?800:400}">${l[0]}${i===k?' — '+l[3]:''}</div>`).join('')};draw();
+ nx.onclick=()=>{if(!up){if(st<4){st++;draw();if(st===4){nx.textContent='استقبال: اصعدي طبقة ⬆';say(m,'i','وصلت البتات إلى جهاز المستقبل عبر الكابل. الآن يفك كل طبقة رأسها (Decapsulation).');up=true;st=0}}}else{if(st<4){st++;draw();if(st===4){say(m,'g','✓ وصلت «مرحبا» سليمة! كل طبقة في المستقبل قرأت الرأس الذي أضافته نظيرتها عند المرسل ثم أزالته.');nx.disabled=true;if(!fd){fd=true;done()}}}}}}
+
+/* subnetting drill */
+function simSub(el,done){const ip2n=s=>s.split('.').reduce((a,b)=>a*256+ +b,0),n2ip=n=>[24,16,8,0].map(s=>Math.floor(n/2**s)%256).join('.');
+ const Q=[['192.168.10.77',24],['172.16.5.130',26],['10.0.0.200',28],['192.168.1.70',27],['192.168.20.9',30]];let qi=0,ok=0,fd=false;
+ el.innerHTML=`<p style="margin-top:0">احسبي لكل عنوان: <b>عنوان الشبكة</b> و<b>عنوان البث Broadcast</b> و<b>عدد الأجهزة الصالحة</b>. أجيبي 3 بشكل صحيح:</p>
+ <div class="card" style="box-shadow:none;border:2px solid var(--line);padding:12px"><div dir="ltr" style="font:800 20px monospace;text-align:center" class="q"></div><div class="bits" dir="ltr" style="font:12px monospace;text-align:center;color:var(--soft);margin:4px 0;word-break:break-all"></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px"><label>عنوان الشبكة<input class="a1" dir="ltr" style="width:100%"></label><label>عنوان البث<input class="a2" dir="ltr" style="width:100%"></label><label>عدد الأجهزة<input class="a3" dir="ltr" inputmode="numeric" style="width:100%"></label></div>
+ <div class="row2" style="margin-top:8px"><button class="btn ck">تحقّقي</button><button class="btn sh">أريني الحل</button></div></div><div class="msg"></div>`;
+ const m=el.querySelector('.msg');const cur=()=>{const [ip,p]=Q[qi%Q.length],size=2**(32-p),net=Math.floor(ip2n(ip)/size)*size,mask=n2ip(2**32-size);return{ip,p,size,net:n2ip(net),bc:n2ip(net+size-1),hosts:size-2,mask}};
+ const show=()=>{const c=cur();el.querySelector('.q').textContent=`${c.ip} /${c.p}`;el.querySelector('.bits').textContent=`القناع ${c.mask} = `+'1'.repeat(c.p)+'0'.repeat(32-c.p)+` · حجم الكتلة ${c.size}`;$$('input',el).forEach(i=>i.value='')};show();
+ el.querySelector('.sh').onclick=()=>{const c=cur();say(m,'i',`حجم الكتلة = 2<sup>${32-c.p}</sup> = ${c.size}. الشبكة = أكبر مضاعف لـ ${c.size} لا يتجاوز العنوان: <b dir="ltr">${c.net}</b>. البث = الشبكة + ${c.size-1}: <b dir="ltr">${c.bc}</b>. الأجهزة = ${c.size} − 2 = <b>${c.hosts}</b> (نطرح عنوان الشبكة والبث). جرّبي السؤال التالي.`);qi++;setTimeout(show,100)};
+ el.querySelector('.ck').onclick=()=>{const c=cur(),v=$$('input',el).map(i=>i.value.trim());const r=[v[0]===c.net,v[1]===c.bc,+v[2]===c.hosts];
+  if(r.every(Boolean)){ok++;say(m,'g',`✓ صحيح (${ok}/3). ${ok===1?'الفكرة كلها: حجم الكتلة = 2 أس عدد أصفار القناع.':''}`);qi++;show();if(ok>=3&&!fd){fd=true;done()}}
+  else{say(m,'b',['عنوان الشبكة','عنوان البث','عدد الأجهزة'].filter((x,i)=>!r[i]).join(' و ')+' غير صحيح. ابدئي بحجم الكتلة: 2 أس ('+(32-c.p)+') = '+c.size+'.');shake(el.querySelector('.card'))}}}
+
+/* two-network LAN: configure PC-B so it can reach PC-A through the router */
+function simLan(el,done){const fd={v:false};
+ el.innerHTML=`<p style="margin-top:0">الحاسب PC-A في الشبكة 192.168.10.0/24، والحاسب PC-B في الشبكة 10.0.0.0/8، وبينهما الموجّه (كما في مثال الملزمة). اضبطي إعدادات PC-B ثم جرّبي ping:</p>
+ <svg viewBox="0 0 320 110" style="width:100%;max-width:560px;display:block;margin:6px auto"><rect x="10" y="35" width="64" height="40" rx="7" fill="#2b568a"/><text x="42" y="60" text-anchor="middle" fill="#fff" font-weight="800" font-size="12" font-family="sans-serif">PC-A</text><text x="42" y="92" text-anchor="middle" font-size="9" font-family="monospace" fill="currentColor">192.168.10.10</text><line x1="74" y1="55" x2="128" y2="55" stroke="#868e96" stroke-width="4"/><circle cx="160" cy="55" r="28" fill="#2c67af"/><text x="160" y="59" text-anchor="middle" fill="#fff" font-weight="800" font-size="11" font-family="sans-serif">Router</text><text x="110" y="28" text-anchor="middle" font-size="8" font-family="monospace" fill="currentColor">g0/0 .10.1</text><text x="212" y="28" text-anchor="middle" font-size="8" font-family="monospace" fill="currentColor">g0/1 10.0.0.1</text><line x1="188" y1="55" x2="246" y2="55" stroke="#868e96" stroke-width="4"/><rect x="246" y="35" width="64" height="40" rx="7" fill="#3173c3"/><text x="278" y="60" text-anchor="middle" fill="#fff" font-weight="800" font-size="12" font-family="sans-serif">PC-B</text></svg>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px"><label>IP Address<input class="i1" dir="ltr" value="192.168.10.20" style="width:100%"></label><label>Subnet Mask<input class="i2" dir="ltr" value="255.0.0.0" style="width:100%"></label><label>Default Gateway<input class="i3" dir="ltr" value="" style="width:100%"></label></div>
+ <div class="term" style="margin-top:8px"><div class="tbar"><i></i><i></i><i></i><span>PC-B Command Prompt</span></div><pre class="tout" style="max-height:160px;margin:0;padding:10px"></pre></div><div class="row2" style="margin-top:6px"><button class="btn pg">ping 192.168.10.10</button></div><div class="msg"></div>`;
+ const m=el.querySelector('.msg'),out=el.querySelector('.tout');const ip2n=s=>/^\d{1,3}(\.\d{1,3}){3}$/.test(s)&&s.split('.').every(x=>+x<256)?s.split('.').reduce((a,b)=>a*256+ +b,0):null;
+ el.querySelector('.pg').onclick=()=>{const [ip,mk,gw]=$$('input',el).map(i=>i.value.trim()),I=ip2n(ip),M=ip2n(mk),G=gw?ip2n(gw):null;let res,why,ok=false;
+  const net=(a,mm)=>Math.floor(a/(2**32-mm))*(2**32-mm);
+  if(I==null||M==null||(gw&&G==null)){res='Invalid IP configuration';why='صيغة أحد العناوين غير صحيحة.'}
+  else if(net(I,M)!==net(ip2n('10.0.0.1'),M)||M!==ip2n('255.0.0.0')){res='Request timed out.';why='PC-B موصول بمنفذ الموجّه g0/1 الذي شبكته <b dir="ltr">10.0.0.0/8</b>؛ يجب أن يكون عنوانه وقناعه من هذه الشبكة (مثل 10.0.0.20 و255.0.0.0).'}
+  else if(I===ip2n('10.0.0.1')){res='Duplicate IP address detected';why='هذا عنوان الموجّه نفسه! تعارض عناوين: اختاري عنوانًا آخر مثل 10.0.0.20.'}
+  else if(I===net(I,M)||I===net(I,M)+(2**32-M)-1){res='Invalid host address';why='هذا عنوان الشبكة أو البث، لا يُعطى لجهاز.'}
+  else if(G==null){res='Request timed out.';why='PC-A في شبكة أخرى، وجهازك لا يعرف إلى أين يرسل الحزمة: ينقصه <b>البوابة الافتراضية Default Gateway</b>، وهي عنوان منفذ الموجّه في شبكتك.'}
+  else if(G!==ip2n('10.0.0.1')){res='Request timed out.';why='البوابة الافتراضية يجب أن تكون عنوان منفذ الموجّه المتصل بشبكتك: <b dir="ltr">10.0.0.1</b>.'}
+  else{ok=true;res='Reply from 192.168.10.10: bytes=32 time=1ms TTL=127\nReply from 192.168.10.10: bytes=32 time=1ms TTL=127\nPackets: Sent = 2, Received = 2, Lost = 0 (0% loss)';why='✓ نجح الاتصال! الحزمة ذهبت إلى البوابة 10.0.0.1، فوجّهها الموجّه إلى الشبكة 192.168.10.0. لاحظي TTL=127: نقص واحد لأنها عبرت موجّهًا.'}
+  out.textContent+=`C:\\> ping 192.168.10.10\nPinging 192.168.10.10 with 32 bytes of data:\n${res}\n\n`;out.scrollTop=1e6;say(m,ok?'g':'b',why);if(ok&&!fd.v){fd.v=true;done()}}}
+
+/* Cisco IOS CLI simulator */
+function iosEngine(){const S={host:'Router',mode:'user',ifc:null,line:null,ifs:{'GigabitEthernet0/0':{ip:'',mask:'',up:false},'GigabitEthernet0/1':{ip:'',mask:'',up:false}},secret:'',epw:'',enc:false,banner:'',lines:{'con 0':{pw:'',login:false},'vty 0 4':{pw:'',login:false,ssh:false,local:false}},users:{},domain:'',rsa:false,saved:false,log:[],minlen:0,block:'',aaa:false,aaaLogin:'',acl:[],timeout:''};
+ const pr=()=>S.host+({user:'>',priv:'#',conf:'(config)#',if:'(config-if)#',line:'(config-line)#'}[S.mode]);
+ const ifn=s=>{const x=s.toLowerCase().replace(/\s+/g,'');const m=x.match(/^(g|gi|gig|gigabitethernet|fa|f|fastethernet)(\d\/\d)$/);if(!m)return null;const n='GigabitEthernet'+m[2];return S.ifs[n]?n:null};
+ const n2=s=>/^\d{1,3}(\.\d{1,3}){3}$/.test(s)&&s.split('.').every(x=>+x<256)?s.split('.').reduce((a,b)=>a*256+ +b,0):null;
+ const t7=p=>'0822455D0A16'+[...p].map(c=>c.charCodeAt(0).toString(16).toUpperCase()).join('').slice(0,8);
+ const conn=ip=>{const I=n2(ip);return Object.entries(S.ifs).find(([n,f])=>{if(!f.up||!f.ip)return false;const M=n2(f.mask),sz=2**32-M;return Math.floor(I/sz)===Math.floor(n2(f.ip)/sz)})};
+ function run(raw){const line=raw.trim();if(!line)return '';S.log.push(line);const w=line.split(/\s+/),c=w[0].toLowerCase(),rest=line.slice(w[0].length).trim();const lc=line.toLowerCase();
+  const bad=`% Invalid input detected at '^' marker.`;
+  if(/^(exit)$/.test(c)){if(S.mode==='if'||S.mode==='line')S.mode='conf';else if(S.mode==='conf')S.mode='priv';else if(S.mode==='priv')S.mode='user';return ''}
+  if(c==='end'||line==='^Z'){if(S.mode!=='user'&&S.mode!=='priv')S.mode='priv';return ''}
+  if(c==='?'||c==='help')return ({user:'enable  ping  show',priv:'configure  copy  ping  show  disable  exit',conf:'hostname  enable  interface  line  service  banner  username  ip  crypto  exit',if:'ip address  no shutdown  shutdown  description  exit',line:'password  login  transport  exit'})[S.mode];
+  if(S.mode==='user'){if(/^en(a(b(le?)?)?)?$/.test(c)){if(S.secret||S.epw)return {ask:'Password: ',then:p=>{if(p===(S.secret||S.epw)){S.mode='priv';return ''}return '% Access denied'}};S.mode='priv';return ''}
+   if(/^(sh|show)$/.test(c))return '% Type "enable" first: most show commands need privileged mode';if(c==='ping')return ping(w[1]);if(/^(conf|configure)/.test(c))return `${bad}\n(هذا الأمر يحتاج الوضع المميز: اكتبي enable أولًا)`;return '% Unknown command or computer name, or unable to find computer address'}
+  if(S.mode==='priv'){if(/^conf(igure)?(\s+t(erminal)?)?$/.test(lc)){S.mode='conf';return 'Enter configuration commands, one per line.  End with CNTL/Z.'}
+   if(c==='disable'){S.mode='user';return ''}
+   if(/^(copy\s+run(ning-config)?\s+start(up-config)?|wr(ite)?(\s+mem(ory)?)?)$/.test(lc)){S.saved=true;return 'Destination filename [startup-config]? \nBuilding configuration...\n[OK]'}
+   if(/^sh(ow)?\s+ip\s+int(erface)?\s+br(ief)?$/.test(lc))return 'Interface              IP-Address      OK? Method Status                Protocol\n'+Object.entries(S.ifs).map(([n,f])=>`${n.padEnd(23)}${(f.ip||'unassigned').padEnd(16)}YES manual ${(f.up?'up':'administratively down').padEnd(22)}${f.up?'up':'down'}`).join('\n');
+   if(/^sh(ow)?\s+run(ning-config)?$/.test(lc))return showRun();
+   if(/^sh(ow)?\s+ver(sion)?$/.test(lc))return 'Cisco IOS Software, ISR Software (X86_64_LINUX_IOSD), Version 15.x\nROM: Bootstrap program\nuptime is 12 minutes';
+   if(/^sh(ow)?\s+ip\s+ssh$/.test(lc))return S.rsa?'SSH Enabled - version 2.0':'SSH Disabled - version 1.99\n%Please create RSA keys to enable SSH';
+   if(c==='ping')return ping(w[1]);return bad}
+  if(S.mode==='conf'){if(c==='hostname'){if(!w[1])return '% Incomplete command.';S.host=w[1];return ''}
+   if(/^enable\s+secret\s+\S+/.test(lc)){const nv=rest.replace(/^secret\s+/i,'').replace(/^"|"$/g,'');if(S.minlen&&nv.length<S.minlen)return `% Password too short - must be at least ${S.minlen} characters. Password configuration failed`;S.secret=rest.replace(/^secret\s+/i,'').replace(/^"|"$/g,'');return ''}
+   if(/^enable\s+password\s+\S+/.test(lc)){S.epw=rest.replace(/^password\s+/i,'');return ''}
+   if(/^service\s+password-encryption$/.test(lc)){S.enc=true;return ''}
+   if(/^banner\s+motd\s+/.test(lc)){const mm=line.match(/motd\s+(.)(.*)\1/i);if(!mm)return '% Use: banner motd #message#';S.banner=mm[2];return ''}
+   if(/^int(erface)?\s+/.test(lc)){const n=ifn(rest);if(!n)return '% Invalid interface (هذا الموجّه فيه g0/0 و g0/1)';S.ifc=n;S.mode='if';return ''}
+   if(/^line\s+(con(sole)?\s+0|vty\s+0\s+4)$/.test(lc)){S.line=/vty/.test(lc)?'vty 0 4':'con 0';S.mode='line';return ''}
+   if(/^username\s+\S+\s+(secret|password)\s+\S+/.test(lc)){S.users[w[1]]=w[3];return ''}
+   if(/^ip\s+domain[- ]name\s+\S+/.test(lc)){S.domain=w[w.length-1];return ''}
+   if(/^security\s+passwords\s+min-length\s+\d+$/.test(lc)){S.minlen=+w[3];return ''}
+   if(/^login\s+block-for\s+\d+\s+attempts\s+\d+\s+within\s+\d+$/.test(lc)){S.block=line.replace(/^login\s+/i,'');return ''}
+   if(lc==='aaa new-model'){S.aaa=true;return ''}
+   if(/^aaa\s+authentication\s+login\s+default\s+local$/.test(lc)){if(!S.aaa)return bad+'\n(اكتبي aaa new-model أولًا)';S.aaaLogin='default local';return ''}
+   if(/^access-list\s+\d+\s+(permit|deny)\s+/.test(lc)){S.acl.push(line.replace(/\s+/g,' '));return ''}
+   if(/^crypto\s+key\s+gen(erate)?\s+rsa/.test(lc)){if(!S.domain||S.host==='Router')return '% Please define a hostname other than Router.\n% Please define a domain-name first.';S.rsa=true;return `The name for the keys will be: ${S.host}.${S.domain}\nHow many bits in the modulus [512]: 1024\n% Generating 1024 bit RSA keys, keys will be non-exportable...[OK]\n*SSH 2.0 has been enabled`}
+   return bad}
+  if(S.mode==='if'){const f=S.ifs[S.ifc];if(/^ip\s+add(ress)?\s+/.test(lc)){const [ip,mk]=[w[2],w[3]];if(!n2(ip)||!n2(mk))return '% Incomplete or invalid: ip address A.B.C.D MASK';f.ip=ip;f.mask=mk;return ''}
+   if(/^no\s+shut(down)?$/.test(lc)){f.up=true;return `%LINK-5-CHANGED: Interface ${S.ifc}, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface ${S.ifc}, changed state to up`}
+   if(/^shut(down)?$/.test(lc)){f.up=false;return `%LINK-5-CHANGED: Interface ${S.ifc}, changed state to administratively down`}
+   if(/^ip\s+access-group\s+\d+\s+(in|out)$/.test(lc)){f.acg=w[2]+' '+w[3];return ''}
+   if(/^desc(ription)?\s+/.test(lc)){f.desc=rest;return ''}if(/^int(erface)?\s+/.test(lc)){const n=ifn(rest);if(!n)return '% Invalid interface';S.ifc=n;return ''}return bad}
+  if(S.mode==='line'){const L=S.lines[S.line];if(/^pass(word)?\s+\S+/.test(lc)){L.pw=w[1];return ''}if(/^login\s+local$/.test(lc)){L.local=true;L.login=true;return ''}if(/^login$/.test(lc)){if(!L.pw)return '% Login disabled on line, until \'password\' is set';L.login=true;return ''}
+   if(/^exec-timeout\s+\d+(\s+\d+)?$/.test(lc)){L.to=w.slice(1).join(' ');return ''}
+   if(/^transport\s+input\s+ssh$/.test(lc)){if(S.line!=='vty 0 4')return bad;L.ssh=true;return ''}return bad}
+  return bad}
+ function ping(ip){if(!ip||!n2(ip))return '% Unrecognized host or address';const hosts=['192.168.10.10','10.0.0.10'];const c=conn(ip);const own=Object.values(S.ifs).some(f=>f.up&&f.ip===ip);
+  if(own||(c&&hosts.includes(ip)))return `Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to ${ip}, timeout is 2 seconds:\n!!!!!\nSuccess rate is 100 percent (5/5)`;return `Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to ${ip}, timeout is 2 seconds:\n.....\nSuccess rate is 0 percent (0/5)`}
+ function showRun(){const pw=p=>S.enc?`7 ${t7(p)}`:p;return `Building configuration...\n!\nhostname ${S.host}\n!\n${S.enc?'service password-encryption\n':''}${S.secret?'enable secret 5 $1$mERr$'+btoa(S.secret).slice(0,14)+'\n':''}${S.epw?'enable password '+pw(S.epw)+'\n':''}${S.domain?'ip domain-name '+S.domain+'\n':''}${S.minlen?'security passwords min-length '+S.minlen+'\n':''}${S.aaa?'aaa new-model\n':''}${S.aaaLogin?'aaa authentication login default local\n':''}${S.block?'login '+S.block+'\n':''}${Object.entries(S.users).map(([u,p])=>`username ${u} secret 5 $1$x9Lk$${btoa(p).slice(0,12)}\n`).join('')}!\n`+Object.entries(S.ifs).map(([n,f])=>`interface ${n}\n${f.desc?' description '+f.desc+'\n':''}${f.ip?` ip address ${f.ip} ${f.mask}\n`:' no ip address\n'}${f.acg?' ip access-group '+f.acg+'\n':''}${f.up?'':' shutdown\n'}!`).join('\n')+`${S.acl.length?'\n'+S.acl.join('\n'):''}\n${S.banner?'banner motd ^C'+S.banner+'^C\n':''}!\nline con 0\n${S.lines['con 0'].pw?' password '+pw(S.lines['con 0'].pw)+'\n':''}${S.lines['con 0'].to?' exec-timeout '+S.lines['con 0'].to+'\n':''}${S.lines['con 0'].login?' login\n':''}line vty 0 4\n${S.lines['vty 0 4'].pw?' password '+pw(S.lines['vty 0 4'].pw)+'\n':''}${S.lines['vty 0 4'].local?' login local\n':S.lines['vty 0 4'].login?' login\n':''}${S.lines['vty 0 4'].ssh?' transport input ssh\n':''}!\nend`}
+ return{S,run,pr}}
+
+const IOS=o=>(el,done)=>{const E=iosEngine();if(o.setup)o.setup(E);const ok=new Set(),hist=[];let hi=0,fd=false,ask=null;
+ el.innerHTML=`${o.intro?`<p style="margin-top:0">${o.intro}</p>`:''}<div class="term" style="background:#000"><div class="tbar" style="background:#222"><i></i><i></i><i></i><span>Router Console (CLI)</span></div><pre class="tout" style="color:#d0def0;max-height:${o.h||300}px;margin:0;padding:10px;overflow:auto;white-space:pre-wrap"></pre><div class="tin" style="display:flex;gap:6px;padding:0 10px 10px"><span class="tp" style="color:#6a9cda"></span><input spellcheck="false" autocomplete="off" autocapitalize="off" style="flex:1;background:transparent;border:0;color:#fff;font:inherit;outline:0" aria-label="اكتبي أمر Cisco IOS ثم Enter"></div></div>
+ <ol class="xltasks">${o.tasks.map((t,i)=>`<li data-i="${i}">${t[0]}</li>`).join('')}</ol><div class="row2"><button class="btn thint">تلميح للمهمة التالية</button></div><div class="msg"></div>`;
+ const out=el.querySelector('.tout'),inp=el.querySelector('input'),tp=el.querySelector('.tp'),m=el.querySelector('.msg');const u=()=>{tp.textContent=ask?ask.ask:E.pr();out.scrollTop=1e6};
+ out.textContent='\nPress RETURN to get started!\n\n'+(E.S.banner?E.S.banner+'\n\n':'');u();
+ el.querySelector('.thint').onclick=()=>{const i=o.tasks.findIndex((t,j)=>!ok.has(j));if(i<0)return;say(m,'i','💡 '+o.tasks[i][2]);inp.focus()};
+ inp.onkeydown=e=>{if(e.key==='ArrowUp'){if(hi>0){hi--;inp.value=hist[hi]}e.preventDefault();return}if(e.key!=='Enter')return;const line=inp.value;inp.value='';
+  if(ask){const r=ask.then(line);out.textContent+=`${ask.ask}\n${r?r+'\n':''}`;ask=null;u();chk(line,r);return}
+  if(line.trim()){hist.push(line);hi=hist.length}const p=E.pr();let r;try{r=E.run(line)}catch(x){r='% error'}
+  if(r&&r.ask){out.textContent+=`${p}${line}\n`;ask=r;u();return}out.textContent+=`${p}${line}\n${r?r+'\n':''}`;u();
+  if(/^%\s*(Invalid|Unknown|Incomplete)/m.test(r||''))say(m,'b','الأمر غير مقبول في هذا الوضع. انظري إلى المؤشر: <code dir="ltr">&gt;</code> عادي، <code dir="ltr">#</code> مميز، <code dir="ltr">(config)#</code> إعداد عام، <code dir="ltr">(config-if)#</code> منفذ، <code dir="ltr">(config-line)#</code> خط.');chk(line.trim(),r)};
+ const chk=(line,r)=>{o.tasks.forEach((t,i)=>{if(!ok.has(i)&&t[1](E,line,r||'')){ok.add(i);el.querySelector(`li[data-i="${i}"]`).classList.add('ok');say(m,'g','✓ '+t[0])}});if(ok.size===o.tasks.length&&!fd){fd=true;say(m,'g',o.fin);done()}};
+ el.querySelector('.term').onclick=()=>inp.focus()};
+
+/* ===== Internet & Computer Networks · part 2: missions ===== */
+const N1={id:'intro',title:'مقدمة إلى عالم الشبكات',sub:'الفصل الأول: تاريخ الشبكات والإنترنت، المفاهيم والبروتوكولات، مكونات الشبكة وفوائدها، الطوبولوجيا، وأنواع الشبكات',color:'#3072c2',soft:'light-dark(#e7eff8,#12253d)',
+ art:ART('#e4edf7',`${[[60,40],[240,40],[60,115],[240,115]].map(([x,y])=>`<line x1="150" y1="77" x2="${x}" y2="${y}" stroke="#8db4e3" stroke-width="4"/><rect x="${x-18}" y="${y-12}" width="36" height="24" rx="5" fill="#3072c2"/>`).join('')}<circle cx="150" cy="77" r="20" fill="#275c9c"/><text x="150" y="84" text-anchor="middle" font-size="18">🌐</text>`),
+ stages:[
+ {n:'شبكة الشبكات',g:'تعرفين ما الإنترنت وكيف تطورت.',b:[
+  ['مثل شبكة الطرق',T(EX('الإنترنت كشبكة طرق تربط مدن العالم: لا يملكها أحد وحده، ولو أُغلق طريق تجد السيارات طريقًا بديلًا. والبيانات كذلك: إذا تعطل جزء أخذت مسارًا آخر.')+NM('<b>الإنترنت:</b> «شبكة الشبكات»، شبكة لا مركزية يتصل بها أكثر من 21 مليار جهاز (إحصائية 2020). تعمل وفق <b>بروتوكولات</b> أي قواعد متفق عليها مثل IP وTCP، ولكل جهاز <b>عنوان IP</b> فريد.'))],
+  ['رحلة عبر الزمن',ORDER('رتّبي محطات تاريخ الشبكات كما في الملزمة:',['1964: نظام SABRE يربط الحواسيب بخطوط الهاتف (IBM والخطوط الأمريكية)','1965: أول شبكة واسعة WAN','1983: اعتماد TCP/IP لغةً دولية للإنترنت','1991: الشبكة العالمية WWW على يد تيم بيرنرز-لي','2000: انتشار خطوط ADSL المنزلية','2005: ظهور التخزين السحابي'])],
+  FIX('نظام SPARE (1964)','نظام SABRE','اسم نظام الحجز الذي طورته IBM مع الخطوط الجوية الأمريكية هو SABRE (Semi-Automated Business Research Environment)، ويبدو أن SPARE خطأ مطبعي.'),
+  ['البروتوكولات',MATCH('طابقي البروتوكول بوظيفته:',[['HTTP / HTTPS','تصفح صفحات الويب (S = مشفّر)'],['DNS','ترجمة اسم الموقع إلى عنوان IP'],['DHCP','توزيع عناوين IP تلقائيًا على الأجهزة'],['FTP','نقل الملفات'],['SMTP','إرسال البريد الإلكتروني'],['SSH','إدارة الأجهزة عن بُعد بشكل مشفّر (بدل Telnet)']])]]},
+ {n:'الطوبولوجيا',g:'تختبرين متانة كل شكل من أشكال الشبكات.',b:[['عطّلي واكتشفي',simTopo,'w']]},
+ {n:'أنواع الشبكات',g:'تصنفين الشبكات حسب المساحة وطريقة الوصول للموارد.',b:[
+  ['حسب المساحة',SORT('صنّفي حسب التوزيع الجغرافي:',[['pan','PAN شخصية'],['lan','LAN محلية'],['man','MAN مدينة'],['wan','WAN واسعة']],[['ساعتك الذكية متصلة بجوالك ببلوتوث','pan'],['أجهزة معمل الأكاديمية','lan'],['فروع جامعة في أحياء مدينة واحدة','man'],['فروع بنك في عدة دول','wan'],['الإنترنت','wan'],['شبكة مكتب صغير','lan']])],
+  ['من يخدم من؟',T(EX('<b>نظير لنظير Peer-to-Peer:</b> زميلات يتبادلن الملفات مباشرة، كل جهاز خادم وعميل معًا. <b>خادم/عميل Client/Server:</b> مكتبة مركزية فيها أمينة: كل الأجهزة تطلب من خادم مركزي يدير الصلاحيات والنسخ الاحتياطي.'))],
+  ['قارني',MCQS([['شبكة 3 أجهزة في بيت لتبادل الصور:',['نظير لنظير','خادم/عميل'],0],['شركة فيها 200 موظفة وتحتاج إدارة مركزية للصلاحيات:',['خادم/عميل','نظير لنظير'],0],['الأفضل أمنيًا لإدارة كلمات المرور والصلاحيات مركزيًا:',['خادم/عميل','نظير لنظير'],0]])],
+  BACK('الخادم المركزي الذي يدير المستخدمين هو Active Directory الذي بنيتِه في نظم التشغيل 1.',C.os1)]}]};
+
+const N2={id:'devices',title:'الأجهزة والكابلات',sub:'الفصل الثاني: بطاقة الشبكة، أنواع الكابلات ومواصفاتها، توصيل الكابل المستقيم والمعكوس (عملي)، وأجهزة الشبكة وطريقة عملها',color:'#3173c3',soft:'light-dark(#ecf2f9,#0e2139)',
+ art:ART('#dfe9f6',`<rect x="120" y="45" width="60" height="50" rx="6" fill="#adb5bd"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${125+i*6.5}" y="50" width="5" height="30" fill="${['#bcd1eb','#3377cb','#b9d0eb','#2c67af','#b9d0eb','#2b568a','#c4d5e9','#24538d'][i]}"/>`).join('')}<path d="M150 95v40" stroke="#495057" stroke-width="12"/>`),
+ stages:[
+ {n:'كابلات الشبكة',g:'تعرفين أنواع الكابلات وتركّبين رأس RJ-45.',b:[
+  ['ثلاثة أنواع',T(`<table class="t"><tr><th>الكابل</th><th>يشبه</th><th>ملاحظة</th></tr><tr><td><b>المزدوج المجدول UTP</b></td><td>سلك الهاتف لكن بثمانية أسلاك ملفوفة أزواجًا</td><td>الأشهر في الشبكات المحلية، رأسه RJ-45، حتى 100 متر</td></tr><tr><td><b>المحوري Coaxial</b></td><td>سلك الدش (الستلايت)</td><td>قديم في الشبكات</td></tr><tr><td><b>الألياف الضوئية Fiber</b></td><td>أنبوب زجاجي ينقل الضوء</td><td>أسرع وأبعد مسافة، ولا يتأثر بالتداخل الكهرومغناطيسي، وأصعب في التنصت</td></tr></table>`+NM('<b>المستقيم Straight-Through:</b> الطرفان على المعيار نفسه، لتوصيل أجهزة مختلفة (حاسب ← سويتش). <b>المعكوس Crossover:</b> طرف T568A وطرف T568B، لتوصيل أجهزة متشابهة (حاسب ← حاسب).'))],
+  ['ركّبي الكابل',simCable,'w']]},
+ {n:'موزّع أم مبدّل؟',g:'تفهمين الفرق بين أجهزة الشبكة وأثره الأمني.',b:[
+  ['أرسلي إطارًا',simHub,'w'],
+  ['أجهزة الشبكة',MATCH('طابقي الجهاز بعمله:',[['الموزّع Hub','يكرر الإشارة على كل المنافذ (الطبقة المادية)'],['المبدّل Switch','يرسل الإطار للمنفذ الصحيح بعنوان MAC (طبقة ربط البيانات)'],['الموجّه Router','يربط شبكات مختلفة ويختار المسار بعنوان IP (طبقة الشبكة)'],['نقطة الوصول Access Point','تربط الأجهزة اللاسلكية بالشبكة السلكية'],['بطاقة الشبكة NIC','تربط الحاسب بالشبكة ولها عنوان MAC فريد']])]]}]};
+
+const N3={id:'osi',title:'نماذج OSI وTCP/IP',sub:'الفصل الثالث: مفهوم الطبقات والخدمات، نموذج TCP/IP وتطبيقاته، نموذج OSI ووظائف طبقاته السبع، والمقارنة بينهما',color:'#5a92d6',soft:'light-dark(#edf3fa,#1a2b3f)',
+ art:ART('#eaf1f9',[0,1,2,3,4,5,6].map(i=>`<rect x="90" y="${12+i*18}" width="120" height="15" rx="4" fill="hsl(${260-i*30} 70% 55%)"/><text x="150" y="${23+i*18}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="sans-serif">${7-i}</text>`).join('')),
+ stages:[
+ {n:'الطبقات السبع',g:'ترتّبين طبقات OSI وتعرفين وظيفة كل طبقة.',b:[
+  ['مثل إرسال طرد',T(EX('إرسال رسالة عبر الشبكة كإرسال <b>طرد بريدي</b>: تكتبين الرسالة، ثم تغلفينها، ثم تكتبين العنوان، ثم يضعها موظف البريد في صندوق الشحنة، ثم تنقلها الشاحنة. كل مرحلة لها مسؤول، ولا يهتم بما تفعله المراحل الأخرى. هذه فكرة <b>الطبقات</b>.'))],
+  ['رتّبي OSI',ORDER('رتّبي طبقات OSI من الأعلى (7) إلى الأسفل (1):',['7 التطبيق Application','6 العرض Presentation','5 الجلسة Session','4 النقل Transport','3 الشبكة Network','2 ربط البيانات Data Link','1 المادية Physical'])],
+  ['أين يعمل؟',SORT('ضعي كل عنصر في طبقته:',[['app','التطبيق'],['tr','النقل'],['net','الشبكة'],['dl','ربط البيانات'],['ph','المادية']],[['HTTP وDNS','app'],['TCP وUDP','tr'],['IP وICMP (ping)','net'],['عنوان MAC والمبدّل','dl'],['الكابل والإشارات الكهربائية','ph'],['الموجّه Router','net'],['أرقام المنافذ (443، 80)','tr']])]]},
+ {n:'التغليف',g:'تتبعين رسالة وهي تُغلَّف وتُفك.',b:[
+  ['رحلة «مرحبا»',simEncap,'w'],
+  ['TCP أم UDP؟',MCQS([['تحميل ملف يجب أن يصل كاملًا بلا نقص:',['TCP (موثوق مع تأكيد استلام)','UDP'],0],['بث مباشر أو مكالمة صوتية حيث السرعة أهم من حزمة ضائعة:',['UDP','TCP'],0]])],
+  ['النموذجان',MATCH('طبقة TCP/IP وما يقابلها في OSI:',[['التطبيق (TCP/IP)','التطبيق والعرض والجلسة (7 و6 و5)'],['النقل','النقل (4)'],['الإنترنت','الشبكة (3)'],['الوصول للشبكة','ربط البيانات والمادية (2 و1)']])]]}]};
+
+const N4={id:'ip',title:'عنونة الشبكات IP',sub:'الفصل الرابع: عناوين IPv4، معرف الشبكة والمضيف، قناع الشبكة، تقسيم الشبكات، كتل العناوين وتخصيصها، وتكوين العناوين والتأكد من الاتصال (عملي)',color:'#24548e',soft:'light-dark(#e4edf7,#0f1c2d)',
+ art:ART('#dce7f5',`<text x="150" y="62" text-anchor="middle" font-family="monospace" font-size="22" font-weight="800" fill="#24548e">192.168.10.77</text><text x="150" y="98" text-anchor="middle" font-family="monospace" font-size="18" fill="#1b3f6c">/24</text>`),
+ stages:[
+ {n:'العنوان والقناع',g:'تفهمين أجزاء عنوان IP ودور القناع.',b:[
+  ['الشارع والبيت',T(EX('عنوان IP مثل العنوان الوطني: جزء يحدد <b>الشارع</b> (معرّف الشبكة) وجزء يحدد <b>رقم البيت</b> (معرّف المضيف). و<b>القناع</b> يقول أين ينتهي اسم الشارع ويبدأ رقم البيت.')+`<pre class="code" dir="ltr">IP:   192.168.10.77   = 11000000.10101000.00001010.01001101
+Mask: 255.255.255.0   = 11111111.11111111.11111111.00000000  (/24)
+      └──── الشبكة 192.168.10 ────┘ └ المضيف 77 ┘</pre>`+NM('الرقم بعد الشَّرطة <code dir="ltr">/24</code> = عدد الآحاد في القناع. وفي كل شبكة عنوانان لا يُعطيان لجهاز: <b>عنوان الشبكة</b> (كل بتات المضيف أصفار) و<b>عنوان البث</b> (كلها آحاد).'))],
+  ['الفئات والعناوين الخاصة',MATCH('طابقي:',[['الفئة A','أول رقم 1–126، القناع الافتراضي 255.0.0.0'],['الفئة B','أول رقم 128–191، القناع الافتراضي 255.255.0.0'],['الفئة C','أول رقم 192–223، القناع الافتراضي 255.255.255.0'],['127.0.0.1','عنوان الحلقة المحلية (الجهاز نفسه)'],['192.168.x.x و10.x.x.x و172.16–31.x.x','عناوين خاصة للشبكات الداخلية لا تُوجَّه على الإنترنت']])]]},
+ {n:'تقسيم الشبكات',g:'تحسبين الشبكة والبث وعدد الأجهزة.',b:[['تمرين التقسيم',simSub,'w'],
+  ['لماذا نقسّم؟',TF([['التقسيم يقلل حركة البث ويحسن الأداء',1],['فصل شبكة الموظفات عن شبكة الضيوف يحد من انتشار أي اختراق',1],['/30 يعطي جهازين فقط، فيُستخدم للربط بين موجّهين',1],['كلما زاد رقم البادئة (مثل /28) زاد عدد الأجهزة',0]])]]},
+ {n:'اضبطي العنوان',g:'تضبطين IP والبوابة الافتراضية وتختبرين بـ ping.',b:[['شبكتان وموجّه',simLan,'w'],
+  ['أوامر الفحص',MATCH('طابقي الأمر بوظيفته (Windows):',[['ipconfig /all','عرض العنوان والقناع والبوابة وعنوان MAC'],['ping','اختبار الوصول لجهاز'],['tracert','عرض الموجّهات التي تمر بها الحزمة'],['nslookup','الاستعلام عن عنوان IP لاسم موقع من DNS']])]]}]};
+
+const N5={id:'lan',title:'الشبكات المحلية والواسعة',sub:'الفصلان الخامس والسادس: الشبكات المحلية السلكية واللاسلكية وتأمينها، ومفاهيم الشبكات الواسعة وسرعتها وبروتوكولاتها',color:'#2e6db9',soft:'light-dark(#ecf2f9,#14253a)',
+ art:ART('#e8eff8',`<circle cx="150" cy="90" r="10" fill="#2e6db9"/>${[30,55,80].map(r=>`<path d="M${150-r*.8} ${90-r*.6}a${r} ${r} 0 0 1 ${r*1.6} 0" fill="none" stroke="#2e6db9" stroke-width="5" stroke-linecap="round"/>`).join('')}`),
+ stages:[
+ {n:'الشبكة اللاسلكية',g:'تؤمّنين شبكة لاسلكية بالإعدادات الصحيحة.',b:[
+  ['السلكي واللاسلكي',T(NM('<b>Ethernet</b> هو معيار الشبكات المحلية السلكية ويستخدم <b>CSMA/CD</b> (يستمع قبل الإرسال ويكتشف التصادم). و<b>Wi-Fi (IEEE 802.11)</b> معيار اللاسلكية ويستخدم <b>CSMA/CA</b> (يتجنب التصادم). و<b>SSID</b> هو اسم الشبكة اللاسلكية.'))],
+  ['رتّبي التشفير',ORDER('رتّبي معايير تأمين الشبكة اللاسلكية من الأضعف إلى الأقوى:',['شبكة مفتوحة بلا تشفير','WEP (مكسور ولا يُستخدم)','WPA','WPA2 (AES)','WPA3'])],
+  ['إعدادات آمنة',SORT('إعداد آمن أم خطر؟',[['s','آمن'],['r','خطر']],[['WPA3 أو WPA2-AES مع كلمة مرور طويلة','s'],['ترك كلمة مرور الراوتر admin','r'],['شبكة ضيوف منفصلة للزوار','s'],['تفعيل WPS بالرقم السري','r'],['تحديث البرنامج الثابت للراوتر','s'],['WEP لأنه يعمل مع الأجهزة القديمة','r']])],
+  BACK('تأمين الراوتر المنزلي خطوة بخطوة جرّبتِه في محاكي Wi-Fi في أساسيات الأمن السيبراني.',C.cyb)]},
+ {n:'الشبكة الواسعة',g:'تعرفين مفاهيم WAN وبروتوكولاتها.',b:[
+  ['طرق سريعة بين المدن',T(EX('إذا كانت LAN طرق الحي، فالـ <b>WAN</b> هي الطرق السريعة بين المدن: غالبًا تستأجرها المنظمة من مزوّد خدمة (شركة اتصالات) لأنها لا تملك الكابلات بين المدن.'))],
+  ['بروتوكولات WAN',MATCH('طابقي:',[['PPP','بروتوكول نقطة لنقطة لوصلة بين موقعين، يدعم المصادقة'],['HDLC','بروتوكول سيسكو الافتراضي على الوصلات التسلسلية'],['Frame Relay','تقنية قديمة لتبديل الإطارات عبر شبكة المزوّد'],['MPLS','توجيه سريع بالملصقات تستخدمه شركات الاتصالات اليوم'],['DSL','إنترنت عالي السرعة عبر خطوط الهاتف النحاسية']])]]}]};
+
+const N6={id:'build',title:'التبديل والتوجيه وبناء شبكة',sub:'الفصلان السابع والثامن: التبديل وVLAN، التوجيه الثابت والديناميكي، تصميم شبكة صغيرة، أوامر IOS، تأمين أجهزة الشبكة، وحفظ الإعدادات واستكشاف الأخطاء (عملي)',color:'#275c9c',soft:'light-dark(#e3ecf7,#11233a)',
+ art:ART('#dee9f6',`<rect x="40" y="45" width="220" height="60" rx="8" fill="#000"/><text x="55" y="72" font-family="monospace" font-size="13" fill="#6a9cda">Router(config)#</text><text x="55" y="94" font-family="monospace" font-size="13" fill="#fff">enable secret ****</text>`),
+ stages:[
+ {n:'التبديل والتوجيه',g:'تعرفين VLAN وأنواع التوجيه.',b:[
+  ['VLAN',T(EX('<b>VLAN</b> شبكة افتراضية: تقسمين سويتشًا واحدًا إلى «غرف» منفصلة كأنها سويتشات مختلفة. فشبكة المالية لا ترى شبكة الطالبات ولو كانتا على الجهاز نفسه: هذا عزل أمني وتقليل للبث.'))],
+  ['التوجيه',MCQS([['يكتب المسؤول المسارات يدويًا في الموجّه:',['التوجيه الثابت Static','التوجيه الديناميكي'],0],['الموجّهات تتبادل المسارات تلقائيًا ببروتوكول مثل RIP أو OSPF:',['التوجيه الديناميكي','التوجيه الثابت'],0],['بروتوكول يمنع الحلقات بين السويتشات:',['STP','DNS','FTP'],0]])]]},
+ {n:'اضبطي الموجّه وأمّنيه',g:'تستخدمين أوامر Cisco IOS لضبط الموجّه وتأمينه كما في الملزمة.',b:[
+  ['أوضاع سطر الأوامر',T(`<table class="t" dir="ltr"><tr><th>Prompt</th><th dir="rtl">الوضع</th><th>الدخول</th></tr><tr><td>Router&gt;</td><td dir="rtl">المستخدم</td><td>—</td></tr><tr><td>Router#</td><td dir="rtl">المميز</td><td>enable</td></tr><tr><td>Router(config)#</td><td dir="rtl">الإعداد العام</td><td>configure terminal</td></tr><tr><td>Router(config-if)#</td><td dir="rtl">إعداد منفذ</td><td>interface g0/0</td></tr><tr><td>Router(config-line)#</td><td dir="rtl">إعداد خط</td><td>line console 0</td></tr></table>`+HOW(...['<code dir="ltr">exit</code> يرجع وضعًا واحدًا، و<code dir="ltr">end</code> يرجع للوضع المميز','يمكن الاختصار: <code dir="ltr">conf t</code> و<code dir="ltr">int g0/0</code> و<code dir="ltr">no shut</code>','<code dir="ltr">?</code> يعرض الأوامر المتاحة في الوضع الحالي']))],
+  ['ضبط الموجّه',IOS({intro:'اضبطي الموجّه بين الشبكتين 192.168.10.0/24 و10.0.0.0/8 كما في مثال الملزمة:',tasks:[
+   ['ادخلي الوضع المميز: <code dir="ltr">enable</code>',E=>E.S.mode!=='user','enable'],
+   ['ادخلي الإعداد العام: <code dir="ltr">configure terminal</code>',E=>['conf','if','line'].includes(E.S.mode),'configure terminal'],
+   ['غيّري اسم الموجّه إلى <code dir="ltr">R1</code>',E=>E.S.host==='R1','hostname R1'],
+   ['اضبطي المنفذ g0/0 بالعنوان <code dir="ltr">192.168.10.1 255.255.255.0</code> وشغّليه',E=>{const f=E.S.ifs['GigabitEthernet0/0'];return f.ip==='192.168.10.1'&&f.mask==='255.255.255.0'&&f.up},'interface g0/0 ← ip address 192.168.10.1 255.255.255.0 ← no shutdown ← exit'],
+   ['اضبطي g0/1 بالعنوان <code dir="ltr">10.0.0.1 255.0.0.0</code> وشغّليه',E=>{const f=E.S.ifs['GigabitEthernet0/1'];return f.ip==='10.0.0.1'&&f.mask==='255.0.0.0'&&f.up},'interface g0/1 ← ip address 10.0.0.1 255.0.0.0 ← no shutdown ← end'],
+   ['تحققي من المنافذ: <code dir="ltr">show ip interface brief</code>',(E,l,r)=>/up\s+up/.test(r)&&/10\.0\.0\.1/.test(r),'end ثم show ip interface brief'],
+   ['اختبري الوصول لحاسب الشبكة الأولى: <code dir="ltr">ping 192.168.10.10</code>',(E,l,r)=>/^ping\s+192\.168\.10\.10/.test(l)&&/100 percent/.test(r),'ping 192.168.10.10']],
+   fin:'الموجّه يربط الشبكتين الآن! لاحظي أن المنفذ يكون <b>administratively down</b> حتى تكتبي <code dir="ltr">no shutdown</code>.'}),'w'],
+  ['تأمين الموجّه',IOS({intro:'الموجّه يعمل لكنه مفتوح لأي شخص يصل لمنفذ الكونسول! أمّنيه كما في فصل «تأمين أجهزة الشبكة»:',setup:E=>{E.S.host='R1';Object.assign(E.S.ifs['GigabitEthernet0/0'],{ip:'192.168.10.1',mask:'255.255.255.0',up:true});Object.assign(E.S.ifs['GigabitEthernet0/1'],{ip:'10.0.0.1',mask:'255.0.0.0',up:true})},tasks:[
+   ['ضعي كلمة مرور مشفّرة للوضع المميز: <code dir="ltr">enable secret Cyber@2026</code>',E=>!!E.S.secret,'enable ← configure terminal ← enable secret Cyber@2026'],
+   ['احمي منفذ الكونسول: <code dir="ltr">line console 0</code> ثم <code dir="ltr">password Con@123</code> ثم <code dir="ltr">login</code>',E=>E.S.lines['con 0'].login,'line console 0 ← password Con@123 ← login ← exit'],
+   ['أنشئي مستخدمة للدخول عن بُعد: <code dir="ltr">username admin secret Adm@2026</code>',E=>Object.keys(E.S.users).length>0,'username admin secret Adm@2026'],
+   ['جهّزي SSH: <code dir="ltr">ip domain-name lab.local</code> ثم <code dir="ltr">crypto key generate rsa</code>',E=>E.S.rsa,'ip domain-name lab.local ← crypto key generate rsa'],
+   ['اسمحي بـ SSH فقط على الخطوط البعيدة: <code dir="ltr">line vty 0 4</code> ثم <code dir="ltr">login local</code> ثم <code dir="ltr">transport input ssh</code>',E=>E.S.lines['vty 0 4'].ssh&&E.S.lines['vty 0 4'].local,'line vty 0 4 ← login local ← transport input ssh ← exit'],
+   ['شفّري كلمات المرور المخزنة: <code dir="ltr">service password-encryption</code>',E=>E.S.enc,'service password-encryption'],
+   ['أضيفي رسالة تحذير: <code dir="ltr">banner motd #Authorized access only#</code>',E=>!!E.S.banner,'banner motd #Authorized access only#'],
+   ['راجعي الإعدادات: <code dir="ltr">show running-config</code> ولاحظي أن كلمات المرور مشفّرة',(E,l,r)=>/password 7 /.test(r),'end ← show running-config'],
+   ['احفظي الإعدادات: <code dir="ltr">copy running-config startup-config</code>',E=>E.S.saved,'copy running-config startup-config']],h:340,
+   fin:'موجّه مؤمَّن ومحفوظ! <b>running-config</b> في الذاكرة المؤقتة RAM ويضيع عند إطفاء الجهاز، و<b>startup-config</b> في NVRAM يبقى؛ لذلك الحفظ آخر خطوة دائمًا. واستخدمنا SSH بدل Telnet لأن Telnet يرسل كلمات المرور نصًا واضحًا.'}),'w']]},
+ {n:'استكشاف الأخطاء والختام',g:'تشخّصين أعطال الشبكة وتختبرين المقرر.',b:[
+  ['شخّصي العطل',MCQS([['<code dir="ltr">show ip interface brief</code> يظهر المنفذ <b>administratively down</b>:',['نسيتِ no shutdown','الكابل مقطوع','عنوان IP خطأ'],0],['حاسب يصل لأجهزة شبكته لكن لا يصل لشبكة أخرى:',['البوابة الافتراضية خاطئة أو مفقودة','بطاقة الشبكة معطلة','الشاشة مطفأة'],0],['أعدتِ تشغيل الموجّه فضاعت كل الإعدادات:',['لم تحفظيها بـ copy running-config startup-config','كلمة المرور خطأ','الكابل معكوس'],0],['<code dir="ltr">ping 8.8.8.8</code> ينجح لكن <code dir="ltr">ping google.com</code> يفشل:',['مشكلة في DNS','مشكلة في الكابل','مشكلة في بطاقة الشبكة'],0]])],
+  ['اختبار المختبر',QUIZ([['الطبقة الثالثة في OSI:',['الشبكة','النقل','المادية'],0],['الجهاز الذي يعمل بعنوان MAC:',['المبدّل','الموزّع','المودم'],0],['كابل حاسب إلى حاسب مباشرة:',['معكوس Crossover','مستقيم','محوري'],0],['عدد الأجهزة الصالحة في /26:',['62','64','30'],0],['عنوان البوابة الافتراضية هو:',['عنوان منفذ الموجّه في شبكتك','عنوان DNS','عنوان البث'],0],['بروتوكول الإدارة عن بُعد المشفّر:',['SSH','Telnet','FTP'],0],['أقوى تشفير لاسلكي:',['WPA3','WEP','WPA'],0],['حفظ إعدادات الموجّه الدائم:',['copy running-config startup-config','show running-config','enable'],0]])],
+  NEXT('ستبنين على هذا في مقدمة أمن الشبكات: الجدران النارية وقوائم التحكم ACL وكشف التسلل.',C.nsec)]}]};
+
+const LAB={key:'cy-q5-net-v1',title:'مختبر الإنترنت وشبكات الحاسب',course:'الإنترنت وشبكات الحاسب',quarter:'الربع الخامس',
+ heroP:'ست مهمات من فصول الملزمة الثمانية وملزمة Packet Tracer: تختبرين متانة الطوبولوجيا بتعطيلها، وتركّبين كابل RJ-45 مستقيمًا ومعكوسًا، وترين الفرق بين Hub وSwitch، وتغلّفين رسالة عبر الطبقات، وتحسبين الشبكات الفرعية، وتضبطين البوابة الافتراضية، ثم تضبطين موجّه Cisco وتؤمّنينه بالأوامر الحقيقية.',
+ chips:['تركيب كابل RJ-45','Hub أم Switch؟','تقسيم الشبكات','سطر أوامر Cisco IOS'],
+ certTitle:'شهادة إتمام مختبر الإنترنت وشبكات الحاسب',certText:'أتمّت مهمات المختبر الست: مقدمة الشبكات والطوبولوجيا، والأجهزة والكابلات، ونماذج OSI وTCP/IP، وعنونة IP وتقسيم الشبكات، والشبكات المحلية والواسعة، وضبط الموجّه وتأمينه.',
+ footNote:'المحتوى مبني على ملزمة مقرر الإنترنت وشبكات الحاسب وملزمة أساسيات Cisco Packet Tracer في دبلوم الأمن السيبراني. محاكي سطر الأوامر تعليمي ويدعم الأوامر الواردة في الملزمة.',
+ heroArt:`<g>${[[90,90],[470,90],[90,250],[470,250]].map(([x,y])=>`<line x1="280" y1="170" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="6 5"/><rect x="${x-34}" y="${y-22}" width="68" height="44" rx="8" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22">💻</text>`).join('')}<circle cx="280" cy="170" r="46" fill="rgba(255,255,255,.92)"/><text x="280" y="166" text-anchor="middle" font-size="15" font-weight="900" fill="#153052">Router</text><text x="280" y="186" text-anchor="middle" font-size="11" font-family="monospace" fill="#153052">R1#</text></g>`,
+ missions:[N1,N2,N3,N4,N5,N6]};
+
+/* ===== Networks · enrichment ===== */
+
+/* binary octet: click bits to build a number, then convert targets */
+function simBits(el,done){const T=[192,168,10,255,172,224];let ti=0,v=0,fd=false;
+ el.innerHTML=`<p style="margin-top:0">كل جزء من عنوان IP «ثُمانية» من 8 بتات. شغّلي البتات (انقري عليها) لتكوّني الرقم المطلوب:</p><div class="tg" style="text-align:center;font-size:20px;font-weight:800;margin-bottom:6px"></div><div class="bt" dir="ltr" style="display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:520px;margin:auto"></div><div class="vv" dir="ltr" style="text-align:center;font:800 18px monospace;margin-top:8px"></div><div class="msg"></div>`;
+ const m=el.querySelector('.msg');const draw=()=>{el.querySelector('.tg').innerHTML=`كوّني الرقم <span style="color:var(--main)">${T[ti]}</span> (${ti+1}/${T.length})`;el.querySelector('.bt').innerHTML=[128,64,32,16,8,4,2,1].map(b=>`<button class="btn" data-b="${b}" style="display:flex;flex-direction:column;padding:8px 0;background:${v&b?'var(--main)':'var(--fill)'};color:${v&b?'#fff':'var(--ink)'};border:2px solid var(--line)"><b style="font-size:20px">${v&b?1:0}</b><small>${b}</small></button>`).join('');
+  el.querySelector('.vv').textContent=`${v.toString(2).padStart(8,'0')} = ${v}`;
+  $$('[data-b]',el).forEach(x=>x.onclick=()=>{v^=+x.dataset.b;draw();if(v===T[ti]){say(m,'g',`✓ ${T[ti]} = ${v.toString(2).padStart(8,'0')} ${T[ti]===255?'(كل البتات 1: لهذا 255 في القناع تعني «طابقي هذا الجزء كله»)':T[ti]===224?'(ثلاث بتات 1 ثم أصفار: قناع /27 في آخر ثُمانية)':''}`);ti++;v=0;if(ti>=T.length){if(!fd){fd=true;done()}ti=T.length-1;v=T[ti];el.querySelector('.tg').innerHTML='أنجزتِ كل الأرقام!';return}setTimeout(draw,700)}})};draw()}
+
+/* DNS resolution journey */
+function simDNS(el,done){const S=[['🧑‍💻','المتصفح','هل أعرف عنوان www.academy.sa؟ أبحث في ذاكرتي المؤقتة (Cache)… لا.'],['🖥','المحلّل (Resolver) عند مزوّد الإنترنت','لا أعرفه أيضًا. سأسأل نيابة عنك.'],['🌍','خادم الجذر (.)','لا أعرف academy.sa، لكن خوادم النطاق ‎.sa موجودة هنا.'],['🇸🇦','خادم النطاق ‎.sa','academy.sa مسجّل، وخادم أسمائه المعتمد هو ns1.academy.sa.'],['🏫','الخادم المعتمد ns1.academy.sa','www.academy.sa = 203.0.113.10 ✅'],['⚡','العودة','يحفظ المحلّل والمتصفح الجواب مؤقتًا، فالمرة القادمة تكون فورية.']];let i=-1,fd=false;
+ el.innerHTML=`<p style="margin-top:0">كتبتِ <b dir="ltr">www.academy.sa</b>. الحاسب لا يفهم الأسماء بل الأرقام. تابعي رحلة البحث عن العنوان:</p><div class="dn" style="display:grid;gap:6px"></div><div class="row2" style="margin-top:8px"><button class="btn nx">السؤال التالي ▶</button></div><div class="msg"></div>`;
+ const draw=()=>{el.querySelector('.dn').innerHTML=S.map((s,k)=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:2px solid ${k===i?'var(--main)':'var(--line)'};opacity:${k<=i?1:.3}"><span style="font-size:24px">${s[0]}</span><div><b>${s[1]}</b>${k<=i?`<div class="mini">${s[2]}</div>`:''}</div></div>`).join('')};draw();
+ el.querySelector('.nx').onclick=()=>{if(i<S.length-1){i++;draw()}if(i===S.length-1&&!fd){fd=true;say(el.querySelector('.msg'),'g','لهذا يسمى DNS «دليل هاتف الإنترنت». ولو تلاعب مهاجم بالجواب (DNS Spoofing) لأرسلك لموقع مزيف رغم كتابتك الاسم الصحيح! لذلك نحمي DNS ونتحقق من الشهادة 🔒.');done()}}}
+
+/* download time: Mbps vs MB */
+function simSpeed(el,done){let fd=false;el.innerHTML=`<p style="margin-top:0">لماذا يأخذ ملف 1 جيجابايت وقتًا أطول مما تتوقعين مع إنترنت «100 ميجا»؟ لأن السرعة بالـ<b>بت</b> والحجم بالـ<b>بايت</b> (البايت = 8 بت):</p>
+ <label class="row2">حجم الملف: <input class="sz" type="range" min="10" max="5000" step="10" value="1000"><b class="vs"></b></label><label class="row2">سرعة الاتصال: <select class="spd2"><option value="10">ADSL · 10 Mbps</option><option value="100" selected>ألياف · 100 Mbps</option><option value="1000">ألياف · 1 Gbps</option><option value="300">5G · 300 Mbps</option></select></label>
+ <div class="out" style="text-align:center;font-size:22px;font-weight:800;margin-top:8px"></div><div class="mini ex" style="text-align:center"></div><div class="msg"></div>`;
+ const up=()=>{const mb=+el.querySelector('.sz').value,sp=+el.querySelector(".spd2").value;el.querySelector('.vs').textContent=mb>=1000?(mb/1000).toFixed(1)+' GB':mb+' MB';const s=mb*8/sp;el.querySelector('.out').textContent='⏱ '+(s<60?s.toFixed(1)+' ثانية':(s/60).toFixed(1)+' دقيقة');el.querySelector('.ex').textContent=`${mb} ميجابايت × 8 = ${mb*8} ميجابت ÷ ${sp} ميجابت/ث`;if(!fd&&sp===10&&mb>=2000){fd=true;say(el.querySelector('.msg'),'g','✓ لاحظتِ الفرق الكبير بين ADSL والألياف. هذا الحساب يحتاجه المسؤول لتقدير زمن <b>النسخ الاحتياطي</b> عبر الشبكة الواسعة: نسخة 2 تيرابايت عبر خط 100 ميجا تحتاج قرابة يومين!');done()}};
+ $$('input,select',el).forEach(i=>i.oninput=i.onchange=up);up();say(el.querySelector('.msg'),'i','جرّبي ملفًا بحجم 2 GB أو أكثر على ADSL.')}
+
+/* traceroute hops with TTL */
+function simTrace(el,done){const H=[['جهازك','192.168.1.20',0],['راوتر البيت','192.168.1.1',1],['مزوّد الخدمة · الرياض','10.45.0.1',4],['العمود الفقري للمزوّد','62.149.32.5',9],['نقطة تبادل الإنترنت','185.1.70.3',18],['مزوّد المحتوى · أوروبا','80.81.192.9',61],['الخادم','142.250.185.78',63]];let i=0,fd=false;
+ el.innerHTML=`<p style="margin-top:0">الأمر <code dir="ltr">tracert</code> يعرض الموجّهات التي تعبرها حزمتك. كل موجّه يُنقص <b>TTL</b> بواحد، وإن وصل للصفر تُرمى الحزمة (حتى لا تدور للأبد):</p><div class="row2"><button class="btn nx">أرسلي الحزمة قفزة ▶</button></div><div class="tr" dir="ltr" style="display:grid;gap:4px;margin-top:8px"></div><div class="msg"></div>`;
+ el.querySelector('.nx').onclick=()=>{if(i>=H.length)return;const h=H[i];el.querySelector('.tr').insertAdjacentHTML('beforeend',`<div style="display:flex;gap:10px;padding:6px 10px;border-radius:8px;background:var(--pcs);font:13px monospace"><b>${i}</b><span style="flex:1">${h[1]}</span><span dir="rtl" style="font-family:inherit">${h[0]}</span><span>TTL=${64-i}</span><span>${h[2]} ms</span></div>`);i++;
+  if(i===H.length&&!fd){fd=true;say(el.querySelector('.msg'),'g','✓ وصلت في 6 قفزات، ولاحظي القفزة الكبيرة في الزمن عند عبور البحر إلى أوروبا (بُعد جغرافي). وهكذا يكتشف المسؤول أين يتأخر الاتصال أو ينقطع، ويستخدم المهاجم الأداة نفسها لرسم شبكة الضحية.');done()}}}
+
+N1.stages[0].b.unshift(JOURNEY(
+ [['ict','عرّفتِ الإنترنت والإنترانت والإكسترانت نظريًا: هنا تبنينها فعليًا.'],['os1','ضبطتِ عناوين IPv4 وDHCP وDNS على ويندوز سيرفر، وهنا تفهمين ما خلفها.'],['os2','أوامر ip وping في لينكس أدوات تشخيص الشبكة.'],['cyb','أمن Wi-Fi والراوتر المنزلي: الآن تفهمين كيف تعمل هذه الشبكات.']],
+ 'تتعلمين الشبكات من الكابل إلى الموجّه: الطوبولوجيا والأجهزة، ونموذجي OSI وTCP/IP، وعنونة IP وتقسيمها، والشبكات المحلية والواسعة، وضبط الموجّهات وتأمينها بسطر أوامر Cisco.',
+ [['py','بايثون يمكنها كتابة أدوات شبكة صغيرة مثل فحص الاتصال آليًا.']],
+ [['web','بروتوكول HTTP وDNS أساس كل موقع ستبنينه.'],['nsec','قوائم ACL والجدران النارية وأمن المنافذ مبنية على ما تتعلمينه هنا.'],['ansec','نفق IPsec VPN بين موجّهين.'],['hack','المسح بـ nmap وتحليل الحزم.'],['dfor','تحليل حركة الشبكة دليل جنائي.']]));
+N1.stages[0].b.splice(2,0,FIG(SCN([['laptop',60,100,'جهازك'],['router',180,100,'راوتر البيت'],['building',300,100,'مزوّد الخدمة'],['globe',420,100,'الإنترنت'],['server',540,100,'الخادم']],[[0,1,'Wi-Fi'],[1,2,'ألياف'],[2,3],[3,4]]),'كل صفحة تفتحينها رحلة عبر شبكات كثيرة يملكها أطراف مختلفة: لهذا الإنترنت «شبكة الشبكات».'));
+N1.stages.splice(1,0,{n:'رحلة الاسم والحزمة',g:'تتابعين بحث DNS ورحلة الحزمة عبر الموجّهات.',b:[['دليل هاتف الإنترنت',simDNS,'w'],['tracert خطوة بخطوة',simTrace,'w'],BACK('ضبطتِ خادم DNS واستعلمتِ عنه بـ nslookup في نظم التشغيل 1.',C.os1),NEXT('المهاجم يجمع سجلات DNS في مرحلة الاستطلاع: الاختراق الأخلاقي.',C.hack)]});
+N3.stages.splice(1,0,{n:'المنافذ والطبقات',g:'تربطين الخدمات بمنافذها وتشخصين الأعطال حسب الطبقة.',b:[
+ ['أرقام المنافذ',MATCH('طابقي الخدمة بمنفذها:',[['HTTP','80'],['HTTPS','443'],['SSH','22'],['Telnet','23'],['DNS','53'],['RDP (سطح المكتب البعيد)','3389']])],
+ ['أي طبقة معطلة؟',SORT('حددي طبقة العطل:',[['l1','1 المادية'],['l2','2 ربط البيانات'],['l3','3 الشبكة'],['l7','7 التطبيق']],[['الكابل مقطوع وضوء المنفذ مطفأ','l1'],['تعارض عنوانين IP في الشبكة','l3'],['المتصفح يعمل لكن موقع واحد يعطي خطأ 500','l7'],['السويتش لا يتعلم عنوان MAC لجهاز','l2'],['لا يوجد مسار للشبكة البعيدة في الموجّه','l3'],['بطاقة الشبكة معطوبة','l1']])],
+ ['حالة: الإنترنت لا يعمل في المعمل',CASE({story:'اتصلت مشرفة المعمل: «الإنترنت لا يعمل على جهاز رقم 7 فقط، بينما الأجهزة الأخرى تعمل».',steps:[['من أين تبدئين التشخيص؟',['من الطبقة الأولى: الكابل وضوء بطاقة الشبكة','إعادة تثبيت ويندوز'],0,'التشخيص من الأسفل للأعلى يوفر الوقت.'],['الكابل سليم. ipconfig يُظهر العنوان 169.254.10.5. ماذا يعني؟',['الجهاز لم يحصل على عنوان من DHCP فأعطى نفسه عنوانًا تلقائيًا','الإنترنت سريع'],0,'عنوان 169.254.x.x يعني فشل DHCP.'],['وجدتِ أن المنفذ في السويتش مضبوط على VLAN خاطئ. الحل؟',['تصحيح VLAN المنفذ ثم ipconfig /renew','شراء جهاز جديد'],0,'بعد تصحيح VLAN يصل طلب DHCP للخادم الصحيح.']],fin:'التشخيص المنهجي: ابدئي من الأسفل، واعرفي معنى كل عرض (مثل 169.254)، واختبري بعد كل تغيير.'}),'w'],
+ NEXT('المنافذ المفتوحة هي ما يبحث عنه المسح في الاختراق الأخلاقي، وما تغلقه قوائم ACL في أمن الشبكات.',C.hack)]});
+N4.stages.splice(1,0,{n:'الثنائي بيدك',g:'تحولين الأرقام إلى ثنائي بتشغيل البتات.',b:[['ثُمانية من 8 بتات',simBits,'w'],BACK('التحويل بين العشري والثنائي تعلمتِه في الخوارزميات والمنطق.',C.alg)]});
+N4.stages.push({n:'صممي شبكة الأكاديمية',g:'تختارين حجم الشبكة المناسب لكل قسم.',b:[
+ FIG(SCN([['router',300,60,'الموجّه'],['sw',100,170,'الإدارة'],['sw',300,170,'المعامل'],['sw',500,170,'الضيوف']],[[0,1,'/28'],[0,2,'/25'],[0,3,'/26']]),'تقسيم الشبكة لكل قسم يحدّ من انتشار أي اختراق، ويسمح بقواعد أمان مختلفة لكل جزء.'),
+ ['الحجم المناسب',MCQS([['قسم الإدارة فيه 12 جهازًا. أصغر شبكة مناسبة:',['/28 (14 جهازًا)','/24 (254 جهازًا)','/30 (جهازان)'],0,'2⁴ − 2 = 14 تكفي 12 مع هدر قليل.'],['المعامل فيها 100 جهاز:',['/25 (126 جهازًا)','/26 (62 جهازًا)'],0,'62 لا تكفي، و126 تكفي.'],['شبكة الضيوف 50 جهازًا وتُعزل عن الداخل:',['/26 (62 جهازًا) في VLAN مستقلة','داخل شبكة الإدارة'],0,'العزل يحمي الأجهزة الداخلية من أجهزة الزوار.'],['وصلة بين موجّهين:',['/30 (جهازان)','/24'],0,'لا حاجة لأكثر من عنوانين.']])],
+ NEXT('ستعزلين هذه الشبكات بقوائم التحكم في الوصول ACL في مقدمة أمن الشبكات.',C.nsec)]});
+N5.stages.push({n:'السرعة والحجم',g:'تحسبين زمن نقل الملفات عبر اتصالات مختلفة.',b:[['ميجابت أم ميجابايت؟',simSpeed,'w'],SIDE('تحويل الوحدات (بت ← بايت) يمكن أتمتته ببرنامج بايثون صغير في الربع نفسه.',C.py),NEXT('خطوط WAN بين الفروع تُؤمَّن بأنفاق VPN في أمن شبكات الحاسب المتقدم.',C.ansec)]});
+N6.stages.splice(2,0,{n:'دققي إعدادات الموجّه',g:'تكتشفين الإعدادات غير الآمنة في running-config.',b:[['show running-config',SPOT({ltr:1,intro:'هذه إعدادات موجّه فرع وجدتِها أثناء مراجعة. انقري على كل سطر غير آمن:',parts:[['hostname BRANCH-R1\n',0],['enable password cisco\n',1,'كلمة مرور ضعيفة وغير مشفّرة: استخدمي enable secret بكلمة قوية.'],['no service password-encryption\n',1,'كلمات المرور تظهر نصًا واضحًا لأي من يرى الإعدادات.'],['interface GigabitEthernet0/0\n ip address 192.168.10.1 255.255.255.0\n',0],['line con 0\n',0],[' no login\n',1,'الكونسول بلا كلمة مرور: أي شخص يصل للجهاز يتحكم به.'],['line vty 0 4\n password 1234\n login\n',1,'كلمة مرور ضعيفة للدخول البعيد.'],[' transport input telnet\n',1,'Telnet غير مشفّر: استخدمي SSH.'],['banner motd #Authorized access only#\n',0,'جيد.'],['end',0]],fin:'اكتشفتِ الأسطر الخمسة غير الآمنة. قارنيها بما ضبطتِه في «تأمين الموجّه»: enable secret، وservice password-encryption، وكلمات مرور قوية، وSSH فقط.'}),'w']]});
+N6.stages[N6.stages.length-1].b.push(NEXT('ستضيفين login block-for وAAA وقوائم ACL للموجّه نفسه في مقدمة أمن الشبكات.',C.nsec));
+
+/* ===== shared lab engine: shell, routing, progress ===== */
+const TRAINER='أ. ندى الشريف';
+let store={name:'',done:{}};
+try{const s=JSON.parse(localStorage.getItem(LAB.key)||'null');if(s)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(LAB.key,JSON.stringify(store))}catch(e){}};
+let teacher=false,cur=null,stage=0;
+const norm=b=>Array.isArray(b)?{t:b[0],fn:b[1],wide:b[2]==='w'}:b;
+const MS=LAB.missions;
+const doneOf=id=>store.done[id]||[];
+const QN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'];
+
+function shell(){
+ document.title=LAB.title;
+ $('#series').innerHTML=`<span><b>دبلوم الأمن السيبراني</b> · مختبرات افتراضية متصلة</span><span>${LAB.quarter} · <b>إعداد المدربة: ${TRAINER}</b></span>`;
+ $('#ht').textContent=LAB.title;$('#hp').innerHTML=LAB.heroP;
+ $('#hchips').innerHTML=LAB.chips.map(c=>`<span>${c}</span>`).join('');
+ $('#heroart').innerHTML=LAB.heroArt;
+ $('#by').innerHTML=`مختبر مقرر «${LAB.course}» · ${LAB.quarter} من ثمانية أرباع · تصميم وإعداد المدربة <b>${TRAINER}</b>`;
+ $('#certh').textContent=LAB.certTitle;$('#certt').innerHTML=LAB.certText;$('#trainer').textContent=TRAINER;
+ $('#footnote').textContent=LAB.footNote;
+ /* link map from missions */
+ const L={back:[],side:[],next:[]};MS.forEach((m,mi)=>m.stages.forEach(s=>s.b.map(norm).forEach(b=>{if(b.link)L[b.link.kind].push({...b.link,m:m.title,mi})})));
+ const col=(k,h,empty)=>`<div class="card mapcol"><h3>${ICO[k]} ${h}</h3><ul>${L[k].length?L[k].map(x=>`<li>${x.text.replace(/<[^>]+>/g,'').slice(0,150)}${x.text.length>150?'…':''}<small>${x.src} ← من مهمة «${esc(x.m)}»</small></li>`).join(''):`<li>${empty}</li>`}</ul></div>`;
+ $('#map').innerHTML=col('back','تذكّري: مما سبق',LAB.noBack||'هذه بداية الرحلة؛ لا مقررات قبلها. كل ما سيأتي يُبنى على ما هنا.')+col('side','في الربع نفسه','—')+col('next','نلتقي به لاحقًا','—');
+}
+function homeRender(){
+ $('#mlist').innerHTML=MS.map((m,i)=>{const n=doneOf(m.id).length,tot=m.stages.length;return `<button class="ms" data-k="${m.id}" style="--pc:${m.color}"><span class="num">المهمة ${i+1}</span>${n>=tot?'<span class="ok">✓ مكتملة</span>':''}${m.art}<div class="tx"><h3>${m.title}</h3><p>${m.sub}</p><div class="bar"><i style="width:${n/tot*100}%"></i></div><p style="margin-top:6px;font-size:13px">${n?`${n} من ${tot} مراحل`:'ابدئي من هنا'}</p></div></button>`}).join('');
+ $$('.ms').forEach(b=>b.onclick=()=>openMission(b.dataset.k));
+ const all=MS.every(m=>doneOf(m.id).length>=m.stages.length);
+ $('#cert').classList.toggle('show',all);$('#certname').textContent=store.name||'المتدربة';
+ $('#certb').innerHTML=MS.map(m=>`<span class="tag" style="background:${m.color};color:#fff;padding:6px 14px">${m.title}</span>`).join('');
+ const d=new Date();$('#certdate').textContent=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+ $('#nm').value=store.name||'';
+ const tot=MS.reduce((a,m)=>a+m.stages.length,0),got=MS.reduce((a,m)=>a+Math.min(doneOf(m.id).length,m.stages.length),0);
+ $('#overall').innerHTML=`<span class="pill">تقدّمك: ${got} من ${tot} مرحلة</span>`;
+}
+function setPC(c,s){const m=$('#mission');m.style.setProperty('--pc',c);m.style.setProperty('--pcs',s)}
+function openMission(k){const m=MS.find(x=>x.id===k);if(!m)return;cur=m;setPC(m.color,m.soft);$('#mt').textContent=m.title;$('#msub').textContent=m.sub;
+ $('#home').style.display='none';$('#home-top').style.display='none';$('#mission').style.display='block';
+ stage=Math.min(doneOf(k).length,m.stages.length-1);if(location.hash.slice(1)!==k)location.hash=k;go(stage)}
+const maxOpen=()=>teacher?cur.stages.length-1:Math.min(doneOf(cur.id).length,cur.stages.length-1);
+function drawSteps(){const d=doneOf(cur.id);$('#steps').innerHTML=cur.stages.map((s,i)=>`<button class="${i===stage?'on':''} ${d.includes(i)?'ok':''}" ${i>maxOpen()?'disabled':''} data-i="${i}"><b>${d.includes(i)?'✓':i+1}</b>${s.n}</button>`).join('');
+ $$('#steps button').forEach(b=>b.onclick=()=>go(+b.dataset.i));const on=$('#steps .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
+function complete(i){const d=store.done[cur.id]=store.done[cur.id]||[];if(!d.includes(i)){d.push(i);save();confetti();toast(i<cur.stages.length-1?'أحسنتِ! فُتحت المرحلة التالية':'ما شاء الله! أنجزتِ المهمة كاملة')}drawSteps();const n=$('#nextb');if(n)n.disabled=false}
+function clean(){CLEAN.forEach(f=>{try{f()}catch(e){}});CLEAN=[]}
+function go(i){clean();stage=i;drawSteps();const s=cur.stages[i],last=i===cur.stages.length-1;
+ $('#stage').innerHTML=`<h2>${i+1}. ${s.n}</h2><div class="goal"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><div><b>هدف المرحلة:</b> ${s.g}</div></div><p class="sprog" id="sp"></p><div class="blocks" id="bk"></div>
+ <div class="nav"><button id="prevb" ${i===0?'disabled':''}>→ السابقة</button>${!last?`<button class="btn" id="nextb" ${doneOf(cur.id).includes(i)||teacher?'':'disabled'}>التالية ←</button>`:`<button class="btn" id="homeb">العودة إلى المهمات</button>`}</div>`;
+ $('#prevb').onclick=()=>go(i-1);if($('#nextb'))$('#nextb').onclick=()=>go(i+1);if($('#homeb'))$('#homeb').onclick=goHome;
+ const bs=s.b.map(norm),got=new Set(),need=bs.filter(b=>!b.plain).length||0;
+ const upd=()=>{const n=[...got].filter(j=>!bs[j].plain).length;$('#sp').textContent=need?(n>=need?'اكتملت أنشطة المرحلة ✓':`أنجزتِ ${n} من ${need} أنشطة`):'';if(n>=need)complete(i)};
+ bs.forEach((b,j)=>{const c=document.createElement('div');c.className=(b.plain?'':'card blk')+(b.wide?' w':'');
+  c.innerHTML=b.plain?'<div class="bb"></div>':`<h3>${b.t}<span class="tick">✓ تم</span></h3><div class="bb"></div>`;$('#bk').appendChild(c);
+  try{b.fn(c.querySelector('.bb'),()=>{if(got.has(j))return;got.add(j);if(!b.plain)c.classList.add('done');upd()})}catch(e){console.error(e);c.querySelector('.bb').textContent='تعذّر تحميل هذا النشاط.';got.add(j)}});
+ upd();window.scrollTo({top:0,behavior:'smooth'})}
+function goHome(){clean();cur=null;$('#mission').style.display='none';$('#home').style.display='';$('#home-top').style.display='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}homeRender();window.scrollTo(0,0)}
+$('#back').onclick=goHome;
+shell();homeRender();
+$('#go').onclick=()=>{store.name=$('#nm').value.trim();save();homeRender();toast(store.name?`أهلًا ${store.name}! اختاري مهمتك الأولى`:'اختاري مهمتك الأولى');$('#home').scrollIntoView({behavior:'smooth'})};
+$('#nm').onchange=()=>{store.name=$('#nm').value.trim();save();$('#certname').textContent=store.name||'المتدربة'};
+$('#tmode').onchange=e=>{teacher=e.target.checked;if(cur)drawSteps()};
+const route=()=>{const h=location.hash.slice(1);if(MS.find(m=>m.id===h))openMission(h)};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h&&cur)goHome();else if(!cur||h!==cur.id)route()});
+route();
+
+}
+</script>
+<script src="track-config.js"></script><script src="track.js"></script>
+</body>
+</html>

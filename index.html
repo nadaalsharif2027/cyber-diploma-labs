@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبرات دبلوم الأمن السيبراني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Emoji:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fb,#0c1520);--ink:light-dark(#152233,#e8eff8);--soft:light-dark(#5a6c83,#a3b4c8);--card:light-dark(#fff,#162333);--line:light-dark(#dde6f2,#2a3d54)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 IBM Plex Sans Arabic,Noto Emoji,"Segoe UI",Tahoma,sans-serif}
+h1,h2,h3{font-family:"Noto Kufi Arabic",Noto Emoji,IBM Plex Sans Arabic,Noto Emoji,sans-serif;line-height:1.2;margin:0}
+a{color:inherit}
+.strip{background:#050c15;color:#fff;font-size:14px;padding:6px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+header{color:#fff;background:linear-gradient(160deg,#091626,#153052 55%,#1b3f6c);padding:clamp(26px,5vw,56px) max(5vw,16px) clamp(30px,5vw,60px);position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1}
+header h1{font-size:clamp(30px,5.5vw,52px);margin-bottom:10px}
+header p{max-width:62ch;margin:0;color:#eaf1f9;font-size:18px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;font-size:15px}
+.deco{position:absolute;inset-inline-start:-40px;bottom:-60px;font-size:220px;opacity:.08;line-height:1}
+.wrap{max-width:1100px;margin:auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+nav a:hover,nav a.on{border-color:var(--q);color:var(--q)}
+main{padding:20px max(5vw,16px) 40px}
+.how{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin:6px 0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;font-size:15.5px}
+.how div{display:flex;gap:10px;align-items:flex-start}.how b.i{font-size:22px;line-height:1.2}
+.q{position:relative;padding-inline-start:58px;padding-bottom:26px;scroll-margin-top:70px}
+.q::before{content:"";position:absolute;inset-inline-start:21px;top:46px;bottom:0;width:4px;border-radius:4px;background:linear-gradient(var(--q),color-mix(in srgb,var(--q) 20%,transparent))}
+.q:last-child::before{display:none}
+.qn{position:absolute;inset-inline-start:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--q);color:#fff;display:grid;place-items:center;font:800 21px "Noto Kufi Arabic",Noto Emoji,IBM Plex Sans Arabic,Noto Emoji,sans-serif;box-shadow:0 4px 12px color-mix(in srgb,var(--q) 40%,transparent)}
+.qh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:4px 0 12px}
+.qh h2{font-size:clamp(22px,3vw,28px)}.qh small{color:var(--soft);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.c{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s;position:relative;overflow:hidden}
+.c.soon{opacity:.72;cursor:default}.c.soon:hover{transform:none;border-color:var(--line);box-shadow:none}.c.soon .go{background:var(--line);color:var(--soft)}.c:hover{transform:translateY(-3px);border-color:var(--q);box-shadow:0 10px 26px color-mix(in srgb,var(--q) 18%,transparent)}
+.c:focus-visible{outline:3px solid var(--q);outline-offset:3px}
+.c .top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.c .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--q) 14%,var(--card))}
+.c h3{font-size:20px}
+.c p{margin:0 0 10px;color:var(--soft);font-size:15.5px;flex:1}
+.c .go{align-self:flex-start;background:var(--q);color:#fff;border-radius:12px;padding:6px 16px;font-weight:700;font-size:15px}
+.c .tag{position:absolute;top:12px;inset-inline-end:12px;font-size:12px;font-weight:700;color:var(--q);background:color-mix(in srgb,var(--q) 12%,var(--card));border-radius:999px;padding:1px 10px}
+.end{text-align:center;background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:18px;margin-top:6px}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:0 16px 30px}
+@media (max-width:520px){.q{padding-inline-start:48px}.qn{width:38px;height:38px;font-size:18px}.q::before{inset-inline-start:17px;top:40px}}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center}
+.art{width:100%;max-width:440px;justify-self:center;filter:drop-shadow(0 12px 30px rgba(0,0,0,.25))}
+.art .nd{animation:pulse 3s ease-in-out infinite}
+.art .tr{stroke-dasharray:6 10;animation:flow 2.4s linear infinite}
+.art .orb{transform-origin:220px 160px;animation:spin 40s linear infinite}
+.art .orb text{animation:spinr 40s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinr{to{transform:rotate(-360deg)}}
+@media (max-width:760px){header .wrap{grid-template-columns:1fr}.art{max-width:300px;order:-1;margin-bottom:-6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.stats a.tlink{background:#fff;color:#091626;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:800;text-decoration:none}.stats a.tlink:focus-visible{outline:3px solid #6e9fdb;outline-offset:2px}
+body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spacing:0}.hero .fig{background:none;border:0;padding:0;border-radius:0}#heroart text:not([fill]){fill:#fff}.fig svg text:not([fill]){fill:var(--ink)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}</style>
+</head>
+<body>
+<div class="strip"><span><b>دبلوم الأمن السيبراني</b> · مختبرات افتراضية متصلة</span><span><b>إعداد المدربة: أ. ندى الشريف</b></span></div>
+<header><div class="wrap">
+ <div>
+ <h1>مختبرات دبلوم الأمن السيبراني</h1>
+ <p>رحلتك كاملة في مكان واحد: ثمانية أرباع، ولكل مقرر مختبر تفاعلي تتدربين فيه بالتجربة: أوامر حقيقية، وشبكات تبنينها، وهجمات تتعلمين صدّها، بأمثلة من حياتك وشهادة إتمام.</p>
+ <div class="stats"><span>8 أرباع</span><span>20 مختبرًا</span><span>تعمل على الجوال والحاسوب</span><a class="tlink" href="trainer.html">👩‍🏫 لوحة المدربة</a></div>
+ </div>
+ <svg class="art" id="art" viewBox="0 0 440 320" role="img" aria-label="رسم لدرع حماية وقفل في وسط شبكة حاسوبية متصلة"></svg>
+</div></header>
+<nav aria-label="الأرباع"><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap">
+ <div class="how">
+  <div><b class="i">👆</b><span>اختاري الربع، ثم اضغطي على المقرر لفتح مختبره.</span></div>
+  <div><b class="i">🔗</b><span>المختبرات مترابطة: ستجدين داخلها «تذكّري» لما درستِه قبل، و«في الربع نفسه» للمقرر المرافق.</span></div>
+  <div><b class="i">📡</b><span>في اللقاء مع المدربة: اضغطي «انضمي لجلسة المدربة» أسفل الصفحة واكتبي اسمك والرمز.</span></div>
+  <div><b class="i">🏅</b><span>اكتبي اسمك في بداية كل مختبر ليظهر في شهادة الإتمام.</span></div>
+ </div>
+ <div id="path"></div>
+ <div class="end"><h3>🎓 نهاية الرحلة</h3><p style="margin:6px 0 0;color:var(--soft)">بعد الربع الثامن تكونين قد تدرجتِ من أول أمر في الحاسوب حتى اختبار الاختراق الأخلاقي والأدلة الجنائية الرقمية.</p></div>
+</div></main>
+<footer>المحتوى مبني على خطة دبلوم الأمن السيبراني وملازم مقرراته · إعداد المدربة أ. ندى الشريف</footer>
+<script>
+const U='';
+const Q=[["الربع الأول", "البداية: الحاسوب والتفكير المنطقي", "#3072c2", [["💻", "مقدمة تطبيقات الحاسب", "مكونات الحاسوب، الشبكات، الفيروسات، وبرامج Office.", "Computer-Applications-Lab.html"], ["🧩", "الخوارزميات والمنطق", "العبارات المنطقية وجداول الحقائق، والخوارزميات والمخططات الانسيابية (Visio).", "Algorithms-Logic-Lab.html"]]], ["الربع الثاني", "أدوات العمل وأول خطوة في التشفير", "#24548e", [["📊", "تطبيقات الحاسب المتقدمة", "Excel ومعادلاته والمراجع، وAccess وقواعد البيانات والاستعلامات.", "Advanced-Applications-Lab.html"], ["📡", "تكنولوجيا المعلومات والاتصالات", "كيف تنتقل المعلومات: الأجهزة والشبكات والاتصالات من حولك.", "ICT-Lab.html"], ["🔐", "أساسيات التشفير", "Caesar وإخفاء رسالة في صورة، وAES وRSA حقيقي، وSHA-256 والتوقيع الرقمي والشهادات.", "Cryptography-Basics-Lab.html"]]], ["الربع الثالث", "داخل نظام التشغيل", "#5a92d6", [["🖥", "نظم التشغيل 1", "Windows Server 2012 R2 والدليل النشط وPowerShell، وDHCP وDNS وIPv6، وHyper-V ومدخل C++، وتشفير مجلد بـ cmd.", "Operating-Systems-1-Lab.html"]]], ["الربع الرابع", "أساسيات الحماية", "#3173c3", [["☁", "أمن إنترنت الأشياء والحوسبة السحابية", "الأجهزة الذكية والسحابة: أين الثغرات وكيف نحميها.", "IoT-Cloud-Security-Lab.html"], ["🐧", "نظم التشغيل 2", "Linux وأوامر Terminal، والمستخدمون والصلاحيات.", "Operating-Systems-2-Linux-Lab.html"], ["🛡", "أساسيات الأمن السيبراني", "السرية والسلامة والتوافر، والتهديدات، وكلمات المرور، والهندسة الاجتماعية.", "Cybersecurity-Basics-Lab.html"]]], ["الربع الخامس", "الشبكات والبرمجة", "#2c67af", [["🌐", "الإنترنت وشبكات الحاسب", "نموذج OSI وعناوين IP، وتوصيل أسلاك Straight وCrossover.", "Computer-Networks-Lab.html"], ["🐍", "أساسيات البرمجة بلغة بايثون", "المتغيرات والشروط والدوال والقوائم والملفات، بكود يعمل داخل المتصفح.", "Python-Basics-Lab.html"]]], ["الربع السادس", "الويب وأمن الشبكات", "#3b7dce", [["🧱", "مبادئ برمجة صفحات الإنترنت", "HTML وCSS وأساسيات الصفحة، بمحرر حي داخل المتصفح.", "Web-Programming-Lab.html"], ["🔥", "مقدمة في أمن الشبكات", "الجدار الناري وقوائم التحكم، والشبكات الافتراضية، كما في Packet Tracer.", "Network-Security-Lab.html"], ["🚨", "الجريمة الإلكترونية ومخاطرها", "أنواع الجرائم الإلكترونية، وكيف نكتشفها ونبلّغ عنها، والأنظمة السعودية.", "Cybercrime-Lab.html"]]], ["الربع السابع", "الحماية المتقدمة والذكاء الاصطناعي", "#3d7ac4", [["🧭", "أمن شبكات الحاسب المتقدم", "VPN والتوجيه الآمن ومراقبة الشبكة، كما في Packet Tracer.", "Advanced-Network-Security-Lab.html"], ["🤖", "تكنولوجيا الذكاء الاصطناعي", "كيف تتعلم الآلة، وكيف يخدم الذكاء الاصطناعي الأمن السيبراني.", "AI-Technology-Lab.html"], ["🏛", "أمن الحكومة الإلكترونية", "الخدمات الحكومية الرقمية، والهوية الرقمية، وحماية بيانات المواطنين.", "E-Government-Security-Lab.html"]]], ["الربع الثامن", "نفكر مثل المهاجم لنحمي", "#1d4473", [["🕵", "الاختراق الأخلاقي وأساليب الحماية", "مراحل اختبار الاختراق، وأدوات Linux، وسد الثغرات.", "Ethical-Hacking-Lab.html"], ["🔍", "مقدمة في الأدلة الجنائية الرقمية", "جمع الأدلة الرقمية وحفظها وتحليلها دون إفسادها.", "Digital-Forensics-Lab.html"], ["🧪", "موضوعات مختارة في الأمن السيبراني", "حقن SQL وحماية قواعد البيانات، وموضوعات حديثة.", "Selected-Topics-Lab.html"]]]];
+const ord=['1','2','3','4','5','6','7','8'];
+document.getElementById('nav').innerHTML=Q.map((q,i)=>`<a href="#q${i+1}" style="--q:${q[2]}">${q[0]}</a>`).join('');
+document.getElementById('path').innerHTML=Q.map(([t,s,col,cs],i)=>`<section class="q" id="q${i+1}" style="--q:${col}"><div class="qn">${ord[i]}</div>
+ <div class="qh"><h2>${t}</h2><small>${s}</small></div>
+ <div class="cards">${cs.map(([ic,n,d,u])=>(u?`<a class="c" href="${U+u}"><span class="tag">مختبر</span><div class="top"><span class="ic">${ic}</span><h3>${n}</h3></div><p>${d}</p><span class="go">افتحي المختبر ←</span></a>`:`<div class="c soon" aria-disabled="true"><span class="tag">قريبًا</span><div class="top"><span class="ic">${ic}</span><h3>${n}</h3></div><p>${d}</p><span class="go">قيد الإعداد</span></div>`)).join('')}</div></section>`).join('');
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.q').forEach(s=>io.observe(s));
+
+(function(){const A=document.getElementById('art');let r=11;const R=()=>(r=(r*9301+49297)%233280)/233280;
+ const P=[];let t=0;while(P.length<34&&t<4000){t++;const x=30+R()*380,y=24+R()*272;if(Math.hypot((x-220)/150,(y-162)/130)>1&&P.every(p=>Math.hypot(p[0]-x,p[1]-y)>42))P.push([x,y])}
+ const E=[];P.forEach((p,i)=>P.forEach((q,j)=>{if(j>i&&Math.hypot(p[0]-q[0],p[1]-q[1])<84)E.push([p,q])}));
+ const sh='M220 34 L318 72 C318 168 290 236 220 286 C150 236 122 168 122 72 Z';
+ const bits=Array.from({length:7},(_,i)=>Array.from({length:16},()=>R()>.5?1:0).join(''));
+ const icons=['🔐','🌐','🐧','🖥','🕵','🔥'];
+ A.innerHTML=`<defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#6e9fdb" stop-opacity=".42"/><stop offset="1" stop-color="#6e9fdb" stop-opacity="0"/></radialGradient>
+ <linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e9fdb"/><stop offset="1" stop-color="#6a9cda"/></linearGradient></defs>
+ <circle cx="220" cy="160" r="165" fill="url(#glow)"/>
+ ${E.map(([p,q])=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#b9d0eb" stroke-width="1.2" opacity=".45"/>`).join('')}
+ ${P.map((p,i)=>`<circle class="nd" cx="${p[0]}" cy="${p[1]}" r="${i%4===0?5:3.5}" fill="${i%3===0?'#6297d8':'#6e9fdb'}" style="animation-delay:${(i%7)*.4}s"/>`).join('')}
+ <g class="orb">${icons.map((ic,i)=>{const a=i/icons.length*Math.PI*2+.5,x=220+196*Math.cos(a),y=160+140*Math.sin(a);return `<circle cx="${x}" cy="${y}" r="19" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.45)"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19">${ic}</text>`}).join('')}</g>
+ <path d="${sh}" fill="rgba(9,22,38,.72)" stroke="url(#br)" stroke-width="5" stroke-linejoin="round"/>
+ <clipPath id="shc"><path d="${sh}"/></clipPath>
+ <g font-family="monospace" font-size="12" fill="#6e9fdb" opacity=".35" clip-path="url(#shc)">${bits.map((b,i)=>`<text x="220" y="${74+i*30}" text-anchor="middle" letter-spacing="4">${b}</text>`).join('')}</g>
+ <rect x="186" y="150" width="68" height="56" rx="10" fill="#6297d8"/>
+ <path d="M198 150 v-16 a22 22 0 0 1 44 0 v16" fill="none" stroke="#6297d8" stroke-width="9" stroke-linecap="round"/>
+ <circle cx="220" cy="172" r="8" fill="#091626"/><rect x="216" y="176" width="8" height="16" rx="3" fill="#091626"/>
+ <g fill="#fff">${[[50,40],[396,52],[404,286],[34,276],[300,20]].map(([x,y],i)=>`<path class="nd" style="animation-delay:${i*.6}s" d="M${x} ${y-8}L${x+2.2} ${y-2.2}L${x+8} ${y}L${x+2.2} ${y+2.2}L${x} ${y+8}L${x-2.2} ${y+2.2}L${x-8} ${y}L${x-2.2} ${y-2.2}Z"/>`).join('')}</g>`})();
+</script>
+<script src="track-config.js"></script><script src="track.js"></script>
+</body>
+</html>
