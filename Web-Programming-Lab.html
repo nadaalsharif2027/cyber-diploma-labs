@@ -166,6 +166,8 @@ td.n,th.n{font-family:"JetBrains Mono";direction:ltr;text-align:center}
 code[dir=ltr],span[dir=ltr],b[dir=ltr]{unicode-bidi:isolate;display:inline-block}
 .hubfab{position:fixed;bottom:16px;inset-inline-end:16px;z-index:70;display:inline-flex;align-items:center;gap:6px;background:#142f50;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.35)}.hubfab:hover{transform:translateY(-2px)}.hubfab:focus-visible{outline:3px solid #6297d8;outline-offset:2px}@media print{.hubfab{display:none}}body{padding-bottom:72px}
 
+.qrv{margin-top:16px;text-align:start}.qrv summary{cursor:pointer;font-weight:800;color:var(--pc,var(--main));padding:8px 0}.qri{border:1px solid var(--line);border-inline-start:5px solid var(--good);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--card)}.qri.no{border-inline-start-color:var(--bad)}.qri p{margin:4px 0;font-size:15.5px;line-height:1.75}.qri .qrq{font-weight:700}.qrw{color:var(--bad)}
+
 body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spacing:0}.hero .fig{background:none;border:0;padding:0;border-radius:0}#heroart text:not([fill]){fill:#fff}.fig svg text:not([fill]){fill:var(--ink)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}</style>
 </head>
 <body>
@@ -264,20 +266,24 @@ const HOW=(...a)=>`<div class="hh" style="font-weight:700;margin-top:8px">ماذ
 const T=html=>(el,done)=>{el.innerHTML=html;done()};
 
 /* multiple choice */
-const MCQ=(q,opts,ans,why,bad)=>(el,done)=>{const ord=shuffle(opts.map((o,i)=>i));
+/* explanations table (per lab): EXPL[normalized question] = {w: why the right answer is right, b: {normalized option: why it is wrong}} */
+const XN=s=>String(s).replace(/<[^>]*>/g,'').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ').trim();
+const XP=q=>{try{return (window.EXPL||{})[XN(q)]||null}catch(e){return null}};
+const XB=(X,o)=>X&&X.b&&X.b[XN(o)]||'';
+const MCQ=(q,opts,ans,why,bad)=>(el,done)=>{const ord=shuffle(opts.map((o,i)=>i)),X=XP(q);
  const w=document.createElement('div');el.appendChild(w);
  w.innerHTML=`<p style="font-weight:700;margin:0">${q}</p><div class="opts ${opts.some(o=>o.length>28)?'col':''}">${ord.map(i=>`<button data-i="${i}">${opts[i]}</button>`).join('')}</div><div class="msg"></div>`;
  const m=w.querySelector('.msg');$$('.opts button',w).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
-  if(i===ans){b.classList.add('good');$$('button',b.parentNode).forEach(x=>x.disabled=true);say(m,'g','صحيح! '+(why||''));done()}else{shake(b);say(m,'b',(bad&&bad[i])||'ليست هذه، فكّري مرة أخرى.')}})};
+  if(i===ans){b.classList.add('good');$$('button',b.parentNode).forEach(x=>x.disabled=true);say(m,'g','صحيح! '+(why||(X&&X.w)||''));done()}else{shake(b);const e=(bad&&bad[i])||XB(X,opts[i]);say(m,'b',e?'ليست هذه: '+e:'ليست هذه، فكّري مرة أخرى.')}})};
 /* several MCQs in one card */
-const MCQS=list=>(el,done)=>{let n=0;list.forEach(([q,o,a,w])=>{const d=document.createElement('div');d.style.marginBottom='12px';el.appendChild(d);MCQ(q,o,a,w)(d,()=>{if(++n===list.length)done()})})};
+const MCQS=list=>(el,done)=>{let n=0;list.forEach(([q,o,a,w,bd])=>{const d=document.createElement('div');d.style.marginBottom='12px';el.appendChild(d);MCQ(q,o,a,w,bd)(d,()=>{if(++n===list.length)done()})})};
 
 /* true / false list */
 const TF=items=>(el,done)=>{let left=items.length;
  el.innerHTML=`<p class="prog" style="margin-top:0"></p>`+items.map(([s],i)=>`<div class="pc" style="margin-bottom:10px" data-i="${i}"><p style="color:var(--ink);font-size:16px">${s}</p><div class="cats"><button data-v="1">صح ✓</button><button data-v="0">خطأ ✗</button></div><div class="msg"></div></div>`).join('');
  const p=el.querySelector('.prog'),u=()=>p.textContent=left?`بقي ${left} من ${items.length}`:'أحسنتِ، اكتملت العبارات!';u();
- $$('.pc',el).forEach(c=>{const [s,v,why]=items[+c.dataset.i],m=c.querySelector('.msg');$$('button',c).forEach(b=>b.onclick=()=>{if(c.classList.contains('done'))return;
-  if(+b.dataset.v===(v?1:0)){$$('button',c).forEach(x=>{x.classList.remove('bad');clearTimeout(x._sh)});b.classList.add('good');c.classList.add('done');left--;u();if(why)say(m,'g',why);if(!left)done()}else{shake(b);say(m,'b','راجعي العبارة جيدًا.')}})})};
+ $$('.pc',el).forEach(c=>{const [s,v,why0]=items[+c.dataset.i],X=XP(s),why=why0||(X&&X.w)||'',m=c.querySelector('.msg');$$('button',c).forEach(b=>b.onclick=()=>{if(c.classList.contains('done'))return;
+  if(+b.dataset.v===(v?1:0)){$$('button',c).forEach(x=>{x.classList.remove('bad');clearTimeout(x._sh)});b.classList.add('good');c.classList.add('done');left--;u();if(why)say(m,'g',why);if(!left)done()}else{shake(b);say(m,'b',why?'ليست هذه الإجابة. '+why:'راجعي العبارة جيدًا.')}})})};
 
 /* sort cards into categories */
 const SORT=(intro,cats,items)=>(el,done)=>{let left=items.length;
@@ -310,10 +316,12 @@ const CODE=(lines,o={})=>(el,done)=>{const lang=o.lang||'py';
   if(bad)say(m,'b',`بقي ${bad} فراغ يحتاج مراجعة (الأحمر).`);else{say(m,'g',o.ok||'الكود صحيح!');done()}}};
 
 /* scored quiz */
-const QUIZ=(qs,pass=.6)=>(el,done)=>{let qi=0,sc=0;const box=document.createElement('div');box.className='qz';el.appendChild(box);
- const show=()=>{if(qi>=qs.length){const okk=sc/qs.length>=pass;box.innerHTML=`<p class="big">${sc} / ${qs.length}</p><p>${okk?(sc===qs.length?'علامة كاملة! ما شاء الله.':'أحسنتِ، فهمك متين.'):'راجعي المراحل السابقة ثم أعيدي المحاولة؛ المطلوب '+Math.ceil(pass*qs.length)+' إجابات صحيحة على الأقل.'}</p><button class="rq">أعيدي الاختبار</button>`;box.querySelector('.rq').onclick=()=>{qi=0;sc=0;show()};if(okk)done();return}
+const QUIZ=(qs,pass=.6)=>(el,done)=>{let qi=0,sc=0,ans=[];const box=document.createElement('div');box.className='qz';el.appendChild(box);
+ const review=()=>`<details class="qrv" open><summary>مراجعة الإجابات مع التفسير</summary>${qs.map(([q,o,a,w],k)=>{const X=XP(q),i=ans[k],ok=i===a,why=w||(X&&X.w)||'',bad=ok?'':XB(X,o[i]);
+   return `<div class="qri ${ok?'ok':'no'}"><p class="qrq"><b>${ok?'✓':'✗'} ${k+1}.</b> ${q}</p>${ok?'':`<p>إجابتك: ${o[i]}${bad?` <span class="qrw">— ${bad}</span>`:''}</p>`}<p>الإجابة الصحيحة: <b>${o[a]}</b>${why?` — ${why}`:''}</p></div>`}).join('')}</details>`;
+ const show=()=>{if(qi>=qs.length){const okk=sc/qs.length>=pass;box.innerHTML=`<p class="big">${sc} / ${qs.length}</p><p>${okk?(sc===qs.length?'علامة كاملة! ما شاء الله.':'أحسنتِ، فهمك متين.'):'راجعي المراحل السابقة ثم أعيدي المحاولة؛ المطلوب '+Math.ceil(pass*qs.length)+' إجابات صحيحة على الأقل.'}</p><button class="rq">أعيدي الاختبار</button>`+review();box.querySelector('.rq').onclick=()=>{qi=0;sc=0;ans=[];show()};if(okk)done();return}
   const [q,o,a]=qs[qi],ord=shuffle(o.map((x,i)=>i));box.innerHTML=`<p class="prog">السؤال ${qi+1} من ${qs.length} · النتيجة ${sc}</p><p class="q">${q}</p><div class="opts">${ord.map((i,k)=>`<button data-i="${i}">${AR[k]}. ${o[i]}</button>`).join('')}</div>`;
-  $$('.opts button',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('.opts button',box).forEach(x=>x.disabled=true);if(i===a){b.classList.add('good');sc++}else{b.classList.add('bad');box.querySelector(`[data-i="${a}"]`).classList.add('good')}setTimeout(()=>{qi++;show()},1100)})};show()};
+  $$('.opts button',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ans[qi]=i;$$('.opts button',box).forEach(x=>x.disabled=true);if(i===a){b.classList.add('good');sc++}else{b.classList.add('bad');box.querySelector(`[data-i="${a}"]`).classList.add('good')}setTimeout(()=>{qi++;show()},1100)})};show()};
 
 /* flowchart drawing helper: shape svg for a node type */
 function shape(type,x,y,w,h,txt,cls=''){const t=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" style="direction:rtl;unicode-bidi:plaintext">${esc(txt)}</text>`;
@@ -714,34 +722,8 @@ W3.stages.push({n:'هيكل HTML5 الدلالي',g:'تبنين صفحة بوس�
   ['أضيفي قائمة تنقل <code dir="ltr">&lt;nav&gt;</code> فيها رابطان',d=>qa(d,'nav a').length>=2,'<nav><a href="#t">الجدول</a> | <a href="#n">الملاحظات</a></nav>'],
   ['أضيفي <code dir="ltr">&lt;main&gt;</code> فيه جدول له رأس <code dir="ltr">&lt;th&gt;</code> و3 صفوف بيانات',d=>qa(d,'main table th').length>=2&&qa(d,'main table tr').length>=4,'<main>\n<table border="1">\n<tr><th>الحادثة</th><th>الخطورة</th></tr>\n<tr><td>تصيد</td><td>عالية</td></tr>\n<tr><td>كلمة مرور ضعيفة</td><td>متوسطة</td></tr>\n<tr><td>جهاز غير محدث</td><td>منخفضة</td></tr>\n</table>\n</main>'],
   ['أضيفي <code dir="ltr">&lt;footer&gt;</code> فيه اسم الجهة',d=>{const f=q(d,'footer');return f&&f.textContent.trim().length>3},'<footer>إعداد فريق الأمن السيبراني</footer>']],h:300,fin:'هيكل دلالي ممتاز: الوسوم الدلالية تساعد قارئات الشاشة ومحركات البحث وتجعل الكود أوضح لمن يراجعه أمنيًا.'}),'w']]});
-/* اكتشفي الخطأ ثم صححيه بالاختيار داخل الكود: parts=[[code,0,why]] أو [[before,1,why,{was,after,opts:[[value,ok,feedback]]}]] */
-const SPOTFIX=o=>(el,done)=>{const P=o.parts.map(p=>({src:p[0],bad:p[1],why:p[2],fx:p[3],found:0,fixed:0})),need=P.filter(p=>p.bad).length;let wrong=0,fd=false;
- el.innerHTML=`<style>.sfx{background:#10242b;color:#eef5f7;border-radius:14px;padding:14px;direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:2.5;white-space:pre-wrap;overflow-wrap:anywhere}.sfx .seg{border-radius:6px;padding:3px;border-bottom:2px dotted #6f8b95;cursor:pointer}.sfx .seg:hover{background:#1d3a44}.sfx .seg.ok0{background:#1c3550;border-bottom-color:#8fbdf0;cursor:default}.sfx .seg.hit{background:#4a2327;border-bottom:2px solid #ff9a9f;cursor:default}.sfx .seg.fixed{background:#174231;border-bottom:2px solid #6fdca4;cursor:default}.sfx .seg b{color:#8ff0bd}.sfx select{direction:ltr;font:inherit;font-size:14px;line-height:1.4;color:#fff;background:#2b4a55;border:2px solid #f0b429;border-radius:8px;padding:4px 6px;min-height:36px;max-width:100%;cursor:pointer}.sfx select option{background:#2b4a55;color:#fff}.sfx .seg:focus-visible,.sfx select:focus-visible{outline:3px solid #f0b429;outline-offset:2px}</style>
- <p style="margin-top:0">${o.intro}</p><div class="sfx">${P.map((p,i)=>`<span class="seg" data-i="${i}" role="button" tabindex="0">${esc(p.bad?p.src+p.fx.was+p.fx.after:p.src)}</span>`).join('')}</div>
- <div class="mini cnt" style="margin-top:8px"></div><div class="msg" role="status"></div>`;
- const m=el.querySelector('.msg'),cnt=el.querySelector('.cnt'),segs=$$('.seg',el);
- const upd=()=>cnt.textContent=`اكتشفتِ ${P.filter(p=>p.found).length} من ${need} · صححتِ ${P.filter(p=>p.fixed).length} من ${need} · اختيارات خاطئة: ${wrong}`;
- const lock=s=>{s.removeAttribute('role');s.removeAttribute('tabindex')};
- const choose=(p,s,sel)=>{const c=p.fx.opts[+sel.value];if(!c)return;
-  if(!c[1]){wrong++;upd();say(m,'b','✗ '+c[2]+' اختاري قيمة أخرى.');sel.value='';return}
-  p.fixed=1;s.className='seg fixed';s.innerHTML=esc(p.src)+'<b>'+esc(c[0])+'</b>'+esc(p.fx.after);upd();
-  if(P.every(x=>!x.bad||x.fixed)){if(!fd){fd=true;say(m,'g','✓ '+c[2]+'<br>'+o.fin);done()}}
-  else say(m,'g','✓ '+c[2]+(P.some(x=>x.found&&!x.fixed)?' بقي خطأ اكتشفتِه ولم تصححيه.':' ابحثي عن الخطأ التالي.'))};
- const pick=i=>{const p=P[i],s=segs[i];if(p.found||p.seen)return;
-  if(!p.bad){p.seen=1;wrong++;s.classList.add('ok0');lock(s);upd();say(m,'i','✓ هذا الجزء سليم'+(p.why?': '+p.why:'.')+' ابحثي عن غيره.');return}
-  p.found=1;s.classList.add('hit');lock(s);
-  s.innerHTML=esc(p.src)+`<select aria-label="اختاري القيمة الصحيحة"><option value="">؟</option>${p.fx.opts.map((c,j)=>`<option value="${j}">${esc(c[0])}</option>`).join('')}</select>`+esc(p.fx.after);
-  const sel=s.querySelector('select');sel.onchange=()=>choose(p,s,sel);sel.focus({preventScroll:true});upd();say(m,'i','🚩 '+p.why+' <b>اختاري التصحيح من القائمة داخل السطر.</b>')};
- segs.forEach((s,i)=>{s.onclick=()=>pick(i);s.onkeydown=e=>{if(e.target===s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(i)}}});upd()};
-const FIXFORM=[
- ['<form action="',1,'الإرسال عبر http بلا S: بيانات البطاقة تُرسل نصًا واضحًا.',{was:'http://',after:'shop.example/pay" ',opts:[['ftp://',0,'FTP بروتوكول لنقل الملفات، وهو غير مشفّر أيضًا.'],['https://',1,'HTTPS يشفّر بيانات البطاقة أثناء الإرسال.'],['http://',0,'هذه هي القيمة الأصلية، والبيانات فيها تُرسل بلا تشفير.']]}],
- ['method="',1,'GET يضع رقم البطاقة في الرابط وسجل المتصفح والخادم.',{was:'get',after:'">\n',opts:[['get',0,'هذه هي القيمة الأصلية، ورقم البطاقة معها يظهر في الرابط.'],['put',0,'نماذج HTML لا تدعم put، فيعود المتصفح إلى GET.'],['post',1,'POST يضع البيانات في جسم الطلب لا في الرابط.']]}],
- ['  <input type="text" name="card" autocomplete="',1,'رقم البطاقة يُحفظ في الإكمال التلقائي على أجهزة مشتركة.',{was:'on',after:'">\n',opts:[['off',1,'طلبتِ من المتصفح ألا يحفظ رقم البطاقة.'],['on',0,'هذه هي القيمة الأصلية، والإكمال التلقائي معها يعمل.'],['cc-number',0,'هذه القيمة تطلب من المتصفح أن يقترح رقم البطاقة المحفوظ.']]}],
- ['  <input type="password" name="cvv" maxlength="3" required>\n',0,'الرمز مخفي أثناء الكتابة وطوله محدد.'],
- ['  <input type="hidden" ',1,'السعر في حقل مخفي يمكن تعديله: يجب أن يُحسب في الخادم.',{was:'name="price" value="4500"',after:'>\n',opts:[['name="price" value="4500" readonly',0,'readonly لا يحمي: يمكن حذفه وتعديل السعر من أدوات المتصفح.'],['name="product_id" value="12"',1,'أرسلتِ رقم المنتج فقط، والخادم يجلب سعره من قاعدة البيانات.'],['name="total" value="4500"',0,'تغيّر الاسم فقط، وما زال السعر يُرسل من المتصفح ويمكن تعديله.']]}],
- ['  <button type="submit">ادفعي</button>\n',0],['</form>',0]];
-W4.stages.push({n:'راجعي كود النموذج',g:'تكتشفين الأخطاء الأمنية في كود نموذج دفع وتصححينها.',b:[
- ['كود نموذج الدفع',SPOTFIX({intro:'هذا كود نموذج دفع في متجر، وفيه 4 مشكلات أمنية. <b>انقري</b> على الجزء الذي فيه مشكلة، ثم <b>اختاري التصحيح</b> من القائمة التي تظهر داخل السطر:',parts:FIXFORM,fin:'أحسنتِ! الكود أمامك الآن آمن: إرسال مشفّر بـ https، وطريقة post، وإكمال تلقائي متوقف لحقل البطاقة، وسعر يُحسب في الخادم دائمًا.'}),'w'],
+W4.stages.push({n:'راجعي كود النموذج',g:'تكتشفين الأخطاء الأمنية في كود نموذج دفع.',b:[
+ ['كود نموذج الدفع',SPOT({ltr:1,intro:'هذا كود نموذج دفع في متجر. انقري على كل سطر فيه مشكلة أمنية:',parts:[['<form action="http://shop.example/pay" ',1,'الإرسال عبر http بلا S: بيانات البطاقة تُرسل نصًا واضحًا.'],['method="get">\n',1,'GET يضع رقم البطاقة في الرابط وسجل المتصفح والخادم.'],['  <input type="text" name="card" autocomplete="on">\n',1,'رقم البطاقة يُحفظ في الإكمال التلقائي على أجهزة مشتركة.'],['  <input type="password" name="cvv" maxlength="3" required>\n',0,'مقبول.'],['  <input type="hidden" name="price" value="4500">\n',1,'السعر في حقل مخفي يمكن تعديله: يجب أن يُحسب في الخادم.'],['  <button type="submit">ادفعي</button>\n',0],['</form>',0]],fin:'الإصلاح: action بـ https، وmethod="post"، وautocomplete="off" لحقل البطاقة، وحساب السعر في الخادم دائمًا.'}),'w'],
  NEXT('ستعدّلين السعر المخفي بنفسك بأداة الوسيط في متجر تجريبي في الاختراق الأخلاقي.',C.hack),
  NEXT('النماذج ترسل بياناتها لقواعد بيانات: وستتعلمين حمايتها من حقن SQL في موضوعات مختارة في الأمن السيبراني.',C.csel)]});
 W5.stages.push({n:'اضغطي الصورة',g:'تجربين ضغط JPEG الحقيقي وتوازنين بين الجودة والحجم.',b:[['الجودة مقابل الحجم',simJPG,'w'],BACK('أدوات الرسم وإدراج الصور في العروض التقديمية بدأتِ بها في مقدمة تطبيقات الحاسب.',C.app),NEXT('البيانات الوصفية في الصور (التاريخ والكاميرا والموقع أحيانًا) دليل يفحصه المحقق في مقدمة الجنائية الرقمية.',C.dfor)]});
@@ -838,6 +820,7 @@ $('#tmode').onchange=e=>{teacher=e.target.checked;if(cur)drawSteps()};
 const route=()=>{const h=location.hash.slice(1);if(MS.find(m=>m.id===h))openMission(h)};
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h&&cur)goHome();else if(!cur||h!==cur.id)route()});
 route();
+window.__LAB={key:LAB.key,title:LAB.title,missions:MS,open:openMission};
 
 }
 </script>

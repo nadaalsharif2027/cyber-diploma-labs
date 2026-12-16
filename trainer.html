@@ -88,6 +88,29 @@ td.num{font-weight:800;white-space:nowrap}
 @media (max-width:720px){.start{grid-template-columns:1fr}.sess{grid-template-columns:1fr;text-align:center}.qr{margin:0 auto}.meta{justify-content:center}
  .stat b{font-size:22px} th:nth-child(4),td:nth-child(4){display:none}}
 @media (prefers-reduced-motion:no-preference){.pc{animation:up .5s ease both}.pc.s{animation-delay:.1s}.pc.b{animation-delay:.2s}@keyframes up{from{transform:translateY(20px);opacity:0}}}
+/* تحليل الجلسة */
+.an-head{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.gauge{--v:0;width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--gc,var(--ok)) calc(var(--v)*1%),light-dark(#e8eef6,#263950) 0);display:grid;place-items:center}
+.gauge div{width:100px;height:100px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.15}
+.gauge b{font:800 30px/1 "Noto Kufi Arabic",Noto Emoji,sans-serif}.gauge span{font-size:12px;color:var(--soft)}
+.an-head h2{margin:0 0 4px;font-size:22px}.an-head p{margin:0;color:var(--soft)}
+.an-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.an-kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.an-kpi b{display:block;font:800 24px/1.2 "Noto Kufi Arabic",Noto Emoji,sans-serif;color:var(--pri)}.an-kpi span{font-size:13px;color:var(--soft)}
+.an-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.an-sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.an-sec h3{margin:0 0 4px;font-size:18px}.an-sec .why{margin:0 0 10px;color:var(--soft);font-size:13px}
+.an-sec.focus{border-inline-start:6px solid #2e6dba}.an-sec.easy{border-inline-start:6px solid var(--ok)}.an-sec.rec{border-inline-start:6px solid var(--pri)}.an-sec.help{border-inline-start:6px solid var(--gold)}
+.ai{margin:10px 0}.ai .t{font-weight:800}.ai .w{font-size:12.5px;color:var(--soft)}
+.ai .bar{height:10px;border-radius:6px;background:light-dark(#ecf1f8,#263950);margin-top:5px;overflow:hidden}.ai .bar i{display:block;height:100%;border-radius:6px}
+.ai .m{font-size:13px;margin-top:3px}
+.recs{margin:0;padding-inline-start:20px}.recs li{margin:6px 0}
+.who{display:flex;flex-wrap:wrap;gap:8px}.who span{background:light-dark(#e5edf7,#14253a);border-radius:999px;padding:4px 12px;font-size:14px}
+.who small{color:var(--soft)}
+.prog .ai .bar i{background:var(--pri)}
+.an-tools{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+details.an-all{margin-top:14px}details.an-all summary{cursor:pointer;font-weight:800;padding:6px 0}
+@media (max-width:720px){.an-head{grid-template-columns:1fr;justify-items:center;text-align:center}.an-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.an-grid{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spacing:0}.hero .fig{background:none;border:0;padding:0;border-radius:0}#heroart text:not([fill]){fill:#fff}.fig svg text:not([fill]){fill:var(--ink)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}</style>
 </head>
@@ -121,6 +144,7 @@ body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spa
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">📋 المتابعة</button>
    <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2">🏆 لوحة التميز</button>
+   <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3">📊 تحليل الجلسة</button>
   </div>
   <div id="p1" role="tabpanel" aria-labelledby="t1">
    <div class="stat"><div><b id="sN">0</b><span>متدربة</span></div><div><b id="sA">0</b><span>نشاط منجز</span></div><div><b id="sP">0</b><span>متوسط النقاط</span></div></div>
@@ -135,6 +159,7 @@ body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spa
     <div class="pod" id="pod"></div><ol class="rest" id="rest"></ol><p class="hint" id="bhint"></p>
    </div>
   </div>
+  <div id="p3" role="tabpanel" aria-labelledby="t3" hidden><div id="an"></div></div>
  </section>
 </main>
 <script>
@@ -179,7 +204,7 @@ function render(){const L=students();$('#who').textContent='👩‍🏫 '+data.t
   (openSid.has(s.sid)?`<tr><td colspan="4"><ul class="acts">${s.acts.map(a=>`<li><span class="p">+${a.points}</span><span>${esc(a.title)} <span class="lab">· ${esc(a.stage)} · ${esc(a.lab)}</span></span></li>`).join('')}</ul></td></tr>`:'')).join('')
   :`<tr><td colspan="4" class="empty">بانتظار انضمام المتدربات وإنجاز أول نشاط…</td></tr>`;
  document.querySelectorAll('tr.st').forEach(r=>{const t=()=>{const k=r.dataset.sid;openSid.has(k)?openSid.delete(k):openSid.add(k);render()};r.onclick=t;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
- drawBoard(L)}
+ drawBoard(L);if(!$('#p3').hidden||!anText)drawAnalysis(L)}
 
 function drawBoard(L){let R,val,sub,hint;
  if(mode==='best'){R=[...L].sort((a,b)=>b.pts-a.pts||a.last-b.last);val=s=>'⭐ '+s.pts;sub='الترتيب بالنقاط، وعند التساوي تتقدم من وصلت أولًا';hint=''}
@@ -189,9 +214,72 @@ function drawBoard(L){let R,val,sub,hint;
  $('#pod').innerHTML=top.length?ord.filter(i=>top[i]).map(i=>{const s=top[i];return `<div class="pc ${cls[i]}"><div class="av">${esc(s.name.trim().charAt(0))}</div><div class="nm">${esc(s.label)}</div><div class="sc">${val(s)}</div><div class="bar">${i+1}</div></div>`}).join('')
   :'<p style="opacity:.8;align-self:center">تظهر هنا أوائل المتدربات بعد أول الأنشطة 🌟</p>';
  $('#rest').innerHTML=R.slice(3).map((s,i)=>`<li><span class="r">${i+4}</span><span class="n">${esc(s.label)}</span><span class="v">${val(s)}</span></li>`).join('')}
+
+/* ===== تحليل الجلسة: يُحسب كله من أنشطة الجلسة نفسها، دون أي بيانات إضافية ===== */
+const pct=x=>Math.round(x*100)+'%',avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const lvl=v=>v>=85?['ممتاز','var(--ok)']:v>=70?['جيد','#3071c0']:v>=55?['متوسط','#285ea1']:['يحتاج دعمًا','#2e6dba'];
+let anText='';
+function analyse(L){const E=data.events||[],N=L.length;
+ if(!E.length)return null;
+ const acts=new Map();E.forEach(e=>{const k=[e.lab,e.mission,e.stage,e.title].join('|');let a=acts.get(k);
+  if(!a){a={k,lab:e.lab,mission:e.mission,stage:e.stage,title:e.title,first:new Date(e.at),pts:[],sids:new Set()};acts.set(k,a)}
+  a.pts.push(e.points);a.sids.add(e.sid)});
+ const A=[...acts.values()].map(a=>Object.assign(a,{n:a.sids.size,avg:avg(a.pts),clean:a.pts.filter(p=>p>=10).length/a.pts.length}));
+ const minN=Math.max(2,Math.ceil(N*.25));
+ const solid=A.filter(a=>a.n>=minN);const pool=solid.length>=2?solid:A;
+ const hard=[...pool].filter(a=>a.avg<9).sort((a,b)=>a.avg-b.avg||b.n-a.n).slice(0,4);
+ const easy=[...pool].filter(a=>!hard.includes(a)).sort((a,b)=>b.avg-a.avg||b.n-a.n).slice(0,3);
+ const all=E.map(e=>e.points),comp=avg(all)*10,clean=all.filter(p=>p>=10).length/all.length;
+ /* stages in the order the class met them */
+ const st=new Map();E.forEach(e=>{const k=[e.lab,e.mission,e.stage].join('|');let s=st.get(k);if(!s){s={k,lab:e.lab,mission:e.mission,stage:e.stage,first:new Date(e.at),sids:new Set()};st.set(k,s)}s.sids.add(e.sid)});
+ const S=[...st.values()].sort((a,b)=>a.first-b.first);
+ const now=Date.now()-skew,med=[...L].map(s=>s.n).sort((a,b)=>a-b)[Math.floor(N/2)]||0;
+ const help=L.map(s=>{const m=avg(s.acts.map(a=>a.points)),r=[];
+   if(s.n>=2&&m<7)r.push('أخطاء متكررة (متوسط '+m.toFixed(1)+' من 10)');
+   if(med>=4&&s.n<=med*.5)r.push('أنجزت '+s.n+' أنشطة، ومتوسط القاعة '+med);
+   if(N>=3&&now-s.last>12*60e3&&L.some(o=>now-o.last<5*60e3))r.push('متوقفة منذ '+Math.round((now-s.last)/60e3)+' د');
+   return {s,r}}).filter(x=>x.r.length);
+ return {N,A,hard,easy,comp,clean,S,help,E,minN}}
+function bar(v,c){return `<div class="bar"><i style="width:${Math.max(3,Math.min(100,v))}%;background:${c}"></i></div>`}
+function actLine(a,N,c){const mist=(10-a.avg)/2;return `<div class="ai"><div class="t">${esc(a.title)}</div><div class="w">${esc(a.stage)} · ${esc(a.mission)} · ${esc(a.lab)}</div>${bar(a.avg*10,c)}
+ <div class="m">متوسط ${a.avg.toFixed(1)} من 10 · ${pct(a.clean)} حلّته من أول محاولة${mist>=.5?' · نحو '+mist.toFixed(1)+' محاولة خاطئة لكل متدربة':''} · حلّته ${a.n} من ${N}</div></div>`}
+function drawAnalysis(L){const R=analyse(L),box=$('#an'),wasOpen=!!(box.querySelector('details.an-all')||{}).open;
+ if(!R){box.innerHTML='<div class="card empty">يظهر التحليل بعد أن تنجز المتدربات أول الأنشطة.</div>';anText='';return}
+ const {N,A,hard,easy,comp,clean,S,help}=R,[lv,lc]=lvl(comp);
+ const recs=[];
+ if(hard[0])recs.push(`ابدئي بمراجعة «${hard[0].title}» في مرحلة «${hard[0].stage}»: متوسطه ${hard[0].avg.toFixed(1)} من 10، و${pct(1-hard[0].clean)} من المتدربات أخطأن فيه قبل الحل.`);
+ if(hard[1])recs.push(`ثم «${hard[1].title}» (${hard[1].stage})؛ اشرحيه بمثال مختلف أو حلّيه مع القاعة خطوة بخطوة.`);
+ const drop=S.filter(s=>s.sids.size<N*.5&&N>=3);if(drop.length&&N>=3)recs.push(`نصف القاعة أو أكثر لم تصل بعد إلى «${drop[0].stage}» (${drop[0].mission}). أعطي وقتًا إضافيًا أو اجعليها واجبًا.`);
+ if(help.length)recs.push(`تابعي فرديًا: ${help.slice(0,5).map(h=>h.s.label).join('، ')}${help.length>5?' وغيرهن':''}.`);
+ if(easy[0]&&easy[0].avg>=9.5)recs.push(`«${easy[0].title}» مفهوم لدى الجميع تقريبًا؛ لا يحتاج إعادة شرح، ويمكن تسريعه في اللقاءات القادمة.`);
+ if(comp>=85)recs.push('الاستيعاب العام ممتاز؛ مناسب الانتقال للمهمة التالية أو لنشاط تحدٍّ.');
+ else if(comp<55)recs.push('الاستيعاب العام منخفض؛ يُفضّل التوقف لمراجعة جماعية قبل الانتقال.');
+ if(N<3)recs.push('عدد المتدربات قليل حتى الآن، فالتحليل تقريبي ويتضح مع زيادة الأنشطة.');
+ box.innerHTML=`<div class="card">
+  <div class="an-head"><div class="gauge" style="--v:${Math.round(comp)};--gc:${lc}"><div><b>${Math.round(comp)}%</b><span>الاستيعاب</span></div></div>
+   <div><h2>استيعاب القاعة: <span style="color:${lc}">${lv}</span></h2><p>محسوب من نقاط كل الأنشطة المنجزة: 10 تعني حلًا بلا أخطاء، وكل محاولة خاطئة تنقص 2.</p></div></div>
+  <div class="an-kpi"><div><b>${N}</b><span>متدربة شاركت</span></div><div><b>${R.E.length}</b><span>نشاط منجز</span></div><div><b>${pct(clean)}</b><span>حُلّت من أول محاولة</span></div><div><b>${A.length}</b><span>نشاطًا مختلفًا</span></div></div>
+  <div class="an-sec rec"><h3>🎯 ما أنصحك به الآن</h3><ol class="recs">${recs.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>
+   <div class="an-tools"><button class="btn ghost" id="anCp">📋 نسخ الملخص</button></div></div>
+  <div class="an-grid">
+   <div class="an-sec focus"><h3>🔴 نقاط تحتاج تركيزًا</h3><p class="why">الأنشطة الأكثر أخطاء${R.minN>2?' (مما حلّته '+R.minN+' متدربات فأكثر)':''}.</p>${hard.length?hard.map(a=>actLine(a,N,'#2e6dba')).join(''):'<p>لا توجد أنشطة صعبة واضحة حتى الآن 👏</p>'}</div>
+   <div class="an-sec easy"><h3>🟢 الأسهل والأوضح</h3><p class="why">حلّتها أغلب المتدربات دون أخطاء.</p>${easy.length?easy.map(a=>actLine(a,N,'var(--ok)')).join(''):'<p>—</p>'}</div>
+   <div class="an-sec prog"><h3>🧭 إلى أين وصلت القاعة؟</h3><p class="why">المراحل بترتيب الوصول إليها، وكم متدربة أنجزت فيها نشاطًا.</p>${S.slice(-8).map(s=>`<div class="ai"><div class="t">${esc(s.stage)}</div><div class="w">${esc(s.mission)} · ${esc(s.lab)}</div>${bar(s.sids.size/N*100,'var(--pri)')}<div class="m">${s.sids.size} من ${N}</div></div>`).join('')}</div>
+   <div class="an-sec help"><h3>🤝 متدربات يحتجن متابعة</h3><p class="why">أخطاء متكررة، أو إنجاز أقل بكثير من القاعة، أو توقف طويل.</p>${help.length?`<div class="who">${help.map(h=>`<span><b>${esc(h.s.label)}</b> <small>${esc(h.r.join('، '))}</small></span>`).join('')}</div>`:'<p>لا أحد حاليًا 👏</p>'}</div>
+  </div>
+  <details class="an-all"><summary>كل الأنشطة مرتبة من الأصعب إلى الأسهل (${A.length})</summary>
+   <table style="margin-top:8px"><thead><tr><th>النشاط</th><th>حلّته</th><th>المتوسط</th><th>من أول محاولة</th></tr></thead><tbody>${[...A].sort((a,b)=>a.avg-b.avg).map(a=>`<tr><td><b>${esc(a.title)}</b><div class="w" style="font-size:12px;color:var(--soft)">${esc(a.stage)} · ${esc(a.lab)}</div></td><td class="num">${a.n}/${N}</td><td class="num">${a.avg.toFixed(1)}</td><td class="num">${pct(a.clean)}</td></tr>`).join('')}</tbody></table></details>
+  <p class="note">لا تُسجَّل إلا الأنشطة المكتملة، فالنشاط الذي بدأته متدربة ولم تكمله لا يظهر هنا.</p></div>`;
+ anText=['تحليل جلسة '+code+' — '+new Date().toLocaleString('ar-SA'),'استيعاب القاعة: '+Math.round(comp)+'% ('+lv+')','المتدربات: '+N+' · الأنشطة المنجزة: '+R.E.length+' · من أول محاولة: '+pct(clean),'',
+  'نقاط تحتاج تركيزًا:',...(hard.length?hard.map(a=>'- '+a.title+' ('+a.stage+' · '+a.lab+'): متوسط '+a.avg.toFixed(1)+'، من أول محاولة '+pct(a.clean)):['- لا يوجد']),'',
+  'الأسهل:',...easy.map(a=>'- '+a.title+' ('+a.stage+'): متوسط '+a.avg.toFixed(1)),'',
+  'متدربات يحتجن متابعة:',...(help.length?help.map(h=>'- '+h.s.label+': '+h.r.join('، ')):['- لا أحد']),'',
+  'التوصيات:',...recs.map((r,i)=>(i+1)+'. '+r)].join('\n');
+ if(wasOpen)box.querySelector('details.an-all').open=true;
+ $('#anCp').onclick=()=>{const b=$('#anCp');(navigator.clipboard?navigator.clipboard.writeText(anText):Promise.reject()).then(()=>{b.textContent='✓ تم النسخ';setTimeout(()=>b.textContent='📋 نسخ الملخص',1600)}).catch(()=>{b.textContent='تعذّر النسخ'})}}
 const setMode=m=>{mode=m;$('#bBest').setAttribute('aria-pressed',m==='best');$('#bFast').setAttribute('aria-pressed',m==='fast');if(data)render()};
 $('#bBest').onclick=()=>setMode('best');$('#bFast').onclick=()=>setMode('fast');
-const tabs=[[$('#t1'),$('#p1')],[$('#t2'),$('#p2')]];tabs.forEach(([t,p],i)=>t.onclick=()=>tabs.forEach(([t2,p2],j)=>{t2.setAttribute('aria-selected',i===j);p2.hidden=i!==j}));
+const tabs=[[$('#t1'),$('#p1')],[$('#t2'),$('#p2')],[$('#t3'),$('#p3')]];tabs.forEach(([t,p],i)=>t.onclick=()=>{tabs.forEach(([t2,p2],j)=>{t2.setAttribute('aria-selected',i===j);p2.hidden=i!==j});if(i===2&&data)drawAnalysis(students())});
 $('#fs').onclick=()=>{const b=$('#board');document.fullscreenElement?document.exitFullscreen():b.requestFullscreen&&b.requestFullscreen()};
 document.addEventListener('fullscreenchange',()=>{$('#fs').textContent=document.fullscreenElement?'✕ خروج':'⛶ ملء الشاشة'});
 setInterval(()=>{if(data)render()},30000);

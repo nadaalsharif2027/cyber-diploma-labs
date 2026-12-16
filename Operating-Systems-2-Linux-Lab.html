@@ -166,6 +166,8 @@ td.n,th.n{font-family:"JetBrains Mono";direction:ltr;text-align:center}
 code[dir=ltr],span[dir=ltr],b[dir=ltr]{unicode-bidi:isolate;display:inline-block}
 .hubfab{position:fixed;bottom:16px;inset-inline-end:16px;z-index:70;display:inline-flex;align-items:center;gap:6px;background:#142f50;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.35)}.hubfab:hover{transform:translateY(-2px)}.hubfab:focus-visible{outline:3px solid #6297d8;outline-offset:2px}@media print{.hubfab{display:none}}body{padding-bottom:72px}
 
+.qrv{margin-top:16px;text-align:start}.qrv summary{cursor:pointer;font-weight:800;color:var(--pc,var(--main));padding:8px 0}.qri{border:1px solid var(--line);border-inline-start:5px solid var(--good);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--card)}.qri.no{border-inline-start-color:var(--bad)}.qri p{margin:4px 0;font-size:15.5px;line-height:1.75}.qri .qrq{font-weight:700}.qrw{color:var(--bad)}
+
 body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spacing:0}.hero .fig{background:none;border:0;padding:0;border-radius:0}#heroart text:not([fill]){fill:#fff}.fig svg text:not([fill]){fill:var(--ink)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}</style>
 </head>
 <body>
@@ -264,20 +266,24 @@ const HOW=(...a)=>`<div class="hh" style="font-weight:700;margin-top:8px">ماذ
 const T=html=>(el,done)=>{el.innerHTML=html;done()};
 
 /* multiple choice */
-const MCQ=(q,opts,ans,why,bad)=>(el,done)=>{const ord=shuffle(opts.map((o,i)=>i));
+/* explanations table (per lab): EXPL[normalized question] = {w: why the right answer is right, b: {normalized option: why it is wrong}} */
+const XN=s=>String(s).replace(/<[^>]*>/g,'').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ').trim();
+const XP=q=>{try{return (window.EXPL||{})[XN(q)]||null}catch(e){return null}};
+const XB=(X,o)=>X&&X.b&&X.b[XN(o)]||'';
+const MCQ=(q,opts,ans,why,bad)=>(el,done)=>{const ord=shuffle(opts.map((o,i)=>i)),X=XP(q);
  const w=document.createElement('div');el.appendChild(w);
  w.innerHTML=`<p style="font-weight:700;margin:0">${q}</p><div class="opts ${opts.some(o=>o.length>28)?'col':''}">${ord.map(i=>`<button data-i="${i}">${opts[i]}</button>`).join('')}</div><div class="msg"></div>`;
  const m=w.querySelector('.msg');$$('.opts button',w).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
-  if(i===ans){b.classList.add('good');$$('button',b.parentNode).forEach(x=>x.disabled=true);say(m,'g','صحيح! '+(why||''));done()}else{shake(b);say(m,'b',(bad&&bad[i])||'ليست هذه، فكّري مرة أخرى.')}})};
+  if(i===ans){b.classList.add('good');$$('button',b.parentNode).forEach(x=>x.disabled=true);say(m,'g','صحيح! '+(why||(X&&X.w)||''));done()}else{shake(b);const e=(bad&&bad[i])||XB(X,opts[i]);say(m,'b',e?'ليست هذه: '+e:'ليست هذه، فكّري مرة أخرى.')}})};
 /* several MCQs in one card */
-const MCQS=list=>(el,done)=>{let n=0;list.forEach(([q,o,a,w])=>{const d=document.createElement('div');d.style.marginBottom='12px';el.appendChild(d);MCQ(q,o,a,w)(d,()=>{if(++n===list.length)done()})})};
+const MCQS=list=>(el,done)=>{let n=0;list.forEach(([q,o,a,w,bd])=>{const d=document.createElement('div');d.style.marginBottom='12px';el.appendChild(d);MCQ(q,o,a,w,bd)(d,()=>{if(++n===list.length)done()})})};
 
 /* true / false list */
 const TF=items=>(el,done)=>{let left=items.length;
  el.innerHTML=`<p class="prog" style="margin-top:0"></p>`+items.map(([s],i)=>`<div class="pc" style="margin-bottom:10px" data-i="${i}"><p style="color:var(--ink);font-size:16px">${s}</p><div class="cats"><button data-v="1">صح ✓</button><button data-v="0">خطأ ✗</button></div><div class="msg"></div></div>`).join('');
  const p=el.querySelector('.prog'),u=()=>p.textContent=left?`بقي ${left} من ${items.length}`:'أحسنتِ، اكتملت العبارات!';u();
- $$('.pc',el).forEach(c=>{const [s,v,why]=items[+c.dataset.i],m=c.querySelector('.msg');$$('button',c).forEach(b=>b.onclick=()=>{if(c.classList.contains('done'))return;
-  if(+b.dataset.v===(v?1:0)){$$('button',c).forEach(x=>{x.classList.remove('bad');clearTimeout(x._sh)});b.classList.add('good');c.classList.add('done');left--;u();if(why)say(m,'g',why);if(!left)done()}else{shake(b);say(m,'b','راجعي العبارة جيدًا.')}})})};
+ $$('.pc',el).forEach(c=>{const [s,v,why0]=items[+c.dataset.i],X=XP(s),why=why0||(X&&X.w)||'',m=c.querySelector('.msg');$$('button',c).forEach(b=>b.onclick=()=>{if(c.classList.contains('done'))return;
+  if(+b.dataset.v===(v?1:0)){$$('button',c).forEach(x=>{x.classList.remove('bad');clearTimeout(x._sh)});b.classList.add('good');c.classList.add('done');left--;u();if(why)say(m,'g',why);if(!left)done()}else{shake(b);say(m,'b',why?'ليست هذه الإجابة. '+why:'راجعي العبارة جيدًا.')}})})};
 
 /* sort cards into categories */
 const SORT=(intro,cats,items)=>(el,done)=>{let left=items.length;
@@ -310,10 +316,12 @@ const CODE=(lines,o={})=>(el,done)=>{const lang=o.lang||'py';
   if(bad)say(m,'b',`بقي ${bad} فراغ يحتاج مراجعة (الأحمر).`);else{say(m,'g',o.ok||'الكود صحيح!');done()}}};
 
 /* scored quiz */
-const QUIZ=(qs,pass=.6)=>(el,done)=>{let qi=0,sc=0;const box=document.createElement('div');box.className='qz';el.appendChild(box);
- const show=()=>{if(qi>=qs.length){const okk=sc/qs.length>=pass;box.innerHTML=`<p class="big">${sc} / ${qs.length}</p><p>${okk?(sc===qs.length?'علامة كاملة! ما شاء الله.':'أحسنتِ، فهمك متين.'):'راجعي المراحل السابقة ثم أعيدي المحاولة؛ المطلوب '+Math.ceil(pass*qs.length)+' إجابات صحيحة على الأقل.'}</p><button class="rq">أعيدي الاختبار</button>`;box.querySelector('.rq').onclick=()=>{qi=0;sc=0;show()};if(okk)done();return}
+const QUIZ=(qs,pass=.6)=>(el,done)=>{let qi=0,sc=0,ans=[];const box=document.createElement('div');box.className='qz';el.appendChild(box);
+ const review=()=>`<details class="qrv" open><summary>مراجعة الإجابات مع التفسير</summary>${qs.map(([q,o,a,w],k)=>{const X=XP(q),i=ans[k],ok=i===a,why=w||(X&&X.w)||'',bad=ok?'':XB(X,o[i]);
+   return `<div class="qri ${ok?'ok':'no'}"><p class="qrq"><b>${ok?'✓':'✗'} ${k+1}.</b> ${q}</p>${ok?'':`<p>إجابتك: ${o[i]}${bad?` <span class="qrw">— ${bad}</span>`:''}</p>`}<p>الإجابة الصحيحة: <b>${o[a]}</b>${why?` — ${why}`:''}</p></div>`}).join('')}</details>`;
+ const show=()=>{if(qi>=qs.length){const okk=sc/qs.length>=pass;box.innerHTML=`<p class="big">${sc} / ${qs.length}</p><p>${okk?(sc===qs.length?'علامة كاملة! ما شاء الله.':'أحسنتِ، فهمك متين.'):'راجعي المراحل السابقة ثم أعيدي المحاولة؛ المطلوب '+Math.ceil(pass*qs.length)+' إجابات صحيحة على الأقل.'}</p><button class="rq">أعيدي الاختبار</button>`+review();box.querySelector('.rq').onclick=()=>{qi=0;sc=0;ans=[];show()};if(okk)done();return}
   const [q,o,a]=qs[qi],ord=shuffle(o.map((x,i)=>i));box.innerHTML=`<p class="prog">السؤال ${qi+1} من ${qs.length} · النتيجة ${sc}</p><p class="q">${q}</p><div class="opts">${ord.map((i,k)=>`<button data-i="${i}">${AR[k]}. ${o[i]}</button>`).join('')}</div>`;
-  $$('.opts button',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('.opts button',box).forEach(x=>x.disabled=true);if(i===a){b.classList.add('good');sc++}else{b.classList.add('bad');box.querySelector(`[data-i="${a}"]`).classList.add('good')}setTimeout(()=>{qi++;show()},1100)})};show()};
+  $$('.opts button',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ans[qi]=i;$$('.opts button',box).forEach(x=>x.disabled=true);if(i===a){b.classList.add('good');sc++}else{b.classList.add('bad');box.querySelector(`[data-i="${a}"]`).classList.add('good')}setTimeout(()=>{qi++;show()},1100)})};show()};
 
 /* flowchart drawing helper: shape svg for a node type */
 function shape(type,x,y,w,h,txt,cls=''){const t=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" style="direction:rtl;unicode-bidi:plaintext">${esc(txt)}</text>`;
@@ -807,6 +815,7 @@ $('#tmode').onchange=e=>{teacher=e.target.checked;if(cur)drawSteps()};
 const route=()=>{const h=location.hash.slice(1);if(MS.find(m=>m.id===h))openMission(h)};
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!h&&cur)goHome();else if(!cur||h!==cur.id)route()});
 route();
+window.__LAB={key:LAB.key,title:LAB.title,missions:MS,open:openMission};
 
 }
 </script>
