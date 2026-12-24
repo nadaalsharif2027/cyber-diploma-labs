@@ -3,44 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة المدربة · مختبرات دبلوم الأمن السيبراني</title>
+<title>لوحة المدربة · مختبرات دبلوم الذكاء الاصطناعي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Emoji:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="track-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f5fb,#0c1520);--ink:light-dark(#152233,#e8eff8);--soft:light-dark(#5a6c83,#a3b4c8);--card:light-dark(#fff,#162333);--line:light-dark(#dde6f2,#2a3d54);
- --pri:#4e8ad3;--deep:#142f50;--gold:#2d69b3;--silver:#9aa6b5;--bronze:#3a77c2;--ok:#1c416e}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fb,#0c1020);--ink:light-dark(#151a33,#e8ebf8);--soft:light-dark(#5a6283,#a3aac8);--card:light-dark(#fff,#161b33);--line:light-dark(#dde2f2,#2a3154);
+ --pri:#5b4bd6;--deep:#1b1450;--gold:#e0a400;--silver:#9aa3b5;--bronze:#c27a3a;--ok:#0f7b5f}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 IBM Plex Sans Arabic,Noto Emoji,sans-serif}
-h1,h2,h3,.disp{font-family:"Noto Kufi Arabic",Noto Emoji,IBM Plex Sans Arabic,Noto Emoji,sans-serif;line-height:1.3}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,sans-serif}
+h1,h2,h3,.disp{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.3}
 button,input{font:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-header.top{background:linear-gradient(135deg,#091626,#153052 60%,#1b3f6c);color:#fff}
+header.top{background:linear-gradient(135deg,#1b1450,#3b2aa8 60%,#5b4bd6);color:#fff}
 header.top .wrap{padding-block:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header.top h1{margin:0;font-size:clamp(22px,4vw,30px)}
 header.top p{margin:2px 0 0;opacity:.85;font-size:14px}
 .home{margin-inline-start:auto;color:#fff;text-decoration:none;background:rgba(255,255,255,.15);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(20,47,80,.06)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(20,30,80,.06)}
 .btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .btn:disabled{opacity:.5;cursor:default}
 input.f{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px}
-input.f:focus,.btn:focus-visible,.tab:focus-visible{outline:3px solid #a3c2e8;outline-offset:2px}
+input.f:focus,.btn:focus-visible,.tab:focus-visible{outline:3px solid #9c8cff;outline-offset:2px}
 input.code{letter-spacing:4px;text-transform:uppercase;direction:ltr;text-align:center;font-weight:800}
 .start{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .start h2{margin:0 0 6px;font-size:20px}.start p{margin:0 0 12px;color:var(--soft);font-size:14px}
 .start .row{display:flex;gap:8px;margin-top:10px}
-.err{color:#cf333b;font-size:14px;min-height:1.4em;margin-top:6px}
+.pick{grid-column:1/-1}.pick .two{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+.pick select,.pick2 select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;width:100%}
+.pick label{display:block;font-weight:800;margin-bottom:4px}
+.pick2{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;margin-top:10px;align-items:center}
+.crs{font-weight:800;margin-top:6px}
+@media (max-width:720px){.pick .two,.pick2{grid-template-columns:1fr}}
+.err{color:#d32f2f;font-size:14px;min-height:1.4em;margin-top:6px}
 .note{margin-top:16px;color:var(--soft);font-size:14px;line-height:1.8}
 .sess{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:20px}
 .qr{width:150px;height:150px;background:#fff;border-radius:12px;padding:8px;display:flex;align-items:center;justify-content:center}
 .qr svg{width:100%;height:100%}
-.codebig{font:800 clamp(40px,8vw,64px)/1 "Noto Kufi Arabic",Noto Emoji,sans-serif;letter-spacing:8px;direction:ltr;display:inline-block;color:var(--pri)}
+.codebig{font:800 clamp(40px,8vw,64px)/1 "Baloo Bhaijaan 2",sans-serif;letter-spacing:8px;direction:ltr;display:inline-block;color:var(--pri)}
 .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.pill{background:light-dark(#ecf1f8,#23364d);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700}
-.pill.warn{background:#dfe9f6;color:#183962}
+.pill{background:light-dark(#eeecf8,#232a4d);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.pill.warn{background:#fff1d6;color:#7a4b00}
 .link{font-size:13px;color:var(--soft);direction:ltr;word-break:break-all;margin-top:6px}
 .tabs{display:flex;gap:8px;margin:22px 0 12px;flex-wrap:wrap;align-items:center}
 .tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer}
@@ -48,12 +54,12 @@ input.code{letter-spacing:4px;text-transform:uppercase;direction:ltr;text-align:
 .tabs .sp{flex:1}
 .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
 .stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font:800 28px/1.2 "Noto Kufi Arabic",Noto Emoji,sans-serif;color:var(--pri)}
+.stat b{display:block;font:800 28px/1.2 "Baloo Bhaijaan 2",sans-serif;color:var(--pri)}
 .stat span{font-size:13px;color:var(--soft)}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:light-dark(#eff4fa,#1d2e42);font-size:14px}
-tr.st{cursor:pointer}tr.st:hover td{background:light-dark(#faf9ff,#1b2c40)}
+th{background:light-dark(#f0eefb,#1d2342);font-size:14px}
+tr.st{cursor:pointer}tr.st:hover td{background:light-dark(#faf9ff,#1b2140)}
 td.num{font-weight:800;white-space:nowrap}
 .acts{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .acts li{display:flex;gap:8px;align-items:baseline;font-size:14px}
@@ -61,7 +67,7 @@ td.num{font-weight:800;white-space:nowrap}
 .acts .lab{color:var(--soft);font-size:12px}
 .empty{text-align:center;color:var(--soft);padding:30px}
 /* لوحة التميز */
-.board{background:radial-gradient(ellipse at top,#2a63a8,#142f50 70%);color:#fff;border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.board{background:radial-gradient(ellipse at top,#3b2aa8,#1b1450 70%);color:#fff;border-radius:22px;padding:24px;position:relative;overflow:hidden}
 .board h2{margin:0;text-align:center;font-size:clamp(24px,4vw,36px)}
 .board .sub{text-align:center;opacity:.8;margin:2px 0 14px;font-size:14px}
 .sw{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
@@ -69,16 +75,16 @@ td.num{font-weight:800;white-space:nowrap}
 .sw button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
 .pod{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:6px 0 20px;min-height:200px}
 .pc{width:min(30%,190px);text-align:center}
-.pc .av{width:62px;height:62px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font:800 26px/1 "Noto Kufi Arabic",Noto Emoji;color:#142f50}
+.pc .av{width:62px;height:62px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font:800 26px/1 "Baloo Bhaijaan 2";color:#1b1450}
 .pc .nm{font-weight:800;font-size:clamp(15px,2.4vw,20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc .sc{opacity:.9;font-size:14px}
-.pc .bar{margin-top:8px;border-radius:14px 14px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font:800 30px/1 "Noto Kufi Arabic",Noto Emoji}
+.pc .bar{margin-top:8px;border-radius:14px 14px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font:800 30px/1 "Baloo Bhaijaan 2"}
 .pc.g .av,.pc.g .bar{background:var(--gold)}.pc.s .av,.pc.s .bar{background:var(--silver)}.pc.b .av,.pc.b .bar{background:var(--bronze)}
 .pc.g .bar{height:120px}.pc.s .bar{height:84px}.pc.b .bar{height:60px}
 .pc .bar{color:rgba(0,0,0,.45)}
 .rest{list-style:none;margin:0 auto;padding:0;max-width:640px;display:grid;gap:8px}
 .rest li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px}
-.rest .r{font:800 18px/1 "Noto Kufi Arabic",Noto Emoji;width:30px;text-align:center;opacity:.8}
+.rest .r{font:800 18px/1 "Baloo Bhaijaan 2";width:30px;text-align:center;opacity:.8}
 .rest .n{flex:1;font-weight:700}.rest .v{font-weight:800}
 .board .hint{text-align:center;opacity:.75;font-size:13px;margin-top:14px}
 .board:fullscreen{border-radius:0;padding:40px;overflow:auto}
@@ -90,39 +96,41 @@ td.num{font-weight:800;white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){.pc{animation:up .5s ease both}.pc.s{animation-delay:.1s}.pc.b{animation-delay:.2s}@keyframes up{from{transform:translateY(20px);opacity:0}}}
 /* تحليل الجلسة */
 .an-head{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
-.gauge{--v:0;width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--gc,var(--ok)) calc(var(--v)*1%),light-dark(#e8eef6,#263950) 0);display:grid;place-items:center}
+.gauge{--v:0;width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--gc,var(--ok)) calc(var(--v)*1%),light-dark(#e8ebf6,#262d50) 0);display:grid;place-items:center}
 .gauge div{width:100px;height:100px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.15}
-.gauge b{font:800 30px/1 "Noto Kufi Arabic",Noto Emoji,sans-serif}.gauge span{font-size:12px;color:var(--soft)}
+.gauge b{font:800 30px/1 "Baloo Bhaijaan 2",sans-serif}.gauge span{font-size:12px;color:var(--soft)}
 .an-head h2{margin:0 0 4px;font-size:22px}.an-head p{margin:0;color:var(--soft)}
 .an-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
 .an-kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
-.an-kpi b{display:block;font:800 24px/1.2 "Noto Kufi Arabic",Noto Emoji,sans-serif;color:var(--pri)}.an-kpi span{font-size:13px;color:var(--soft)}
+.an-kpi b{display:block;font:800 24px/1.2 "Baloo Bhaijaan 2",sans-serif;color:var(--pri)}.an-kpi span{font-size:13px;color:var(--soft)}
 .an-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
 .an-sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .an-sec h3{margin:0 0 4px;font-size:18px}.an-sec .why{margin:0 0 10px;color:var(--soft);font-size:13px}
-.an-sec.focus{border-inline-start:6px solid #2e6dba}.an-sec.easy{border-inline-start:6px solid var(--ok)}.an-sec.rec{border-inline-start:6px solid var(--pri)}.an-sec.help{border-inline-start:6px solid var(--gold)}
+.an-sec.focus{border-inline-start:6px solid #d9480f}.an-sec.easy{border-inline-start:6px solid var(--ok)}.an-sec.rec{border-inline-start:6px solid var(--pri)}.an-sec.help{border-inline-start:6px solid var(--gold)}
 .ai{margin:10px 0}.ai .t{font-weight:800}.ai .w{font-size:12.5px;color:var(--soft)}
-.ai .bar{height:10px;border-radius:6px;background:light-dark(#ecf1f8,#263950);margin-top:5px;overflow:hidden}.ai .bar i{display:block;height:100%;border-radius:6px}
+.ai .bar{height:10px;border-radius:6px;background:light-dark(#eceff8,#262d50);margin-top:5px;overflow:hidden}.ai .bar i{display:block;height:100%;border-radius:6px}
 .ai .m{font-size:13px;margin-top:3px}
 .recs{margin:0;padding-inline-start:20px}.recs li{margin:6px 0}
-.who{display:flex;flex-wrap:wrap;gap:8px}.who span{background:light-dark(#e5edf7,#14253a);border-radius:999px;padding:4px 12px;font-size:14px}
+.who{display:flex;flex-wrap:wrap;gap:8px}.who span{background:light-dark(#fff6dd,#3a3214);border-radius:999px;padding:4px 12px;font-size:14px}
 .who small{color:var(--soft)}
 .prog .ai .bar i{background:var(--pri)}
 .an-tools{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
 details.an-all{margin-top:14px}details.an-all summary{cursor:pointer;font-weight:800;padding:6px 0}
 @media (max-width:720px){.an-head{grid-template-columns:1fr;justify-items:center;text-align:center}.an-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.an-grid{grid-template-columns:1fr}}
 [hidden]{display:none!important}
-body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spacing:0}.hero .fig{background:none;border:0;padding:0;border-radius:0}#heroart text:not([fill]){fill:#fff}.fig svg text:not([fill]){fill:var(--ink)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}</style>
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div><h1>لوحة المدربة</h1><p>متابعة أنشطة المتدربات مباشرة · مختبرات دبلوم الأمن السيبراني</p></div>
+ <div><h1>لوحة المدربة</h1><p>متابعة أنشطة المتدربات مباشرة · إعداد المدربة صافية محمد القرني</p></div>
  <a class="home" href="index.html">🏠 الرئيسية</a>
 </div></header>
 <main class="wrap">
  <div id="nocfg" class="card" hidden style="margin-top:20px"><h2 style="margin-top:0">لم يُربط الموقع بقاعدة البيانات بعد</h2><p>أضيفي رابط مشروع Supabase ومفتاح anon في الملف <b dir="ltr">track-config.js</b>.</p></div>
 
  <section id="start" class="start" hidden>
+  <div class="card pick" id="pickc" hidden><h2>١. اختاري المقرر</h2><p>رمز QR سيفتح للمتدربات مختبر هذا المقرر مباشرة، دون اختيار الربع أو المادة.</p>
+   <div class="two"><div><label for="pq">الربع التدريبي</label><select id="pq"></select></div><div><label for="pc">المقرر</label><select id="pc"></select></div></div></div>
   <div class="card"><h2>جلسة جديدة</h2><p>أنشئي جلسة لهذا اللقاء، واعرضي الرمز للمتدربات.</p>
    <label for="tn"><b>اسمك كما سيظهر للمتدربات</b></label><input id="tn" class="f" maxlength="40" placeholder="مثال: أ. نورة">
    <div class="row"><button class="btn" id="mk">إنشاء جلسة</button></div><div class="err" id="e1" role="alert"></div></div>
@@ -137,8 +145,10 @@ body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spa
    <div class="qr" id="qr" aria-hidden="true"></div>
    <div><div style="color:var(--soft);font-weight:700">رمز الجلسة</div><div class="codebig" id="code"></div>
     <div class="meta"><span class="pill" id="who"></span><span class="pill" id="left"></span><span class="pill" id="sync">…</span></div>
+    <div class="crs" id="crs" hidden></div>
     <div class="link" id="lnk"></div>
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn ghost" id="cp">نسخ رابط الانضمام</button><button class="btn ghost" id="end">إنهاء العرض على هذا الجهاز</button></div>
+    <div class="pick2" id="pick2" hidden><select id="pq2" aria-label="الربع التدريبي"></select><select id="pc2" aria-label="المقرر"></select><button class="btn" id="apl">تطبيق</button></div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn ghost" id="cp">نسخ رابط الانضمام</button><button class="btn ghost" id="chg" hidden>تغيير المقرر</button><button class="btn ghost" id="end">إنهاء العرض على هذا الجهاز</button></div>
    </div>
   </div>
   <div class="tabs" role="tablist">
@@ -162,24 +172,37 @@ body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spa
   <div id="p3" role="tabpanel" aria-labelledby="t3" hidden><div id="an"></div></div>
  </section>
 </main>
+<script>window.TRK_COURSES=[["الربع الأول", [["الخوارزميات والمنطق", "Algorithms-Logic-Lab.html"], ["مقدمة في تطبيقات الحاسب", "Computer-Applications-Lab.html"]]], ["الربع الثاني", [["مقدمة في الذكاء الاصطناعي", "Intro-AI-Lab.html"], ["أساسيات البرمجة بالبايثون", "Python-Basics-Lab.html"]]], ["الربع الثالث", [["تطبيقات الحاسب المتقدمة", "Advanced-Applications-Lab.html"], ["علم البيانات وتحليلها", "Data-Science-Lab.html"]]], ["الربع الرابع", [["خوارزميات البحث", "Search-Algorithms-Lab.html"], ["خوارزميات الذكاء الاصطناعي", "AI-Algorithms-Lab.html"]]], ["الربع الخامس", [["أساسيات قواعد البيانات", "Databases-Lab.html"], ["تعلم الآلة", "Machine-Learning-Lab.html"]]], ["الربع السادس", [["النظم الخبيرة", "Expert-Systems-Lab.html"], ["معالجة اللغة الطبيعية والصورة الرقمية", "NLP-Image-Lab.html"]]], ["الربع السابع", [["التعلم العميق", "Deep-Learning-Lab.html"], ["موضوعات مختارة في الذكاء الاصطناعي", "Selected-Topics-Lab.html"]]], ["الربع الثامن", [["التعلم المعزز", "Reinforcement-Learning-Lab.html"], ["الروبوتية", "Robotics-Lab.html"]]]];</script>
 <script>
 (function(){
 const CFG=window.TRACK_CFG||{},$=s=>document.querySelector(s),TTL=2*3600e3;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 if(!CFG.url||!CFG.key){$('#nocfg').hidden=false;return}
 const rpc=(fn,body)=>fetch(CFG.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json',apikey:CFG.key},/^eyJ/.test(CFG.key)?{Authorization:'Bearer '+CFG.key}:{}),body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-let code=null,data=null,timer=null,mode='best',skew=0,ended=false;
+let code=null,data=null,timer=null,mode='best',skew=0,ended=false,lab=null;
+const QS=Array.isArray(window.TRK_COURSES)?window.TRK_COURSES:[];
+const labName=f=>{for(const q of QS)for(const c of q[1])if(c[1]===f)return q[0]+' · '+c[0];return null};
+function picker(qs,cs,pre){qs.innerHTML='<option value="">اختاري الربع</option>'+QS.map((q,i)=>'<option value="'+i+'">'+esc(q[0])+'</option>').join('');
+ const fill=()=>{const q=QS[qs.value];cs.innerHTML='<option value="">'+(q?'اختاري المقرر':'اختاري الربع أولًا')+'</option>'+(q?q[1].map(c=>'<option value="'+esc(c[1])+'">'+esc(c[0])+'</option>').join(''):'');cs.disabled=!q};
+ qs.onchange=fill;
+ const qi=pre?QS.findIndex(q=>q[1].some(c=>c[1]===pre)):-1;if(qi>=0){qs.value=String(qi);fill();cs.value=pre}else fill()}
+if(QS.length){$('#pickc').hidden=false;$('#chg').hidden=false}
 const show=on=>{$('#start').hidden=on;$('#snote').hidden=on;$('#live').hidden=!on};
-try{const s=JSON.parse(localStorage.getItem('trk-trainer')||'null');if(s&&Date.now()-s.ts<TTL)code=s.code;const n=localStorage.getItem('trk-tname');if(n)$('#tn').value=n}catch(e){}
-function open(c){code=c;ended=false;try{localStorage.setItem('trk-trainer',JSON.stringify({code:c,ts:Date.now()}))}catch(e){}
- const url=new URL('index.html',location.href);url.searchParams.set('s',c);$('#lnk').textContent=url.href;$('#code').textContent=c;
+try{const s=JSON.parse(localStorage.getItem('trk-trainer')||'null');if(s&&Date.now()-s.ts<TTL){code=s.code;lab=s.lab||null}lab=lab||localStorage.getItem('trk-tlab')||null;const n=localStorage.getItem('trk-tname');if(n)$('#tn').value=n}catch(e){}
+function open(c,keepTs){code=c;ended=false;let ts=Date.now();
+ try{const o=JSON.parse(localStorage.getItem('trk-trainer')||'null');if(keepTs&&o&&o.code===c)ts=o.ts;localStorage.setItem('trk-trainer',JSON.stringify({code:c,ts:ts,lab:lab}));if(lab)localStorage.setItem('trk-tlab',lab)}catch(e){}
+ const nm=lab&&labName(lab);if(!nm)lab=null;
+ $('#crs').hidden=!QS.length;$('#crs').textContent=nm?'📘 '+nm:'📘 بدون مقرر محدد: الرمز يفتح الصفحة الرئيسية';$('#pick2').hidden=true;
+ const url=new URL(lab||'index.html',location.href);url.searchParams.set('s',c);$('#lnk').textContent=url.href;$('#code').textContent=c;
  $('#qr').innerHTML='';try{const q=qrcode(0,'M');q.addData(url.href);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$('#qr').hidden=true}
  $('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(url.href).then(()=>{$('#cp').textContent='✓ تم النسخ';setTimeout(()=>$('#cp').textContent='نسخ رابط الانضمام',1600)})};
  show(true);poll()}
-$('#mk').onclick=()=>{const n=$('#tn').value.trim();if(!n){$('#e1').textContent='اكتبي اسمك أولًا.';return}$('#mk').disabled=true;$('#e1').textContent='';
+const chosen=()=>QS.length?$('#pc').value||null:null;
+$('#mk').onclick=()=>{const n=$('#tn').value.trim();if(QS.length&&!chosen()){$('#e1').textContent='اختاري الربع والمقرر أولًا (الخطوة ١).';$('#pq').focus();return}if(!n){$('#e1').textContent='اكتبي اسمك أولًا.';return}lab=chosen();$('#mk').disabled=true;$('#e1').textContent='';
  try{localStorage.setItem('trk-tname',n)}catch(e){}
  rpc('trk_new_session',{p_trainer:n}).then(c=>{$('#mk').disabled=false;open(c)}).catch(()=>{$('#mk').disabled=false;$('#e1').textContent='تعذّر الاتصال بقاعدة البيانات.'})};
 $('#op').onclick=()=>{const c=$('#oc').value.trim().toUpperCase();if(c.length!==5){$('#e2').textContent='الرمز 5 خانات.';return}
+ if(QS.length&&chosen())lab=chosen();
  rpc('trk_join',{p_code:c}).then(t=>{if(!t){$('#e2').textContent='الرمز غير صحيح أو انتهت الجلسة.';return}open(c)}).catch(()=>{$('#e2').textContent='تعذّر الاتصال.'})};
 $('#oc').onkeydown=e=>{if(e.key==='Enter')$('#op').click()};$('#tn').onkeydown=e=>{if(e.key==='Enter')$('#mk').click()};
 $('#end').onclick=()=>{clearTimeout(timer);code=null;try{localStorage.removeItem('trk-trainer')}catch(e){}show(false)};
@@ -217,7 +240,7 @@ function drawBoard(L){let R,val,sub,hint;
 
 /* ===== تحليل الجلسة: يُحسب كله من أنشطة الجلسة نفسها، دون أي بيانات إضافية ===== */
 const pct=x=>Math.round(x*100)+'%',avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
-const lvl=v=>v>=85?['ممتاز','var(--ok)']:v>=70?['جيد','#3071c0']:v>=55?['متوسط','#285ea1']:['يحتاج دعمًا','#2e6dba'];
+const lvl=v=>v>=85?['ممتاز','var(--ok)']:v>=70?['جيد','#2f80c1']:v>=55?['متوسط','#c98a00']:['يحتاج دعمًا','#d9480f'];
 let anText='';
 function analyse(L){const E=data.events||[],N=L.length;
  if(!E.length)return null;
@@ -262,7 +285,7 @@ function drawAnalysis(L){const R=analyse(L),box=$('#an'),wasOpen=!!(box.querySel
   <div class="an-sec rec"><h3>🎯 ما أنصحك به الآن</h3><ol class="recs">${recs.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>
    <div class="an-tools"><button class="btn ghost" id="anCp">📋 نسخ الملخص</button></div></div>
   <div class="an-grid">
-   <div class="an-sec focus"><h3>🔴 نقاط تحتاج تركيزًا</h3><p class="why">الأنشطة الأكثر أخطاء${R.minN>2?' (مما حلّته '+R.minN+' متدربات فأكثر)':''}.</p>${hard.length?hard.map(a=>actLine(a,N,'#2e6dba')).join(''):'<p>لا توجد أنشطة صعبة واضحة حتى الآن 👏</p>'}</div>
+   <div class="an-sec focus"><h3>🔴 نقاط تحتاج تركيزًا</h3><p class="why">الأنشطة الأكثر أخطاء${R.minN>2?' (مما حلّته '+R.minN+' متدربات فأكثر)':''}.</p>${hard.length?hard.map(a=>actLine(a,N,'#d9480f')).join(''):'<p>لا توجد أنشطة صعبة واضحة حتى الآن 👏</p>'}</div>
    <div class="an-sec easy"><h3>🟢 الأسهل والأوضح</h3><p class="why">حلّتها أغلب المتدربات دون أخطاء.</p>${easy.length?easy.map(a=>actLine(a,N,'var(--ok)')).join(''):'<p>—</p>'}</div>
    <div class="an-sec prog"><h3>🧭 إلى أين وصلت القاعة؟</h3><p class="why">المراحل بترتيب الوصول إليها، وكم متدربة أنجزت فيها نشاطًا.</p>${S.slice(-8).map(s=>`<div class="ai"><div class="t">${esc(s.stage)}</div><div class="w">${esc(s.mission)} · ${esc(s.lab)}</div>${bar(s.sids.size/N*100,'var(--pri)')}<div class="m">${s.sids.size} من ${N}</div></div>`).join('')}</div>
    <div class="an-sec help"><h3>🤝 متدربات يحتجن متابعة</h3><p class="why">أخطاء متكررة، أو إنجاز أقل بكثير من القاعة، أو توقف طويل.</p>${help.length?`<div class="who">${help.map(h=>`<span><b>${esc(h.s.label)}</b> <small>${esc(h.r.join('، '))}</small></span>`).join('')}</div>`:'<p>لا أحد حاليًا 👏</p>'}</div>
@@ -283,7 +306,10 @@ const tabs=[[$('#t1'),$('#p1')],[$('#t2'),$('#p2')],[$('#t3'),$('#p3')]];tabs.fo
 $('#fs').onclick=()=>{const b=$('#board');document.fullscreenElement?document.exitFullscreen():b.requestFullscreen&&b.requestFullscreen()};
 document.addEventListener('fullscreenchange',()=>{$('#fs').textContent=document.fullscreenElement?'✕ خروج':'⛶ ملء الشاشة'});
 setInterval(()=>{if(data)render()},30000);
-if(code)open(code);else show(false);
+if(QS.length){picker($('#pq'),$('#pc'),lab);
+ $('#chg').onclick=()=>{const p=$('#pick2');p.hidden=!p.hidden;if(!p.hidden)picker($('#pq2'),$('#pc2'),lab)};
+ $('#apl').onclick=()=>{const v=$('#pc2').value;if(!v){$('#pc2').focus();return}lab=v;open(code,true)}}
+if(code)open(code,true);else show(false);
 })();
 </script>
 </body>
